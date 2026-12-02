@@ -33,7 +33,7 @@ export async function generateMetadata(): Promise<import("next").Metadata> {
 export default function AmateursPage() {
   return (
     <div className="pt-16">
-      <RecreationalClass classKey="ADULT" eyebrow="Amateurs" />
+      <RecreationalClass classKey="ADULT" eyebrow="Amateurs" videoId="Sn2v4T53Wl0" />
       <TacticalTraining />
       <AmateurLifestyle />
     </div>
