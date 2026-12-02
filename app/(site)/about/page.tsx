@@ -1,5 +1,6 @@
 import { pageMetadata } from "@/lib/page-metadata";
 import { PageJsonLd } from "@/components/PageJsonLd";
+import { GlobalCareerTrack } from "@/components/sections/GlobalCareerTrack";
 import { AboutStory } from "@/components/sections/AboutStory";
 import { WhyNow } from "@/components/sections/WhyNow";
 import { getLocale } from "@/lib/i18n";
@@ -46,6 +47,7 @@ export default async function AboutPage() {
         })}
         path="/about"
       />
+      <GlobalCareerTrack />
       <AboutStory />
       <WhyNow />
     </div>
