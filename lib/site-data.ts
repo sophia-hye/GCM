@@ -55,7 +55,7 @@ export const nav = [
       { label: "About", href: "/about" },
       { label: "대표원장 인사말", href: "/director-message" },
       { label: "Why Tennis", href: "/why-tennis" },
-      { label: "Our Team", href: "/coaches" },
+      { label: "Our Coaches", href: "/coaches" },
     ],
   },
   {
