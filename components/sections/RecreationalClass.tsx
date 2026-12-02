@@ -12,9 +12,12 @@ const CLASS_IMAGES: Record<string, string> = {
 export async function RecreationalClass({
   classKey,
   eyebrow,
+  videoId,
 }: {
   classKey: "KIDS" | "ADULT";
   eyebrow: string;
+  /** 지정 시 좌측 이미지 대신 유튜브 쇼츠(세로)를 페이지 안에서 바로 재생한다. */
+  videoId?: string;
 }) {
   const locale = await getLocale();
   const { recreational } = getDict(locale);
@@ -26,7 +29,18 @@ export async function RecreationalClass({
     <Section tone="muted">
       <SectionHeading eyebrow={eyebrow} title={c.title} lead={c.desc} />
       <div className="mt-12 grid gap-10 lg:grid-cols-2 lg:items-start">
-        {CLASS_IMAGES[classKey] ? (
+        {videoId ? (
+          <div className="mx-auto aspect-[9/16] w-full max-w-[320px] overflow-hidden rounded-2xl border border-line bg-black lg:mx-0">
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${videoId}?rel=0&playsinline=1`}
+              title={c.title}
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+              className="h-full w-full"
+            />
+          </div>
+        ) : CLASS_IMAGES[classKey] ? (
           <Image
             src={CLASS_IMAGES[classKey]}
             alt={c.title}

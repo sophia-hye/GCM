@@ -4,6 +4,7 @@ import { pick } from "@/lib/i18n-pick";
 import { RecreationalClass } from "@/components/sections/RecreationalClass";
 import { TacticalTraining } from "@/components/sections/TacticalTraining";
 import { AmateurLifestyle } from "@/components/sections/AmateurLifestyle";
+import { WhyTennisLeaders } from "@/components/sections/WhyTennisLeaders";
 
 export async function generateMetadata(): Promise<import("next").Metadata> {
   const locale = await getLocale();
@@ -33,9 +34,10 @@ export async function generateMetadata(): Promise<import("next").Metadata> {
 export default function AmateursPage() {
   return (
     <div className="pt-16">
-      <RecreationalClass classKey="ADULT" eyebrow="Amateurs" />
+      <RecreationalClass classKey="ADULT" eyebrow="Amateurs" videoId="Sn2v4T53Wl0" />
       <TacticalTraining />
       <AmateurLifestyle />
+      <WhyTennisLeaders />
     </div>
   );
 }

@@ -32,6 +32,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/kids-curriculum", priority: 0.8, changeFrequency: "monthly" },
     { path: "/elite-program", priority: 0.8, changeFrequency: "monthly" },
     { path: "/elite-program/winter-training", priority: 0.8, changeFrequency: "weekly" },
+    { path: "/why-junior-tennis", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/global-career-track", priority: 0.8, changeFrequency: "monthly" },
     { path: "/consulting", priority: 0.8, changeFrequency: "monthly" },
     { path: "/scholarship", priority: 0.8, changeFrequency: "monthly" },
     { path: "/contact", priority: 0.6, changeFrequency: "yearly" },
