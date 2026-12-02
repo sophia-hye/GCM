@@ -1,4 +1,4 @@
-import { Section, SectionHeading } from "@/components/ui";
+import { Section, SectionHeading, Button } from "@/components/ui";
 import { getLocale } from "@/lib/i18n";
 import { pick } from "@/lib/i18n-pick";
 
@@ -129,6 +129,20 @@ export async function GlobalCareerTrack() {
             <p className="mt-1.5 text-sm leading-relaxed text-muted">{p.desc}</p>
           </div>
         ))}
+      </div>
+
+      <div className="mt-10">
+        <Button href="/global-career-track" variant="court">
+          {pick(locale, {
+            ko: "GLOBAL CAREER TRACK 자세히 보기",
+            en: "Explore the Global Career Track",
+            zh: "了解 Global Career Track",
+            ja: "Global Career Track の詳細",
+            it: "Scopri il Global Career Track",
+            fr: "Découvrir le Global Career Track",
+            es: "Explora el Global Career Track",
+          })}
+        </Button>
       </div>
 
       <div className="mt-12 overflow-hidden rounded-2xl bg-court-gradient px-8 py-12 text-center text-white sm:py-16">
