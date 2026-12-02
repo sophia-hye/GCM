@@ -37,6 +37,8 @@ const nextConfig: NextConfig = {
         destination: "/elite-program/winter-training",
         permanent: true,
       },
+      // Why Tennis 페이지 폐지 → 콘텐츠를 아마추어 페이지 하단으로 이동(구 URL 보존)
+      { source: "/why-tennis", destination: "/amateurs", permanent: true },
     ];
   },
 };
