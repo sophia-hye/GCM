@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Section, SectionHeading } from "@/components/ui";
 import { getLocale } from "@/lib/i18n";
 import { pick } from "@/lib/i18n-pick";
@@ -314,6 +315,26 @@ export async function WhyJuniorTennis() {
   return (
     <Section id="why-junior-tennis">
       <div className="mx-auto max-w-3xl">
+        <div className="mb-12 overflow-hidden rounded-3xl shadow-xl ring-1 ring-black/5">
+          <Image
+            src="/img/why-junior-tennis-hero.webp"
+            alt={pick(locale, {
+              ko: "코트 위의 유소년 선수가 날아오는 공의 궤적과 바운스 지점을 머릿속으로 예측하는 모습. 시선에서 뻗어 나간 분석선과 예측 궤적이 'Work Intelligence(실전 역량)'를 시각적으로 보여준다.",
+              en: "A junior player on court mentally predicting the incoming ball's trajectory and bounce point, with analysis lines and a predicted flight arc extending from the gaze — a visual of 'Work Intelligence.'",
+              zh: "球场上的青少年选手在脑中预测来球的轨迹与落点，从视线延伸出的分析线与预测弧线直观呈现出 'Work Intelligence（实战能力）'。",
+              ja: "コート上のジュニア選手が、飛んでくるボールの軌道とバウンド地点を頭の中で予測する姿。視線から伸びる分析線と予測軌道が「Work Intelligence（実践力）」を視覚的に表す。",
+              it: "Una giovane giocatrice in campo che prevede mentalmente la traiettoria e il punto di rimbalzo della palla in arrivo, con linee di analisi e un arco di volo previsto che partono dallo sguardo: una rappresentazione della 'Work Intelligence'.",
+              fr: "Une jeune joueuse sur le court qui anticipe mentalement la trajectoire et le point de rebond de la balle, des lignes d'analyse et un arc de vol prévu partant de son regard : une image de la « Work Intelligence ».",
+              es: "Una jugadora juvenil en la pista que predice mentalmente la trayectoria y el punto de bote de la pelota entrante, con líneas de análisis y un arco de vuelo previsto que parten de su mirada: una imagen de la 'Work Intelligence'.",
+            })}
+            width={1600}
+            height={905}
+            priority
+            sizes="(max-width: 768px) 100vw, 768px"
+            className="h-auto w-full"
+          />
+        </div>
+
         <SectionHeading
           eyebrow="Why Junior Tennis"
           title={pick(locale, {
