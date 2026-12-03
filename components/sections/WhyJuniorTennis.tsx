@@ -315,7 +315,7 @@ export async function WhyJuniorTennis() {
   return (
     <Section id="why-junior-tennis">
       <div className="mx-auto max-w-3xl">
-        <figure className="mb-12 overflow-hidden rounded-3xl shadow-xl ring-1 ring-black/5">
+        <div className="mb-12 overflow-hidden rounded-3xl shadow-xl ring-1 ring-black/5">
           <Image
             src="/img/why-junior-tennis-hero.webp"
             alt={pick(locale, {
@@ -333,18 +333,7 @@ export async function WhyJuniorTennis() {
             sizes="(max-width: 768px) 100vw, 768px"
             className="h-auto w-full"
           />
-          <figcaption className="bg-card px-5 py-3 text-center text-sm leading-relaxed text-muted">
-            {pick(locale, {
-              ko: "날아오는 공의 궤적과 바운스 지점을 스스로 읽고 판단하는 순간 — GCM이 말하는 실전 역량(Work Intelligence).",
-              en: "The moment of reading and judging the ball's trajectory and bounce point for oneself — the Work Intelligence GCM speaks of.",
-              zh: "自己读懂并判断来球轨迹与落点的瞬间——这正是 GCM 所说的实战能力（Work Intelligence）。",
-              ja: "飛んでくるボールの軌道とバウンド地点を自ら読み取り、判断する瞬間——GCMが語る実践力（Work Intelligence）。",
-              it: "Il momento in cui si legge e si giudica da sé la traiettoria e il rimbalzo della palla: la Work Intelligence di cui parla GCM.",
-              fr: "Le moment où l'on lit et juge soi-même la trajectoire et le rebond de la balle : la Work Intelligence dont parle GCM.",
-              es: "El momento de leer y juzgar por uno mismo la trayectoria y el bote de la pelota: la Work Intelligence de la que habla GCM.",
-            })}
-          </figcaption>
-        </figure>
+        </div>
 
         <SectionHeading
           eyebrow="Why Junior Tennis"
