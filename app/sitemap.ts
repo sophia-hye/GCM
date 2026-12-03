@@ -3,6 +3,7 @@ import { SITE_URL } from "@/lib/site-url";
 import { getPublishedPlayers } from "@/lib/players-query";
 import { LOCALES, DEFAULT_LOCALE } from "@/lib/i18n-pick";
 import { languageAlternates } from "@/lib/page-metadata";
+import { INSIGHT_SLUGS } from "@/lib/insights";
 
 function urlFor(locale: string, path: string): string {
   const prefix = locale === DEFAULT_LOCALE ? "" : `/${locale}`;
@@ -68,5 +69,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
   const playerEntries = players.flatMap((p) => entry(`/players/${p.slug}`, "monthly", 0.6));
 
-  return [...staticEntries, ...playerEntries];
+  const insightEntries = INSIGHT_SLUGS.flatMap((slug) =>
+    entry(`/insights/${slug}`, "monthly", 0.6),
+  );
+
+  return [...staticEntries, ...playerEntries, ...insightEntries];
 }
