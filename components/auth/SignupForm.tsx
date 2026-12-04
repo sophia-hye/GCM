@@ -33,7 +33,7 @@ function PhoneField({ locale }: { locale: Locale }) {
   );
 }
 
-export function SignupForm() {
+export function SignupForm({ next }: { next?: string }) {
   const locale = useLocale();
   const [referral, setReferral] = useState("");
   const [memberState, memberAction, memberPending] = useActionState<AuthState, FormData>(
@@ -44,6 +44,7 @@ export function SignupForm() {
   return (
     <div>
       <form action={memberAction} className="space-y-4">
+        {next ? <input type="hidden" name="next" value={next} /> : null}
         <AuthField
           label={pick(locale, {
             ko: "이름",

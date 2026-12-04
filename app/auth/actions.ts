@@ -267,6 +267,10 @@ export async function signUpMember(
 
   await signInAfterSignup(email, password);
   revalidatePath("/", "layout");
+  // 가입 후 복귀 경로(next): 오픈 리다이렉트 방지를 위해 내부 절대경로만 허용
+  const next = String(formData.get("next") ?? "");
+  const safeNext = next.startsWith("/") && !next.startsWith("//") ? next : "";
+  if (safeNext) redirect(safeNext);
   redirect(`${await lp()}/welcome`);
 }
 

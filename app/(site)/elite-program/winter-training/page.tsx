@@ -1,6 +1,9 @@
 import { pageMetadata } from "@/lib/page-metadata";
 import { PageJsonLd } from "@/components/PageJsonLd";
 import { WinterCamp } from "@/components/sections/WinterCamp";
+import { WinterCampTeaser } from "@/components/sections/WinterCampTeaser";
+import { createClient } from "@/lib/supabase/server";
+import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { getLocale } from "@/lib/i18n";
 import { pick } from "@/lib/i18n-pick";
 
@@ -21,6 +24,18 @@ export async function generateMetadata(): Promise<import("next").Metadata> {
 
 export default async function WinterCampPage() {
   const locale = await getLocale();
+
+  // 회원 전용 게이트: 비회원에게는 티저만 노출하고 회원가입으로 유도한다.
+  // (이 콘텐츠로 인한 회원가입 전환을 측정하기 위함)
+  let isMember = false;
+  if (isSupabaseConfigured()) {
+    const supabase = await createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    isMember = !!user;
+  }
+
   return (
     <div className="pt-16">
       <PageJsonLd
@@ -30,7 +45,7 @@ export default async function WinterCampPage() {
         })}
         path="/elite-program/winter-training"
       />
-      <WinterCamp />
+      {isMember ? <WinterCamp /> : <WinterCampTeaser />}
     </div>
   );
 }
