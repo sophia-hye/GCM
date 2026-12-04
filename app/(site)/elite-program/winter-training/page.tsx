@@ -2,6 +2,8 @@ import { pageMetadata } from "@/lib/page-metadata";
 import { PageJsonLd } from "@/components/PageJsonLd";
 import { WinterCamp } from "@/components/sections/WinterCamp";
 import { WinterCampTeaser } from "@/components/sections/WinterCampTeaser";
+import { WorkbookRequestCard } from "@/components/WorkbookRequestCard";
+import { Section } from "@/components/ui";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { getLocale } from "@/lib/i18n";
@@ -45,7 +47,18 @@ export default async function WinterCampPage() {
         })}
         path="/elite-program/winter-training"
       />
-      {isMember ? <WinterCamp /> : <WinterCampTeaser />}
+      {isMember ? (
+        <>
+          <WinterCamp />
+          <Section compact tone="muted">
+            <div className="mx-auto max-w-2xl">
+              <WorkbookRequestCard />
+            </div>
+          </Section>
+        </>
+      ) : (
+        <WinterCampTeaser />
+      )}
     </div>
   );
 }

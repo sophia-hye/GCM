@@ -1,5 +1,6 @@
 import { Link } from "@/components/i18n/Link";
 import { createClient } from "@/lib/supabase/server";
+import { WorkbookRequestCard } from "@/components/WorkbookRequestCard";
 
 export const metadata = { title: "대시보드 | GCM 아카데미" };
 
@@ -58,6 +59,13 @@ export default async function DashboardHome() {
               </span>
             </Link>
           ))}
+        </div>
+      </section>
+
+      <section className="mt-10">
+        <h2 className="font-display text-lg font-bold">선수 전용 자료</h2>
+        <div className="mt-4">
+          <WorkbookRequestCard />
         </div>
       </section>
     </div>
