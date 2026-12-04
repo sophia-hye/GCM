@@ -116,6 +116,29 @@ export async function WinterCamp() {
     },
   ];
 
+  const mindCards: { title: I18nText; body: I18nText }[] = [
+    {
+      title: {
+        ko: "매일 자습 시간과 멘탈 훈련 독서",
+        en: "Daily self-study time and reading for mental training",
+      },
+      body: {
+        ko: "매일 일정하게 확보되는 자습 시간을 통해 선수들은 강도 높은 훈련 속에서도 흐트러지기 쉬운 학습 리듬을 스스로 지켜갑니다. 전용 자습 워크북으로 그날의 훈련과 생각을 정리하고, 멘탈 훈련을 위한 독서를 병행하며 경기 안팎에서 쉽게 흔들리지 않는 집중력과 회복탄력성을 길러갑니다.",
+        en: "A set self-study period each day lets players protect the learning rhythm that intense training can easily disrupt. With a dedicated self-study workbook they organize the day's training and thoughts, and alongside reading for mental training they build the focus and resilience that hold steady on and off the court.",
+      },
+    },
+    {
+      title: {
+        ko: "실전 영어 트레이닝과 전용 영어 워크북",
+        en: "Real-world English training and a dedicated English workbook",
+      },
+      body: {
+        ko: "GCM이 테니스 훈련과 함께 병행하는 실전 영어 트레이닝은 아이의 미래 선택지를 한층 더 넓혀줍니다. 국제 대회 현장이나 해외 인터뷰 등 어떤 상황에서도 자신이 어떤 선수인지 당당하게 표현하고 누구와든 막힘없이 소통할 수 있도록, GCM에서는 입단 시 자체 제작한 전용 영어 워크북을 제공하고 체계적인 어학 코칭을 함께 진행합니다. 유소년기부터 코트 안팎에서 영어로 직접 소통하며 언어에 대한 두려움을 없앤 아이들은, 훗날 선수의 길뿐만 아니라 사회의 다양한 전문 분야로 나아갈 수 있는 탄탄한 기반을 갖게 됩니다.",
+        en: "The real-world English training GCM runs alongside tennis practice widens a child's future options even further. So that they can confidently express who they are as a player and communicate with anyone without hesitation — at an international tournament or an overseas interview — GCM provides its own purpose-built English workbook on joining and carries out systematic language coaching. Children who from an early age communicate directly in English on and off the court and shed any fear of the language gain a firm foundation to move not only toward a player's path but into a wide range of professional fields.",
+      },
+    },
+  ];
+
   return (
     <>
       {/* SECTION 1 — HERO */}
@@ -338,6 +361,39 @@ export async function WinterCamp() {
               </li>
             </ul>
           </div>
+        </div>
+      </Section>
+
+      {/* SECTION 4.5 — MIND & LANGUAGE (beyond the court) */}
+      <Section compact>
+        <SectionHeading
+          eyebrow="Mind & Language"
+          title={t({
+            ko: "코트 밖에서도 이어지는 성장 — 매일의 자습·독서와 실전 영어",
+            en: "Growth that continues off the court — daily self-study, reading and real-world English",
+          })}
+          lead={t({
+            ko: "GCM의 동계 전지훈련은 공을 치는 시간만으로 채워지지 않습니다. 매일 확보되는 자습 시간과 멘탈 훈련을 위한 독서, 그리고 실전 영어 트레이닝을 통해 선수는 코트 안팎에서 단단해집니다.",
+            en: "At GCM's winter camp, the day is not filled by hitting alone. A daily self-study period, reading for mental training and real-world English training make each player steadier on and off the court.",
+          })}
+        />
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
+          {mindCards.map((c, i) => (
+            <article
+              key={i}
+              className="flex flex-col rounded-2xl border border-line bg-card/30 p-7"
+            >
+              <span className="font-display text-sm font-bold tabular-nums text-court-bright">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <h3 className="mt-3 break-keep font-display text-lg font-bold leading-snug text-ink">
+                {t(c.title)}
+              </h3>
+              <p className="mt-3 break-keep text-[15px] leading-relaxed text-muted">
+                {t(c.body)}
+              </p>
+            </article>
+          ))}
         </div>
       </Section>
 

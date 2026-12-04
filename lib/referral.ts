@@ -31,6 +31,16 @@ export const REFERRAL_OPTIONS: ReferralOption[] = [
   },
   { value: "COV", ko: "COV", en: "COV", zh: "COV", ja: "COV", it: "COV", fr: "COV", es: "COV" },
   {
+    value: "동계훈련",
+    ko: "동계훈련",
+    en: "Winter training",
+    zh: "冬季训练",
+    ja: "冬季トレーニング",
+    it: "Winter training",
+    fr: "Winter training",
+    es: "Winter training",
+  },
+  {
     value: REFERRAL_OTHER,
     ko: "그 외 (직접 입력)",
     en: "Other (please specify)",
