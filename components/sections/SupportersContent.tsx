@@ -95,6 +95,44 @@ export function SupportersContent() {
         </div>
       </Section>
 
+      {/* 3.5 재단 후원과 서포터즈 후원의 구분 */}
+      <Section>
+        <div className="mx-auto max-w-5xl">
+          <SectionHeading
+            eyebrow="Two kinds of support"
+            title="재단의 후원과 서포터즈의 후원은 조금 다릅니다"
+            lead="둘 다 소중하지만 닿는 지점이 다릅니다. 하나는 ‘성과’를 받치고, 하나는 ‘과정’과 함께 걷습니다."
+          />
+          <div className="mt-12 grid gap-5 md:grid-cols-2">
+            <div className="rounded-3xl border border-line bg-card p-8">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-court-bright">
+                장학재단의 후원
+              </p>
+              <h3 className="mt-2 break-keep font-display text-xl font-bold text-ink">
+                실력과 성과를 향한 단단한 발판
+              </h3>
+              <p className="mt-4 break-keep text-sm leading-relaxed text-ink/80">
+                국내외 대회 실적과 랭킹, 기량을 기준으로 선발해 재정적으로 뒷받침합니다. 명확한 기준
+                위에서 다음 단계로 나아가도록 돕는, 꼭 필요한 디딤돌입니다.
+              </p>
+            </div>
+            <div className="rounded-3xl bg-court-gradient p-8 text-white">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-court-bright">
+                서포터즈의 후원
+              </p>
+              <h3 className="mt-2 break-keep font-display text-xl font-bold">
+                과정을 걷는 아이에게 건네는 동행
+              </h3>
+              <p className="mt-4 break-keep text-sm leading-relaxed text-white/85">
+                아직 성적표가 그 아이를 다 설명하지 못하는, 성장의 과정을 지나는 선수들에게 닿습니다.
+                순위로 급을 나누지 않고, 테니스를 사랑하는 분들의 팬심과 인생선배로서의 안목·애정으로 —
+                한 사람의 인생에 전환점이 될 기회에 함께하는 응원이자 동행입니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </Section>
+
       {/* 4. 응원이 키우는 더 큰 세상 */}
       <Section>
         <div className="mx-auto max-w-3xl">

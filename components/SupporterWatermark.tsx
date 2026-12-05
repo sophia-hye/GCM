@@ -8,17 +8,18 @@
  */
 export function SupporterWatermark({ label }: { label: string }) {
   // 뷰포트를 충분히 덮도록 반복(회전 시 모서리까지 채우려면 넉넉히).
-  const tiles = Array.from({ length: 450 });
+  // 간격을 넓히고 수·불투명도를 낮춰, 추적 기능은 유지하되 본문 가독성을 확보한다.
+  const tiles = Array.from({ length: 220 });
   return (
     <div
       aria-hidden
       className="pointer-events-none fixed inset-0 z-40 select-none overflow-hidden"
     >
-      <div className="absolute left-1/2 top-1/2 flex h-[220vmax] w-[220vmax] -translate-x-1/2 -translate-y-1/2 -rotate-[24deg] flex-wrap content-start justify-center gap-x-12 gap-y-10 opacity-[0.09]">
+      <div className="absolute left-1/2 top-1/2 flex h-[220vmax] w-[220vmax] -translate-x-1/2 -translate-y-1/2 -rotate-[24deg] flex-wrap content-start justify-center gap-x-[5.5rem] gap-y-[4.5rem] opacity-[0.07]">
         {tiles.map((_, i) => (
           <span
             key={i}
-            className="whitespace-nowrap text-[12px] font-bold tracking-wider text-ink"
+            className="whitespace-nowrap text-[11px] font-semibold tracking-wider text-ink"
           >
             {label}
           </span>
