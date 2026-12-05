@@ -233,16 +233,16 @@ export async function MentoringStory() {
           <SectionHeading
             eyebrow="GCM Mentoring"
             title={pick(locale, {
-              ko: "한 아이의 미래를 함께 설계하는 일",
-              en: "Designing a child's future, together",
-              zh: "与您一同设计一个孩子的未来",
-              ja: "一人の子どもの未来を、共に設計すること",
-              it: "Progettare insieme il futuro di un bambino",
-              fr: "Concevoir ensemble l'avenir d'un enfant",
-              es: "Diseñar juntos el futuro de un niño",
+              ko: "한 선수의 미래를 함께 설계하는 일",
+              en: "Designing a player's future, together",
+              zh: "与您一同设计一位球员的未来",
+              ja: "一人の選手の未来を、共に設計すること",
+              it: "Progettare insieme il futuro di un giocatore",
+              fr: "Concevoir ensemble l'avenir d'un joueur",
+              es: "Diseñar juntos el futuro de un jugador",
             })}
             lead={pick(locale, {
-              ko: "구미의 테니스 코트에서 시작해 워싱턴 D.C.의 병원에 이르기까지 — GCM 멘토링이 함께한 오희진의 성장 이야기입니다.",
+              ko: "구미의 테니스 코트에서 시작해 워싱턴 D.C.의 병원에 이르기까지 — GCM 멘토링이 함께한 오희진 선수의 성장 이야기입니다.",
               en: "From a tennis court in Gumi to a hospital in Washington D.C. — the growth story of Oh Hee-jin, walked together with GCM mentoring.",
               zh: "从龟尾的网球场到华盛顿特区的医院——这是在GCM陪伴下，吴熙珍一路成长的故事。",
               ja: "亀尾のテニスコートから、ワシントンD.C.の病院まで——GCMのメンタリングが共に歩んだオ・ヒジンの成長物語です。",
@@ -253,13 +253,13 @@ export async function MentoringStory() {
           />
           <p className="mt-8 break-keep text-[15px] leading-relaxed text-muted">
             {pick(locale, {
-              ko: "“안녕하세요. 저는 지금 미국 워싱턴 D.C. 조지타운 대학병원에서 간호사로 일하는 오희진입니다. GCM 오성국 원장의 동생이기도 합니다.”",
-              en: "“Hello. I'm Oh Hee-jin, now working as a nurse at Georgetown University Hospital in Washington, D.C. I'm also the younger sibling of GCM's director, Oh Seong-gook.”",
-              zh: "“您好，我是吴熙珍，现在在美国华盛顿特区的乔治城大学医院担任护士，也是GCM吴成国院长的妹妹。”",
-              ja: "“こんにちは。私は今、アメリカ・ワシントンD.C.のジョージタウン大学病院で看護師として働くオ・ヒジンです。GCMオ・ソングク院長の妹でもあります。”",
-              it: "“Salve. Sono Oh Hee-jin, oggi infermiera al Georgetown University Hospital di Washington D.C. Sono anche la sorella minore del direttore di GCM, Oh Seong-gook.”",
-              fr: "“Bonjour. Je suis Oh Hee-jin, aujourd'hui infirmière au Georgetown University Hospital à Washington D.C. Je suis aussi la jeune sœur du directeur de GCM, Oh Seong-gook.”",
-              es: "“Hola. Soy Oh Hee-jin, hoy enfermera en el Hospital Universitario de Georgetown, en Washington D.C. También soy la hermana menor del director de GCM, Oh Seong-gook.”",
+              ko: "“안녕하세요. 저는 지금 미국 워싱턴 D.C. 조지타운 대학병원에서 간호사로 일하는 오희진입니다. GCM 오성국 대표 원장님의 동생이기도 합니다.”",
+              en: "“Hello. I'm Oh Hee-jin, now working as a nurse at Georgetown University Hospital in Washington, D.C. I'm also the younger sibling of GCM's executive director, Oh Seong-gook.”",
+              zh: "“您好，我是吴熙珍，现在在美国华盛顿特区的乔治城大学医院担任护士，也是GCM吴成国代表院长的妹妹。”",
+              ja: "“こんにちは。私は今、アメリカ・ワシントンD.C.のジョージタウン大学病院で看護師として働くオ・ヒジンです。GCMオ・ソングク代表院長の妹でもあります。”",
+              it: "“Salve. Sono Oh Hee-jin, oggi infermiera al Georgetown University Hospital di Washington D.C. Sono anche la sorella minore del direttore esecutivo di GCM, Oh Seong-gook.”",
+              fr: "“Bonjour. Je suis Oh Hee-jin, aujourd'hui infirmière au Georgetown University Hospital à Washington D.C. Je suis aussi la jeune sœur du directeur exécutif de GCM, Oh Seong-gook.”",
+              es: "“Hola. Soy Oh Hee-jin, hoy enfermera en el Hospital Universitario de Georgetown, en Washington D.C. También soy la hermana menor del director ejecutivo de GCM, Oh Seong-gook.”",
             })}
           </p>
         </div>
