@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Link } from "@/components/i18n/Link";
 import { Section, SectionHeading } from "@/components/ui";
 import { getLocale } from "@/lib/i18n";
@@ -77,6 +78,25 @@ export async function Insights() {
               </p>
             ))}
           </div>
+        </div>
+
+        <div className="mt-12 overflow-hidden rounded-3xl shadow-xl ring-1 ring-black/5">
+          <Image
+            src="/img/insights-hero.webp"
+            alt={pick(locale, {
+              ko: "위에서 내려다본 클레이 테니스 코트와 플레이하는 선수 — 근거로 보는 테니스의 가치",
+              en: "Aerial view of a clay tennis court with a player in motion — the value of tennis, read through evidence",
+              zh: "俯瞰红土网球场与挥拍中的选手 — 以依据审视网球的价值",
+              ja: "上から見下ろしたクレーコートとプレーする選手 — 根拠で見るテニスの価値",
+              it: "Veduta dall'alto di un campo in terra battuta con una giocatrice in azione — il valore del tennis letto attraverso le evidenze",
+              fr: "Vue aérienne d'un court en terre battue avec une joueuse en action — la valeur du tennis, lue à travers les preuves",
+              es: "Vista aérea de una pista de tierra batida con una jugadora en acción — el valor del tenis, leído a través de la evidencia",
+            })}
+            width={2000}
+            height={857}
+            sizes="(max-width: 1024px) 100vw, 1024px"
+            className="h-auto w-full"
+          />
         </div>
 
         <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
