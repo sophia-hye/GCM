@@ -200,20 +200,22 @@ export function SupportersContent() {
         </div>
       </Section>
 
-      {/* 8. 지부별 자율 회계 + 웰컴 기프트 */}
+      {/* 8. 서포터즈 운영 · 웰컴 키트 (회비/굿즈 비공개 — 공개 예정) */}
       <Section>
         <div className="mx-auto max-w-5xl">
-          <SectionHeading title="지부별 자율 회계 운영 및 웰컴 기프트" />
-          <div className="mt-12 grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
-            <div className="rounded-3xl border border-line bg-card p-8 text-center">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-court-bright">
-                서포터즈 활동 운영 최소 회비
-              </p>
-              <p className="mt-3 font-display text-5xl font-extrabold text-court sm:text-6xl">
-                월 30,000원
+          <SectionHeading title="서포터즈 운영과 웰컴 키트" />
+          <div className="mt-12 grid items-stretch gap-8 lg:grid-cols-2 lg:gap-14">
+            <div className="flex flex-col justify-center rounded-3xl border border-dashed border-court/40 bg-card p-8 text-center">
+              <span className="mx-auto inline-flex items-center rounded-full bg-court/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-court">
+                Coming Soon
+              </span>
+              <p className="mt-4 break-keep font-display text-3xl font-extrabold leading-tight text-ink sm:text-4xl">
+                회비 · 혜택 구성
+                <br /> 공개 예정
               </p>
               <p className="mt-4 break-keep text-sm leading-relaxed text-muted">
-                유소년 선수 소식지 · 정례 미팅 · 웰컴 기프트 패키지 포함
+                부담 없는 정기 회비로 함께하는 서포터즈 혜택 패키지를 준비하고 있어요. 소식지 · 정례 미팅 ·
+                웰컴 키트까지 — 곧 설레는 구성으로 찾아옵니다.
               </p>
             </div>
             <div>
@@ -221,8 +223,12 @@ export function SupportersContent() {
                 투명한 지부 독립 회계
               </p>
               <h3 className="mt-2 break-keep font-display text-2xl font-bold text-ink">
-                수도권 · 경남 · 대구 3개 지부 직접 관리
+                전국 지부, 저마다의 이름으로 곧 만나요
               </h3>
+              <p className="mt-3 break-keep text-sm leading-relaxed text-muted">
+                수도권부터 경남, 대구까지 — 지부(지회)의 이름과 엠블럼을 준비하고 있어요.{" "}
+                <b className="text-court">명칭 공개 예정!</b>
+              </p>
               <ul className="mt-6 space-y-4 text-[15px] leading-relaxed text-ink/80">
                 <li>
                   <b className="text-ink">자체 회계 운영:</b> 지부별 독립 계좌로 투명하게 관리
@@ -250,7 +256,7 @@ export function SupportersContent() {
             {[
               { n: "1단계", t: "신청서 작성", d: "수도권·경남·대구 희망 지부 선택" },
               { n: "2단계", t: "정기 회비 등록", d: "지부별 자체 회계 계좌 등록" },
-              { n: "3단계", t: "웰컴 키트 수령", d: "키링·댐프너·캡 굿즈 패키지 증정" },
+              { n: "3단계", t: "웰컴 키트 수령", d: "서포터즈 전용 웰컴 키트 증정 (구성 공개 예정)" },
               { n: "4단계", t: "지부 교류 및 만남", d: "격월 선수 만남·시즌 교류전 참여" },
             ].map((s) => (
               <div key={s.n} className="rounded-3xl border border-line bg-card p-7">
