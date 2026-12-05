@@ -93,10 +93,11 @@ export default async function SupportersPage() {
           로그인하고 서포터즈 신청하기
         </Button>
         <p className="mt-4 text-sm text-white/70">
-          아직 회원이 아니신가요?{" "}
-          <a href="/signup" className="font-semibold text-white underline underline-offset-4">
+          처음이신가요? 로그인 페이지에서{" "}
+          <a href="/login" className="font-semibold text-white underline underline-offset-4">
             회원가입
           </a>
+          도 하실 수 있어요.
         </p>
       </Gate>
     );
