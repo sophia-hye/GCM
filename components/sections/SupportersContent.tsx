@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Section, SectionHeading } from "@/components/ui";
 
 /**
@@ -8,8 +9,13 @@ export function SupportersContent() {
   return (
     <>
       {/* 1. Hero */}
-      <Section id="supporters" tone="court">
-        <div className="mx-auto max-w-3xl">
+      <Section
+        id="supporters"
+        tone="court"
+        bgImage="/img/supporters/hero.webp"
+        bgImageAlt="클레이 코트에서 뛰는 주니어 선수를 향해 박수치며 응원하는 서포터즈"
+      >
+        <div className="max-w-3xl">
           <p className="font-display text-xs font-bold uppercase tracking-[0.25em] text-court-bright">
             2027 GCM 공식 서포터즈 모집
           </p>
@@ -93,7 +99,17 @@ export function SupportersContent() {
       <Section>
         <div className="mx-auto max-w-3xl">
           <SectionHeading title="응원이 키우는 더 큰 세상, 더 따뜻한 어른" />
-          <p className="mt-8 text-xs font-semibold uppercase tracking-[0.18em] text-court-bright">
+          <figure className="mt-10 overflow-hidden rounded-3xl border border-line">
+            <Image
+              src="/img/supporters/mentor.webp"
+              alt="클레이 코트 곁에서 주니어 선수의 어깨를 다독이며 함께 코트를 바라보는 따뜻한 어른"
+              width={1280}
+              height={956}
+              sizes="(max-width: 768px) 100vw, 768px"
+              className="h-auto w-full object-cover"
+            />
+          </figure>
+          <p className="mt-10 text-xs font-semibold uppercase tracking-[0.18em] text-court-bright">
             GCM 서포터즈의 핵심 취지
           </p>
           <blockquote className="mt-3 border-l-2 border-court pl-6">
@@ -170,6 +186,16 @@ export function SupportersContent() {
             title="서포터즈만을 위한 특별한 활동과 기회"
             lead="선수들과 호흡하며 테니스의 새로운 즐거움과 보람을 경험하는 프로그램입니다."
           />
+          <figure className="mt-10 overflow-hidden rounded-3xl border border-line">
+            <Image
+              src="/img/supporters/community.webp"
+              alt="연습 후 클레이 코트에서 라켓을 든 채 함께 웃는 주니어 선수들과 서포터즈"
+              width={1600}
+              height={1063}
+              sizes="(max-width: 896px) 100vw, 896px"
+              className="h-auto w-full object-cover"
+            />
+          </figure>
           <div className="mt-10 space-y-4">
             {[
               {
@@ -320,25 +346,37 @@ export function SupportersContent() {
         </div>
       </Section>
 
-      {/* 11. 마무리 */}
-      <Section tone="court">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="font-display text-xs font-bold uppercase tracking-[0.22em] text-court-bright">
+      {/* 11. 마무리 (CTA) */}
+      <section className="relative overflow-hidden bg-court-gradient py-24 sm:py-36">
+        {/* 석양 코트를 함께 걸어나가는 어른과 선수 — CTA 배경 */}
+        <Image
+          src="/img/supporters/cta.webp"
+          alt="석양이 내린 클레이 코트를 어깨를 감싼 채 함께 걸어나가는 어른과 주니어 선수"
+          fill
+          sizes="100vw"
+          className="pointer-events-none select-none object-cover object-center"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/80"
+        />
+        <div className="relative mx-auto max-w-3xl px-5 text-center sm:px-8">
+          <p className="font-display text-xs font-bold uppercase tracking-[0.22em] text-court-bright drop-shadow">
             GCM 엘리트 육성 · 서포터즈 · 보육원 장학재단 연계
           </p>
-          <h2 className="mt-5 break-keep font-display text-2xl font-bold leading-tight sm:text-4xl">
+          <h2 className="mt-5 break-keep font-display text-2xl font-bold leading-tight text-white drop-shadow-sm sm:text-4xl">
             유소년 선수들의 내일과 미래를 함께 만들어 갈
             <br className="hidden sm:block" /> 가장 따뜻한 어른이 되어주세요
           </h2>
-          <p className="mx-auto mt-6 max-w-2xl break-keep leading-relaxed text-white/85">
+          <p className="mx-auto mt-6 max-w-2xl break-keep leading-relaxed text-white/90 drop-shadow-sm">
             오늘 우리가 건넨 진심 어린 응원은 훗날 세상을 더 크게 품는 훌륭한 차세대 &ldquo;진짜 어른&rdquo;으로
             돌아옵니다.
           </p>
-          <p className="mt-6 text-sm font-semibold text-white/70">
+          <p className="mt-6 text-sm font-semibold text-white/80 drop-shadow-sm">
             공식 파트너 제안 가능 · 현재 윌슨(Wilson) 단독 협의중
           </p>
         </div>
-      </Section>
+      </section>
     </>
   );
 }
