@@ -74,6 +74,7 @@ export const nav = [
     label: "Our Story",
     items: [
       { label: "GCM Story", href: "/gcm-story" },
+      { label: "Mentoring Story", href: "/mentoring" },
       { label: "Insights", href: "/insights" },
       { label: "Testimonial", href: "/testimonial" },
       { label: "Gallery", href: "/gallery" },

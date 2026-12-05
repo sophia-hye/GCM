@@ -1,0 +1,442 @@
+import Image from "next/image";
+import { Section, SectionHeading, Button } from "@/components/ui";
+import { getLocale } from "@/lib/i18n";
+import { pick, type I18nText } from "@/lib/i18n-pick";
+
+/**
+ * 멘토링 스토리 — 오희진의 성장 서사를 "줄글"이 아니라 좌우 교차 이미지 챕터로 시각화한다.
+ * 실제 사진이 들어오기 전까지는 상징 지명 캡션이 담긴 플레이스홀더 프레임을 노출한다.
+ * (실존 기관을 가짜 이미지로 꾸미지 않기 위해 임시 이미지는 생성하지 않는다. 사진 확보 시 chapter.image 에 public 경로만 채우면 된다.)
+ */
+
+type Chapter = {
+  no: string;
+  /** 상징 지명 태그 (학교명은 비공개) */
+  place: I18nText;
+  title: I18nText;
+  body: I18nText;
+  /** 실제 사진 public 경로. 비어 있으면 플레이스홀더 프레임을 보여준다. */
+  image?: string;
+  imageAlt: I18nText;
+};
+
+const CHAPTERS: Chapter[] = [
+  {
+    no: "01",
+    place: {
+      ko: "대한민국 · 명지대학교",
+      en: "Korea · Myongji University",
+      zh: "韩国 · 明知大学",
+      ja: "韓国 · 明知大学",
+      it: "Corea · Università Myongji",
+      fr: "Corée · Université Myongji",
+      es: "Corea · Universidad Myongji",
+    },
+    title: {
+      ko: "코트 위에서 시작된 꿈, 그리고 첫 번째 선택",
+      en: "A dream born on the court, and a first choice",
+      zh: "始于球场的梦想，以及第一次选择",
+      ja: "コートの上で生まれた夢、そして最初の選択",
+      it: "Un sogno nato in campo e una prima scelta",
+      fr: "Un rêve né sur le court, et un premier choix",
+      es: "Un sueño nacido en la cancha y una primera elección",
+    },
+    body: {
+      ko: "어린 시절 오빠와 함께 라켓을 잡았습니다. 세계적인 선수를 꿈꾸며 학교를 그만두고 아카데미에서 훈련했고, 구미시청 실업팀 선수로 뛰었습니다. 그러나 선수의 길이 전부가 아닐 수 있다는 고민 끝에, 명지대학교에 진학해 학업으로 방향을 틀었습니다. 첫 번째 큰 선택이었습니다.",
+      en: "As a child, she picked up a racket alongside her brother. Dreaming of becoming a world-class player, she left school to train at an academy and competed for the Gumi City pro team. But after wondering whether being a player was truly her whole future, she entered Myongji University and turned toward her studies. It was her first big choice.",
+      zh: "儿时，她和哥哥一起握起了球拍。怀着成为世界级选手的梦想，她离开学校在学院训练，并作为龟尾市厅实业队选手征战。然而在反复思量“选手之路是否就是人生的全部”之后，她进入明知大学，将方向转向学业。这是她第一个重大的选择。",
+      ja: "幼い頃、兄とともにラケットを握りました。世界的な選手を夢見て学校をやめ、アカデミーで練習し、亀尾市庁の実業団選手としてプレーしました。けれど「選手の道がすべてではないかもしれない」と悩んだ末に、明知大学へ進み学業へと舵を切りました。最初の大きな選択でした。",
+      it: "Da bambina prese in mano una racchetta insieme al fratello. Sognando di diventare una giocatrice di livello mondiale, lasciò la scuola per allenarsi in un'accademia e gareggiò per la squadra professionistica della città di Gumi. Ma dopo essersi chiesta se essere una giocatrice fosse davvero tutto il suo futuro, entrò all'Università Myongji e si orientò verso gli studi. Fu la sua prima grande scelta.",
+      fr: "Enfant, elle a pris une raquette aux côtés de son frère. Rêvant de devenir une joueuse de classe mondiale, elle a quitté l'école pour s'entraîner dans une académie et a joué pour l'équipe professionnelle de la ville de Gumi. Mais après s'être demandé si être joueuse était vraiment tout son avenir, elle est entrée à l'université Myongji et s'est tournée vers les études. Ce fut son premier grand choix.",
+      es: "De niña, tomó una raqueta junto a su hermano. Soñando con ser una jugadora de clase mundial, dejó la escuela para entrenar en una academia y compitió para el equipo profesional de la ciudad de Gumi. Pero tras preguntarse si ser jugadora era de verdad todo su futuro, ingresó en la Universidad Myongji y se volcó en sus estudios. Fue su primera gran elección.",
+    },
+    imageAlt: {
+      ko: "한국에서 테니스 선수로 훈련하던 시절",
+      en: "Training as a tennis player in Korea",
+      zh: "在韩国作为网球选手训练的时期",
+      ja: "韓国でテニス選手として練習していた頃",
+      it: "L'allenamento come tennista in Corea",
+      fr: "L'entraînement comme joueuse de tennis en Corée",
+      es: "El entrenamiento como tenista en Corea",
+    },
+  },
+  {
+    no: "02",
+    place: {
+      ko: "미국 · 한국인이 없던 캠퍼스",
+      en: "United States · a campus with no Koreans",
+      zh: "美国 · 没有韩国人的校园",
+      ja: "アメリカ · 韓国人のいないキャンパス",
+      it: "Stati Uniti · un campus senza coreani",
+      fr: "États-Unis · un campus sans Coréens",
+      es: "Estados Unidos · un campus sin coreanos",
+    },
+    title: {
+      ko: "부모의 선택이 연 문: 100% 장학금의 길",
+      en: "A door opened by a parent's choice: a full-scholarship path",
+      zh: "父母的选择打开的门：全额奖学金之路",
+      ja: "親の選択が開いた扉：全額奨学金の道",
+      it: "Una porta aperta dalla scelta di un genitore: la via della borsa totale",
+      fr: "Une porte ouverte par le choix d'un parent : la voie de la bourse complète",
+      es: "Una puerta abierta por la elección de un padre: el camino de la beca completa",
+    },
+    body: {
+      ko: "한국 대학에서 원하는 길을 찾기 어려웠던 그는 1년여간 영어에 매달려 미국 유학을 준비했습니다. 본인은 한국인이 많은 대도시를 원했지만, 부모님은 달랐습니다. 화려함보다 학업에 집중할 수 있는 환경, 졸업 후 스스로 설 수 있는 기반을 먼저 보셨습니다. 그 선택의 끝에는 100% 장학금과 기숙사, 생활비, 교재 지원 그리고 끝까지 챙겨준 코치와 학과가 있었습니다. 좋은 환경과 올바른 지원이 한 사람의 성장을 어떻게 바꾸는지, 그는 그곳에서 배웠습니다.",
+      en: "Struggling to find her path at a Korean university, she spent about a year immersed in English to prepare for study in the U.S. She herself wanted a big city full of Koreans — but her parents saw it differently. Before glamour, they looked for an environment where she could focus on learning and build a foundation to stand on her own after graduation. At the end of that choice waited a full scholarship, dormitory, living stipend and textbooks — and a coach and department that looked after her to the end. There she learned how deeply the right environment and the right support can change a person's growth.",
+      zh: "在韩国的大学里难以找到想走的路，她花了约一年时间埋头学英语，准备赴美留学。她本想去韩国人多的大城市，父母却不同——比起光鲜，他们先考虑能专注学业的环境，以及毕业后能自立的根基。那个选择的尽头，等着她的是全额奖学金、宿舍、生活费与教材支持，还有一路悉心照料她的教练和学系。正是在那里，她体会到良好的环境与恰当的支持能如何深刻地改变一个人的成长。",
+      ja: "韓国の大学で望む道を見つけにくかった彼女は、約1年間英語に打ち込み、アメリカ留学を準備しました。本人は韓国人の多い大都市を望みましたが、両親は違いました。華やかさよりも、学業に集中できる環境、卒業後に自立できる基盤を先に見たのです。その選択の先には、全額奨学金と寮、生活費、教材の支援、そして最後まで面倒を見てくれたコーチと学科がありました。良い環境と正しい支援が一人の成長をどれほど変えるのか、彼女はそこで学びました。",
+      it: "Faticando a trovare la propria strada in un'università coreana, trascorse circa un anno immersa nell'inglese per prepararsi a studiare negli Stati Uniti. Lei voleva una grande città piena di coreani, ma i suoi genitori la pensavano diversamente. Prima dello sfarzo, cercarono un ambiente in cui potesse concentrarsi sullo studio e costruire basi per reggersi da sola dopo la laurea. Al termine di quella scelta l'attendevano una borsa totale, alloggio, un sussidio e i libri, oltre a un coach e a un dipartimento che si presero cura di lei fino in fondo. Lì imparò quanto profondamente l'ambiente giusto e il giusto sostegno possano cambiare la crescita di una persona.",
+      fr: "Peinant à trouver sa voie dans une université coréenne, elle a passé près d'un an plongée dans l'anglais pour préparer ses études aux États-Unis. Elle-même voulait une grande ville pleine de Coréens, mais ses parents voyaient les choses autrement. Avant le prestige, ils ont cherché un environnement où elle pourrait se concentrer sur ses études et bâtir de quoi tenir debout seule après le diplôme. Au bout de ce choix l'attendaient une bourse complète, un logement, une allocation et les manuels, ainsi qu'un coach et un département qui ont veillé sur elle jusqu'au bout. Là, elle a appris à quel point le bon environnement et le bon soutien peuvent changer la croissance d'une personne.",
+      es: "Con dificultades para encontrar su camino en una universidad coreana, pasó cerca de un año sumergida en el inglés para preparar sus estudios en EE. UU. Ella quería una gran ciudad llena de coreanos, pero sus padres lo veían distinto. Antes que el brillo, buscaron un entorno donde pudiera concentrarse en aprender y construir una base para valerse por sí misma tras graduarse. Al final de esa elección la esperaban una beca completa, residencia, una ayuda para vivir y los libros, además de un entrenador y un departamento que la cuidaron hasta el final. Allí aprendió cuán hondamente el entorno adecuado y el apoyo correcto pueden cambiar el crecimiento de una persona.",
+    },
+    imageAlt: {
+      ko: "미국 대학 캠퍼스",
+      en: "A U.S. university campus",
+      zh: "美国大学校园",
+      ja: "アメリカの大学キャンパス",
+      it: "Un campus universitario statunitense",
+      fr: "Un campus universitaire américain",
+      es: "Un campus universitario estadounidense",
+    },
+  },
+  {
+    no: "03",
+    place: {
+      ko: "워싱턴 D.C. · JTCC 아카데미",
+      en: "Washington D.C. · JTCC Academy",
+      zh: "华盛顿特区 · JTCC 学院",
+      ja: "ワシントンD.C. · JTCC アカデミー",
+      it: "Washington D.C. · JTCC Academy",
+      fr: "Washington D.C. · JTCC Academy",
+      es: "Washington D.C. · JTCC Academy",
+    },
+    title: {
+      ko: "코트에서 세상으로: 가능성을 넓힌 사람들",
+      en: "From the court into the world: the people who widened her horizons",
+      zh: "从球场走向世界：拓宽她可能性的人们",
+      ja: "コートから世界へ：可能性を広げてくれた人たち",
+      it: "Dal campo al mondo: le persone che le allargarono gli orizzonti",
+      fr: "Du court au monde : les personnes qui ont élargi ses horizons",
+      es: "De la cancha al mundo: las personas que ampliaron sus horizontes",
+    },
+    body: {
+      ko: "졸업과 동시에 텍사스 오스틴의 작은 아카데미에서 코치로 일하며 CEO, 교수, 유학생, 박사과정 학생까지 각자의 길을 개척한 사람들을 만났습니다. 세상을 넓히자 미래를 보는 눈도 달라졌습니다. 이후 워싱턴 D.C.로 옮겨, 프란시스 티아포가 어린 시절 훈련했던 JTCC 아카데미에서 코치로 일하며 대학원 진학을 준비했습니다. 열정을 가지고 노력하면 새로운 가능성이 열린다는 것을, 미국은 그에게 보여주었습니다.",
+      en: "Right after graduating, she worked as a coach at a small academy in Austin, Texas, meeting CEOs, professors, international students and doctoral candidates — people who had each carved out their own path. As her world widened, so did the way she saw her future. She then moved to Washington D.C., coaching at the JTCC academy where Frances Tiafoe trained as a boy, while preparing for graduate school. America showed her that passion and effort open new possibilities.",
+      zh: "毕业后，她立刻在德州奥斯汀的一所小学院担任教练，结识了CEO、教授、留学生乃至博士生——他们都各自开辟了自己的道路。世界一旦被打开，她看待未来的目光也随之改变。随后她迁往华盛顿特区，在弗朗西斯·蒂亚福儿时训练过的JTCC学院执教，同时准备读研。美国让她明白：怀着热情去努力，新的可能便会打开。",
+      ja: "卒業と同時にテキサス州オースティンの小さなアカデミーでコーチとして働き、CEO、教授、留学生、博士課程の学生まで、それぞれの道を切り拓いた人々と出会いました。世界が広がると、未来を見る目も変わりました。その後ワシントンD.C.へ移り、フランシス・ティアフォーが幼い頃に練習したJTCCアカデミーでコーチをしながら大学院進学を準備しました。情熱を持って努力すれば新たな可能性が開けることを、アメリカは彼女に見せてくれました。",
+      it: "Subito dopo la laurea lavorò come coach in una piccola accademia ad Austin, in Texas, incontrando amministratori delegati, professori, studenti internazionali e dottorandi: persone che si erano ciascuna aperta la propria strada. Man mano che il suo mondo si allargava, cambiava anche il modo di vedere il proprio futuro. Si trasferì poi a Washington D.C., allenando nell'accademia JTCC dove Frances Tiafoe si allenava da ragazzo, mentre si preparava per la scuola di specializzazione. L'America le mostrò che passione e impegno aprono nuove possibilità.",
+      fr: "Juste après son diplôme, elle a travaillé comme coach dans une petite académie à Austin, au Texas, rencontrant des PDG, des professeurs, des étudiants étrangers et des doctorants — des gens qui s'étaient chacun tracé leur propre chemin. À mesure que son monde s'élargissait, son regard sur l'avenir changeait aussi. Elle s'est ensuite installée à Washington D.C., entraînant à l'académie JTCC où Frances Tiafoe s'entraînait enfant, tout en préparant ses études supérieures. L'Amérique lui a montré que la passion et l'effort ouvrent de nouvelles possibilités.",
+      es: "Nada más graduarse, trabajó como entrenadora en una pequeña academia de Austin, Texas, conociendo a directores ejecutivos, profesores, estudiantes internacionales y doctorandos: personas que se habían abierto cada una su propio camino. A medida que su mundo se ampliaba, también cambiaba su forma de ver el futuro. Luego se mudó a Washington D.C., entrenando en la academia JTCC donde Frances Tiafoe entrenó de niño, mientras se preparaba para el posgrado. América le mostró que la pasión y el esfuerzo abren nuevas posibilidades.",
+    },
+    imageAlt: {
+      ko: "워싱턴 D.C.의 테니스 아카데미에서 코치로 활동",
+      en: "Coaching at a tennis academy in Washington D.C.",
+      zh: "在华盛顿特区的网球学院执教",
+      ja: "ワシントンD.C.のテニスアカデミーでコーチとして活動",
+      it: "Come coach in un'accademia di tennis a Washington D.C.",
+      fr: "Coach dans une académie de tennis à Washington D.C.",
+      es: "Como entrenadora en una academia de tenis en Washington D.C.",
+    },
+  },
+  {
+    no: "04",
+    place: {
+      ko: "워싱턴 D.C. · 조지타운 대학병원",
+      en: "Washington D.C. · Georgetown University Hospital",
+      zh: "华盛顿特区 · 乔治城大学医院",
+      ja: "ワシントンD.C. · ジョージタウン大学病院",
+      it: "Washington D.C. · Georgetown University Hospital",
+      fr: "Washington D.C. · Georgetown University Hospital",
+      es: "Washington D.C. · Hospital Universitario de Georgetown",
+    },
+    title: {
+      ko: "다시 쓴 미래: 코트 밖에서 이룬 새로운 꿈",
+      en: "A future rewritten: a new dream realized off the court",
+      zh: "重新书写的未来：在球场之外实现的新梦想",
+      ja: "書き換えた未来：コートの外で叶えた新しい夢",
+      it: "Un futuro riscritto: un nuovo sogno realizzato fuori dal campo",
+      fr: "Un avenir réécrit : un nouveau rêve réalisé hors du court",
+      es: "Un futuro reescrito: un nuevo sueño logrado fuera de la cancha",
+    },
+    body: {
+      ko: "차근차근 준비한 끝에 2024년 대학원에 진학했고, 2026년 졸업했습니다. 지금 그는 워싱턴 D.C. 조지타운 대학병원에서 간호사로 일합니다. 모든 길이 순탄하지는 않았지만, 그 하나하나의 경험이 오늘의 그를 만들었습니다. 코트 위의 선수로 시작한 아이가, 코트 밖에서 전혀 다른 꿈을 이뤄 낸 것입니다.",
+      en: "After preparing step by step, she entered graduate school in 2024 and graduated in 2026. Today she works as a nurse at Georgetown University Hospital in Washington D.C. Not every road was smooth, but each experience made her who she is. A child who began as a player on the court realized an entirely different dream off of it.",
+      zh: "一步一个脚印地准备，她于2024年读研，并于2026年毕业。如今，她在华盛顿特区的乔治城大学医院担任护士。并非每条路都平坦，但正是那一段段经历造就了今天的她。一个以球场选手身份起步的孩子，在球场之外实现了截然不同的梦想。",
+      ja: "一歩ずつ準備を重ね、2024年に大学院へ進み、2026年に卒業しました。今、彼女はワシントンD.C.のジョージタウン大学病院で看護師として働いています。すべての道が平坦だったわけではありませんが、その一つひとつの経験が今の彼女をつくりました。コート上の選手として始まった子が、コートの外でまったく別の夢を叶えたのです。",
+      it: "Preparandosi passo dopo passo, nel 2024 entrò alla scuola di specializzazione e si laureò nel 2026. Oggi lavora come infermiera al Georgetown University Hospital di Washington D.C. Non tutte le strade furono lisce, ma ogni esperienza l'ha resa ciò che è. Una bambina che era partita come giocatrice in campo ha realizzato un sogno del tutto diverso fuori da esso.",
+      fr: "En se préparant pas à pas, elle est entrée en études supérieures en 2024 et a obtenu son diplôme en 2026. Aujourd'hui, elle est infirmière au Georgetown University Hospital à Washington D.C. Toutes les routes n'ont pas été faciles, mais chaque expérience a fait d'elle ce qu'elle est. Une enfant qui avait commencé comme joueuse sur le court a réalisé un rêve tout autre en dehors de celui-ci.",
+      es: "Preparándose paso a paso, ingresó al posgrado en 2024 y se graduó en 2026. Hoy trabaja como enfermera en el Hospital Universitario de Georgetown, en Washington D.C. No todos los caminos fueron fáciles, pero cada experiencia la hizo quien es. Una niña que empezó como jugadora en la cancha logró un sueño completamente distinto fuera de ella.",
+    },
+    imageAlt: {
+      ko: "조지타운 대학병원 간호사로 근무하는 현재",
+      en: "Now working as a nurse at Georgetown University Hospital",
+      zh: "如今在乔治城大学医院担任护士",
+      ja: "現在、ジョージタウン大学病院で看護師として勤務",
+      it: "Oggi infermiera al Georgetown University Hospital",
+      fr: "Aujourd'hui infirmière au Georgetown University Hospital",
+      es: "Hoy enfermera en el Hospital Universitario de Georgetown",
+    },
+  },
+];
+
+/** 사진이 들어오기 전까지 자리를 지키는 프레임. src 가 있으면 실제 사진으로 교체. */
+function StoryFrame({
+  src,
+  alt,
+  place,
+  priority = false,
+}: {
+  src?: string;
+  alt: string;
+  place: string;
+  priority?: boolean;
+}) {
+  return (
+    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-line bg-court-deep shadow-xl ring-1 ring-black/5">
+      {src ? (
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          priority={priority}
+          sizes="(max-width: 1024px) 100vw, 50vw"
+          className="object-cover"
+        />
+      ) : (
+        <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-court-gradient px-6 text-center">
+          <span className="font-display text-xs font-bold uppercase tracking-[0.28em] text-white/60">
+            {place}
+          </span>
+          <span className="h-px w-12 bg-white/25" aria-hidden />
+          <span className="text-[11px] font-medium tracking-wide text-white/45">
+            {alt}
+          </span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export async function MentoringStory() {
+  const locale = await getLocale();
+  const t = (b: I18nText) => pick(locale, b);
+
+  return (
+    <>
+      {/* 인트로 — 화자 소개 */}
+      <Section id="mentoring-story">
+        <div className="mx-auto max-w-3xl">
+          <SectionHeading
+            eyebrow="GCM Mentoring"
+            title={pick(locale, {
+              ko: "한 아이의 미래를 함께 설계하는 일",
+              en: "Designing a child's future, together",
+              zh: "与您一同设计一个孩子的未来",
+              ja: "一人の子どもの未来を、共に設計すること",
+              it: "Progettare insieme il futuro di un bambino",
+              fr: "Concevoir ensemble l'avenir d'un enfant",
+              es: "Diseñar juntos el futuro de un niño",
+            })}
+            lead={pick(locale, {
+              ko: "구미의 테니스 코트에서 시작해 워싱턴 D.C.의 병원에 이르기까지 — GCM 멘토링이 함께한 오희진의 성장 이야기입니다.",
+              en: "From a tennis court in Gumi to a hospital in Washington D.C. — the growth story of Oh Hee-jin, walked together with GCM mentoring.",
+              zh: "从龟尾的网球场到华盛顿特区的医院——这是在GCM陪伴下，吴熙珍一路成长的故事。",
+              ja: "亀尾のテニスコートから、ワシントンD.C.の病院まで——GCMのメンタリングが共に歩んだオ・ヒジンの成長物語です。",
+              it: "Da un campo da tennis a Gumi a un ospedale di Washington D.C.: la storia di crescita di Oh Hee-jin, percorsa insieme al mentoring di GCM.",
+              fr: "D'un court de tennis à Gumi à un hôpital de Washington D.C. : l'histoire de la croissance d'Oh Hee-jin, parcourue avec le mentorat de GCM.",
+              es: "De una cancha de tenis en Gumi a un hospital en Washington D.C.: la historia de crecimiento de Oh Hee-jin, recorrida junto al mentoring de GCM.",
+            })}
+          />
+          <p className="mt-8 break-keep text-[15px] leading-relaxed text-muted">
+            {pick(locale, {
+              ko: "“안녕하세요. 저는 지금 미국 워싱턴 D.C. 조지타운 대학병원에서 간호사로 일하는 오희진입니다. GCM 오성국 원장의 동생이기도 합니다.”",
+              en: "“Hello. I'm Oh Hee-jin, now working as a nurse at Georgetown University Hospital in Washington, D.C. I'm also the younger sibling of GCM's director, Oh Seong-gook.”",
+              zh: "“您好，我是吴熙珍，现在在美国华盛顿特区的乔治城大学医院担任护士，也是GCM吴成国院长的妹妹。”",
+              ja: "“こんにちは。私は今、アメリカ・ワシントンD.C.のジョージタウン大学病院で看護師として働くオ・ヒジンです。GCMオ・ソングク院長の妹でもあります。”",
+              it: "“Salve. Sono Oh Hee-jin, oggi infermiera al Georgetown University Hospital di Washington D.C. Sono anche la sorella minore del direttore di GCM, Oh Seong-gook.”",
+              fr: "“Bonjour. Je suis Oh Hee-jin, aujourd'hui infirmière au Georgetown University Hospital à Washington D.C. Je suis aussi la jeune sœur du directeur de GCM, Oh Seong-gook.”",
+              es: "“Hola. Soy Oh Hee-jin, hoy enfermera en el Hospital Universitario de Georgetown, en Washington D.C. También soy la hermana menor del director de GCM, Oh Seong-gook.”",
+            })}
+          </p>
+        </div>
+      </Section>
+
+      {/* 챕터 — 좌우 교차 미디어 */}
+      <Section compact className="pt-0">
+        <div className="mx-auto flex max-w-5xl flex-col gap-16 sm:gap-24">
+          {CHAPTERS.map((c, i) => (
+            <div
+              key={c.no}
+              className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-14"
+            >
+              <div className={i % 2 === 1 ? "lg:order-2" : ""}>
+                <StoryFrame
+                  src={c.image}
+                  alt={t(c.imageAlt)}
+                  place={t(c.place)}
+                  priority={i === 0}
+                />
+              </div>
+              <div className={i % 2 === 1 ? "lg:order-1" : ""}>
+                <p className="font-display text-xs font-bold uppercase tracking-[0.22em] text-court-bright">
+                  {c.no} · {t(c.place)}
+                </p>
+                <h3 className="mt-3 break-keep font-display text-2xl font-bold leading-snug text-ink sm:text-3xl">
+                  {t(c.title)}
+                </h3>
+                <p className="mt-4 break-keep text-[15px] leading-relaxed text-muted">
+                  {t(c.body)}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      {/* 테마 풀쿼트 — 부모의 선택이 아이의 인생을 바꾼다 */}
+      <Section tone="court">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="break-keep font-display text-2xl font-bold leading-snug sm:text-4xl">
+            {pick(locale, {
+              ko: "아이는 스스로 고를 수 없는 기회가 있습니다. 그 문을 여는 것은, 곁에 선 어른의 선택입니다.",
+              en: "There are opportunities a child cannot choose alone. What opens that door is the choice of the adult standing beside them.",
+              zh: "有些机会，孩子无法自己选择。打开那扇门的，是身旁大人的选择。",
+              ja: "子どもには、自分では選べない機会があります。その扉を開くのは、傍らに立つ大人の選択です。",
+              it: "Ci sono opportunità che un bambino non può scegliere da solo. Ad aprire quella porta è la scelta dell'adulto che gli sta accanto.",
+              fr: "Il est des occasions qu'un enfant ne peut choisir seul. Ce qui ouvre cette porte, c'est le choix de l'adulte à ses côtés.",
+              es: "Hay oportunidades que un niño no puede elegir solo. Lo que abre esa puerta es la elección del adulto que está a su lado.",
+            })}
+          </p>
+          <p className="mx-auto mt-6 max-w-2xl break-keep leading-relaxed text-white/85">
+            {pick(locale, {
+              ko: "한국인이 없는 낯선 캠퍼스를 택한 것은 그의 바람이 아니라 부모의 판단이었습니다. 그리고 그 한 번의 선택이, 장학생에서 병원 간호사에 이르는 완전히 다른 인생을 열었습니다. 부모의 선택은 아이가 가 보지 못한 길의 문을 엽니다.",
+              en: "Choosing an unfamiliar campus with no Koreans was not her wish but her parents' judgment. And that single choice opened an entirely different life — from scholarship student to hospital nurse. A parent's choice opens the door to a road the child has never seen.",
+              zh: "选择一个没有韩国人的陌生校园，并非她的意愿，而是父母的判断。正是那一次选择，开启了一段截然不同的人生——从奖学金学生到医院护士。父母的选择，为孩子打开通往未曾走过之路的门。",
+              ja: "韓国人のいない見知らぬキャンパスを選んだのは、本人の願いではなく親の判断でした。そしてその一度の選択が、奨学生から病院の看護師へと、まったく別の人生を開いたのです。親の選択は、子どもがまだ見たことのない道の扉を開きます。",
+              it: "Scegliere un campus sconosciuto senza coreani non fu il suo desiderio, ma il giudizio dei genitori. E quell'unica scelta aprì una vita del tutto diversa: da studentessa con borsa a infermiera in ospedale. La scelta di un genitore apre la porta di una strada che il figlio non ha mai visto.",
+              fr: "Choisir un campus inconnu sans Coréens n'était pas son souhait, mais le jugement de ses parents. Et ce seul choix a ouvert une vie tout autre — d'étudiante boursière à infirmière hospitalière. Le choix d'un parent ouvre la porte d'un chemin que l'enfant n'a jamais vu.",
+              es: "Elegir un campus desconocido sin coreanos no fue su deseo, sino el criterio de sus padres. Y esa única elección abrió una vida completamente distinta: de estudiante becada a enfermera de hospital. La elección de un padre abre la puerta de un camino que el hijo nunca ha visto.",
+            })}
+          </p>
+        </div>
+      </Section>
+
+      {/* 원장 멘토십 강조 */}
+      <Section>
+        <div className="mx-auto max-w-3xl">
+          <p className="font-display text-xs font-bold uppercase tracking-[0.22em] text-court-bright">
+            {pick(locale, {
+              ko: "유학은 출발점이지, 종착점이 아닙니다",
+              en: "Study abroad is a starting point, not a destination",
+              zh: "留学是起点，而非终点",
+              ja: "留学は出発点であって、終着点ではありません",
+              it: "Studiare all'estero è un punto di partenza, non un traguardo",
+              fr: "Étudier à l'étranger est un point de départ, pas une destination",
+              es: "Estudiar fuera es un punto de partida, no un destino",
+            })}
+          </p>
+          <h2 className="mt-4 break-keep font-display text-2xl font-bold leading-tight text-ink sm:text-4xl">
+            {pick(locale, {
+              ko: "왜 멘토가 필요한가 — 그리고 왜 오성국 원장인가",
+              en: "Why a mentor matters — and why Director Oh Seong-gook",
+              zh: "为什么需要导师——以及为什么是吴成国院长",
+              ja: "なぜメンターが必要か——そしてなぜオ・ソングク院長なのか",
+              it: "Perché un mentore conta e perché il direttore Oh Seong-gook",
+              fr: "Pourquoi un mentor compte — et pourquoi le directeur Oh Seong-gook",
+              es: "Por qué importa un mentor y por qué el director Oh Seong-gook",
+            })}
+          </h2>
+          <div className="mt-6 space-y-5 break-keep text-[15px] leading-relaxed text-muted">
+            <p>
+              {pick(locale, {
+                ko: "많은 학생이 유학을 떠나고도 학업을 끝까지 잇지 못하고 돌아옵니다. 그 이유 중 하나는, 낯선 환경에서 계속 동기를 부여하고 가능성을 보여 줄 멘토의 부재입니다. 언어·학업·운동·장학금 유지·생활 관리까지 — 아이 혼자 감당하기엔 너무 많은 짐입니다. 그는 그 무게를 직접 겪었습니다.",
+                en: "Many students go abroad yet return without finishing their studies. One reason is the absence of a mentor who keeps motivating them and showing them what's possible in an unfamiliar place. Language, academics, athletics, keeping a scholarship, managing daily life — it is far too much for a child to carry alone. She carried that weight herself.",
+                zh: "许多学生远赴海外，却未能坚持完成学业便返回。原因之一，是缺少一位能在陌生环境中持续给予动力、让他们看见可能性的导师。语言、学业、训练、维持奖学金、生活管理——这一切对一个孩子来说太过沉重。她亲身背负过这份重量。",
+                ja: "多くの学生が留学に出ても、学業を最後まで続けられずに帰ってきます。その理由の一つが、慣れない環境で動機を与え続け、可能性を見せてくれるメンターの不在です。言語・学業・運動・奨学金の維持・生活管理まで——子ども一人で背負うにはあまりに多い荷物です。彼女はその重さを身をもって経験しました。",
+                it: "Molti studenti vanno all'estero ma tornano senza finire gli studi. Una ragione è l'assenza di un mentore che continui a motivarli e a mostrare loro ciò che è possibile in un luogo sconosciuto. Lingua, studio, sport, mantenere la borsa, gestire la vita quotidiana: è troppo perché un ragazzo lo porti da solo. Lei ha portato quel peso in prima persona.",
+                fr: "Beaucoup d'étudiants partent à l'étranger mais reviennent sans achever leurs études. L'une des raisons est l'absence d'un mentor qui continue de les motiver et de leur montrer le possible dans un lieu inconnu. Langue, études, sport, maintien de la bourse, gestion du quotidien : c'est bien trop lourd à porter seul pour un enfant. Elle a porté ce poids elle-même.",
+                es: "Muchos estudiantes se van al extranjero y regresan sin terminar sus estudios. Una razón es la ausencia de un mentor que siga motivándolos y mostrándoles lo posible en un lugar desconocido. Idioma, estudios, deporte, mantener la beca, gestionar la vida diaria: es demasiado para que un niño lo cargue solo. Ella llevó ese peso en persona.",
+              })}
+            </p>
+            <p>
+              {pick(locale, {
+                ko: "그 모든 어려움을 누구보다 잘 아는 사람이 바로 오빠, 오성국 원장입니다. GCM이 믿는 멘토링은 아이를 해외로 ‘보내는’ 데서 끝나지 않습니다. 떠난 뒤에도 동기를 부여하고, 학업과 진로를 함께 관리하며, 흔들리는 순간마다 곁을 지키는 것 — 학생 한 명 한 명이 스스로 선택한 길에서 끝내 꿈을 이루도록 끝까지 함께하는 것입니다.",
+                en: "The person who understands all of those hardships better than anyone is her brother, Director Oh Seong-gook. The mentoring GCM believes in does not end with 'sending' a child abroad. It keeps motivating them after they leave, manages their academics and career alongside them, and stays close through every wavering moment — walking with each student all the way, until they realize the dream on the path they chose.",
+                zh: "比任何人都更懂这些艰难的，正是她的哥哥——吴成国院长。GCM所信奉的导师之道，并不止于把孩子“送”出国。它在孩子离开后仍持续给予动力，与他们一同管理学业与前程，在每一个动摇的时刻守在身旁——陪每一位学生走到最后，直到他们在自己选择的路上实现梦想。",
+                ja: "そのすべての困難を誰よりもよく知る人こそ、兄であるオ・ソングク院長です。GCMが信じるメンタリングは、子どもを海外へ‘送り出す’ことで終わりません。旅立った後も動機を与え続け、学業と進路を共に管理し、揺れるたびに傍らを守る——一人ひとりの学生が自ら選んだ道で最後まで夢を叶えられるよう、共に歩み続けることです。",
+                it: "La persona che comprende tutte queste difficoltà meglio di chiunque altro è suo fratello, il direttore Oh Seong-gook. Il mentoring in cui GCM crede non finisce con il 'mandare' un ragazzo all'estero. Continua a motivarlo dopo la partenza, ne gestisce studio e carriera al suo fianco e gli resta vicino in ogni momento di incertezza, camminando con ogni studente fino in fondo, finché non realizza il sogno sulla strada che ha scelto.",
+                fr: "Celui qui comprend toutes ces épreuves mieux que quiconque, c'est son frère, le directeur Oh Seong-gook. Le mentorat auquel GCM croit ne s'arrête pas à « envoyer » un enfant à l'étranger. Il continue de le motiver après le départ, gère ses études et son orientation à ses côtés, et reste proche à chaque moment d'hésitation — marchant avec chaque élève jusqu'au bout, jusqu'à ce qu'il réalise son rêve sur la voie qu'il a choisie.",
+                es: "Quien comprende todas esas dificultades mejor que nadie es su hermano, el director Oh Seong-gook. El mentoring en el que GCM cree no termina con 'enviar' a un niño al extranjero. Sigue motivándolo tras su partida, gestiona sus estudios y su carrera a su lado y permanece cerca en cada momento de duda, caminando con cada estudiante hasta el final, hasta que cumple el sueño en el camino que eligió.",
+              })}
+            </p>
+          </div>
+          <div className="mt-8">
+            <Button href="/coaches#coach-director" variant="court">
+              {pick(locale, {
+                ko: "오성국 대표 약력 보러가기",
+                en: "See Director Oh Seong-gook's bio",
+                zh: "查看吴成国代表的简历",
+                ja: "オ・ソングク代表の経歴を見る",
+                it: "Vedi il profilo del direttore Oh Seong-gook",
+                fr: "Voir le parcours du directeur Oh Seong-gook",
+                es: "Ver la trayectoria del director Oh Seong-gook",
+              })}
+            </Button>
+          </div>
+        </div>
+      </Section>
+
+      {/* 마무리 CTA */}
+      <Section tone="muted">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="break-keep font-display text-2xl font-bold leading-snug text-ink sm:text-3xl">
+            {pick(locale, {
+              ko: "“한 아이의 미래가 걸린 문제입니다.”",
+              en: "“A child's whole future is at stake.”",
+              zh: "“这关乎一个孩子的未来。”",
+              ja: "“一人の子どもの未来がかかった問題です。”",
+              it: "“È in gioco l'intero futuro di un bambino.”",
+              fr: "“C'est tout l'avenir d'un enfant qui est en jeu.”",
+              es: "“Está en juego todo el futuro de un niño.”",
+            })}
+          </p>
+          <p className="mt-4 break-keep leading-relaxed text-muted">
+            {pick(locale, {
+              ko: "다음 이야기의 주인공은 당신의 아이일 수 있습니다. 유학의 출발부터 그 너머의 성장까지, GCM이 끝까지 함께 설계하겠습니다.",
+              en: "The hero of the next story could be your child. From the start of study abroad to the growth beyond it, GCM will design the whole path with you.",
+              zh: "下一个故事的主角，或许就是您的孩子。从留学的起点到其后的成长，GCM将与您一同规划全程。",
+              ja: "次の物語の主人公は、あなたのお子さまかもしれません。留学の出発から、その先の成長まで、GCMが最後まで共に設計します。",
+              it: "Il protagonista della prossima storia potrebbe essere tuo figlio. Dall'inizio dello studio all'estero alla crescita oltre di esso, GCM progetterà con te l'intero percorso.",
+              fr: "Le héros de la prochaine histoire pourrait être votre enfant. Du début des études à l'étranger à la croissance au-delà, GCM concevra tout le parcours avec vous.",
+              es: "El protagonista de la próxima historia podría ser tu hijo. Desde el inicio de los estudios en el extranjero hasta el crecimiento más allá, GCM diseñará todo el camino contigo.",
+            })}
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <Button href="/consulting" variant="court">
+              {pick(locale, {
+                ko: "유학 · 멘토링 상담 신청",
+                en: "Request study-abroad & mentoring consultation",
+                zh: "申请留学 · 导师咨询",
+                ja: "留学 · メンタリング相談を申し込む",
+                it: "Richiedi una consulenza di studio e mentoring",
+                fr: "Demander un conseil études & mentorat",
+                es: "Solicitar asesoría de estudios y mentoring",
+              })}
+            </Button>
+            <Button href="/gcm-story" variant="outline">
+              {pick(locale, {
+                ko: "GCM 스토리",
+                en: "GCM Story",
+                zh: "GCM 故事",
+                ja: "GCM ストーリー",
+                it: "La storia di GCM",
+                fr: "L'histoire de GCM",
+                es: "La historia de GCM",
+              })}
+            </Button>
+          </div>
+        </div>
+      </Section>
+    </>
+  );
+}
