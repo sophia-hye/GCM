@@ -23,6 +23,7 @@ type Chapter = {
 const CHAPTERS: Chapter[] = [
   {
     no: "01",
+    image: "/img/mentoring/ch01.webp",
     place: {
       ko: "대한민국 · 명지대학교",
       en: "Korea · Myongji University",
@@ -51,17 +52,18 @@ const CHAPTERS: Chapter[] = [
       es: "De niña, tomó una raqueta junto a su hermano. Soñando con ser una jugadora de clase mundial, dejó la escuela para entrenar en una academia y compitió para el equipo profesional de la ciudad de Gumi. Pero tras preguntarse si ser jugadora era de verdad todo su futuro, ingresó en la Universidad Myongji y se volcó en sus estudios. Fue su primera gran elección.",
     },
     imageAlt: {
-      ko: "한국에서 테니스 선수로 훈련하던 시절",
-      en: "Training as a tennis player in Korea",
-      zh: "在韩国作为网球选手训练的时期",
-      ja: "韓国でテニス選手として練習していた頃",
-      it: "L'allenamento come tennista in Corea",
-      fr: "L'entraînement comme joueuse de tennis en Corée",
-      es: "El entrenamiento como tenista en Corea",
+      ko: "테니스 선수로 뛰던 시절",
+      en: "Her days competing as a tennis player",
+      zh: "作为网球选手征战的时期",
+      ja: "テニス選手としてプレーしていた頃",
+      it: "I suoi anni da tennista agonista",
+      fr: "Ses années de compétition comme joueuse de tennis",
+      es: "Sus años compitiendo como tenista",
     },
   },
   {
     no: "02",
+    image: "/img/mentoring/ch02.webp",
     place: {
       ko: "미국 · 한국인이 없던 캠퍼스",
       en: "United States · a campus with no Koreans",
@@ -101,6 +103,7 @@ const CHAPTERS: Chapter[] = [
   },
   {
     no: "03",
+    image: "/img/mentoring/ch03.webp",
     place: {
       ko: "워싱턴 D.C. · JTCC 아카데미",
       en: "Washington D.C. · JTCC Academy",
@@ -140,6 +143,7 @@ const CHAPTERS: Chapter[] = [
   },
   {
     no: "04",
+    image: "/img/mentoring/ch04.webp",
     place: {
       ko: "워싱턴 D.C. · 조지타운 대학병원",
       en: "Washington D.C. · Georgetown University Hospital",
@@ -258,6 +262,26 @@ export async function MentoringStory() {
               es: "“Hola. Soy Oh Hee-jin, hoy enfermera en el Hospital Universitario de Georgetown, en Washington D.C. También soy la hermana menor del director de GCM, Oh Seong-gook.”",
             })}
           </p>
+        </div>
+
+        <div className="mx-auto mt-12 max-w-5xl overflow-hidden rounded-3xl shadow-xl ring-1 ring-black/5">
+          <Image
+            src="/img/mentoring/hero.webp"
+            alt={pick(locale, {
+              ko: "간호사가 된 오희진이 청진기를 들고 있는 모습",
+              en: "Oh Hee-jin, now a nurse, holding a stethoscope",
+              zh: "成为护士的吴熙珍手持听诊器",
+              ja: "看護師となったオ・ヒジンが聴診器を手にしている様子",
+              it: "Oh Hee-jin, oggi infermiera, con uno stetoscopio in mano",
+              fr: "Oh Hee-jin, aujourd'hui infirmière, tenant un stéthoscope",
+              es: "Oh Hee-jin, hoy enfermera, sosteniendo un estetoscopio",
+            })}
+            width={2000}
+            height={1333}
+            priority
+            sizes="(max-width: 1024px) 100vw, 1024px"
+            className="h-auto w-full"
+          />
         </div>
       </Section>
 
@@ -382,6 +406,66 @@ export async function MentoringStory() {
                 es: "Ver la trayectoria del director Oh Seong-gook",
               })}
             </Button>
+          </div>
+        </div>
+      </Section>
+
+      {/* 여정 앨범 — 테니스에서 간호까지의 순간들 */}
+      <Section compact>
+        <div className="mx-auto max-w-5xl">
+          <p className="font-display text-xs font-bold uppercase tracking-[0.22em] text-court-bright">
+            {pick(locale, {
+              ko: "여정의 순간들",
+              en: "Moments from the journey",
+              zh: "旅程中的瞬间",
+              ja: "旅の瞬間",
+              it: "Momenti del percorso",
+              fr: "Moments du parcours",
+              es: "Momentos del camino",
+            })}
+          </p>
+          <h2 className="mt-3 break-keep font-display text-2xl font-bold leading-tight text-ink sm:text-3xl">
+            {pick(locale, {
+              ko: "코트에서 간호까지, 함께 걸은 길",
+              en: "From the court to nursing, a path walked together",
+              zh: "从球场到护理，一同走过的路",
+              ja: "コートから看護まで、共に歩んだ道",
+              it: "Dal campo all'assistenza infermieristica, una strada percorsa insieme",
+              fr: "Du court aux soins infirmiers, un chemin parcouru ensemble",
+              es: "De la cancha a la enfermería, un camino recorrido juntos",
+            })}
+          </h2>
+
+          <div className="mt-8 columns-1 gap-4 sm:columns-2 lg:columns-3 [&>*]:mb-4 [&>*]:break-inside-avoid">
+            {[
+              { src: "/img/mentoring/album-3.webp", w: 1200, h: 675 },
+              { src: "/img/mentoring/album-1.webp", w: 1125, h: 2000 },
+              { src: "/img/mentoring/album-4.webp", w: 748, h: 496 },
+              { src: "/img/mentoring/album-2.webp", w: 1200, h: 1511 },
+              { src: "/img/mentoring/album-5.webp", w: 1200, h: 800 },
+            ].map((img) => (
+              <div
+                key={img.src}
+                className="overflow-hidden rounded-2xl border border-line bg-court-deep"
+              >
+                <Image
+                  src={img.src}
+                  alt={pick(locale, {
+                    ko: "오희진의 성장 여정 사진",
+                    en: "A photo from Oh Hee-jin's growth journey",
+                    zh: "吴熙珍成长旅程中的一张照片",
+                    ja: "オ・ヒジンの成長の旅の一枚",
+                    it: "Una foto del percorso di crescita di Oh Hee-jin",
+                    fr: "Une photo du parcours d'Oh Hee-jin",
+                    es: "Una foto del camino de crecimiento de Oh Hee-jin",
+                  })}
+                  width={img.w}
+                  height={img.h}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="h-auto w-full"
+                />
+              </div>
+            ))}
           </div>
         </div>
       </Section>
