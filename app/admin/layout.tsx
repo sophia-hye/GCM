@@ -16,6 +16,7 @@ const menu = [
   { label: "프로그램(상점) 관리", href: "/admin/programs" },
   { label: "GCM Festival at Hannam 관리", href: "/admin/events" },
   { label: "워크북 요청", href: "/admin/workbook-requests" },
+  { label: "서포터즈 요청", href: "/admin/supporter-requests" },
   { label: "이야기 게시판", href: "/admin/voices" },
   { label: "고객 관리(문의)", href: "/admin/inquiries" },
   { label: "갤러리 관리", href: "/admin/gallery" },

@@ -87,6 +87,7 @@ export const nav = [
     items: [
       { label: "GCM Festival at Hannam", href: "/events/gcm-festival-at-hannam" },
       { label: "Membership", href: "/membership" },
+      { label: "Supporters", href: "/supporters" },
     ],
   },
   {
