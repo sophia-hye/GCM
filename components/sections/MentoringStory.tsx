@@ -318,9 +318,21 @@ export async function MentoringStory() {
       </Section>
 
       {/* 테마 풀쿼트 — 부모의 선택이 아이의 인생을 바꾼다 */}
-      <Section tone="court">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="break-keep font-display text-2xl font-bold leading-snug sm:text-4xl">
+      <section className="relative overflow-hidden bg-court-gradient py-24 text-white sm:py-36">
+        {/* 부모가 아이 손을 잡고 일출을 향해 난 길을 함께 걷는 장면 — '부모의 선택이 문을 연다' 배경 */}
+        <Image
+          src="/img/mentoring/parent-choice.webp"
+          alt="부모가 아이의 손을 잡고 일출을 향해 난 길을 함께 걸어가는 모습"
+          fill
+          sizes="100vw"
+          className="pointer-events-none select-none object-cover object-center"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/70 via-black/55 to-black/75"
+        />
+        <div className="relative mx-auto max-w-3xl px-5 text-center sm:px-8">
+          <p className="break-keep font-display text-2xl font-bold leading-snug drop-shadow-sm sm:text-4xl">
             {pick(locale, {
               ko: "아이는 스스로 고를 수 없는 기회가 있습니다. 그 문을 여는 것은, 곁에 선 어른의 선택입니다.",
               en: "There are opportunities a child cannot choose alone. What opens that door is the choice of the adult standing beside them.",
@@ -331,7 +343,7 @@ export async function MentoringStory() {
               es: "Hay oportunidades que un niño no puede elegir solo. Lo que abre esa puerta es la elección del adulto que está a su lado.",
             })}
           </p>
-          <p className="mx-auto mt-6 max-w-2xl break-keep leading-relaxed text-white/85">
+          <p className="mx-auto mt-6 max-w-2xl break-keep leading-relaxed text-white/90 drop-shadow-sm">
             {pick(locale, {
               ko: "한국인이 없는 낯선 캠퍼스를 택한 것은 그의 바람이 아니라 부모의 판단이었습니다. 그리고 그 한 번의 선택이, 장학생에서 병원 간호사에 이르는 완전히 다른 인생을 열었습니다. 부모의 선택은 아이가 가 보지 못한 길의 문을 엽니다.",
               en: "Choosing an unfamiliar campus with no Koreans was not her wish but her parents' judgment. And that single choice opened an entirely different life — from scholarship student to hospital nurse. A parent's choice opens the door to a road the child has never seen.",
@@ -343,7 +355,7 @@ export async function MentoringStory() {
             })}
           </p>
         </div>
-      </Section>
+      </section>
 
       {/* 원장 멘토십 강조 */}
       <Section>
