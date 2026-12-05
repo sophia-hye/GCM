@@ -334,24 +334,24 @@ export async function MentoringStory() {
         <div className="relative mx-auto max-w-3xl px-5 text-center sm:px-8">
           <p className="break-keep font-display text-2xl font-bold leading-snug drop-shadow-sm sm:text-4xl">
             {pick(locale, {
-              ko: "아이는 스스로 고를 수 없는 기회가 있습니다. 그 문을 여는 것은, 곁에 선 어른의 선택입니다.",
-              en: "There are opportunities a child cannot choose alone. What opens that door is the choice of the adult standing beside them.",
-              zh: "有些机会，孩子无法自己选择。打开那扇门的，是身旁大人的选择。",
-              ja: "子どもには、自分では選べない機会があります。その扉を開くのは、傍らに立つ大人の選択です。",
-              it: "Ci sono opportunità che un bambino non può scegliere da solo. Ad aprire quella porta è la scelta dell'adulto che gli sta accanto.",
-              fr: "Il est des occasions qu'un enfant ne peut choisir seul. Ce qui ouvre cette porte, c'est le choix de l'adulte à ses côtés.",
-              es: "Hay oportunidades que un niño no puede elegir solo. Lo que abre esa puerta es la elección del adulto que está a su lado.",
+              ko: "자녀에게 ‘미래의 기회’를 만드는 것은, 지금 부모님의 선택입니다.",
+              en: "What creates a child's future opportunities is a parent's choice, made today.",
+              zh: "为孩子创造‘未来的机会’的，是父母此刻的选择。",
+              ja: "子どもに‘未来の機会’をつくるのは、今の親の選択です。",
+              it: "A creare le ‘opportunità future’ di un figlio è la scelta che un genitore compie oggi.",
+              fr: "Ce qui crée les « opportunités d'avenir » d'un enfant, c'est le choix que fait un parent aujourd'hui.",
+              es: "Lo que crea las ‘oportunidades futuras’ de un hijo es la elección que un padre toma hoy.",
             })}
           </p>
           <p className="mx-auto mt-6 max-w-2xl break-keep leading-relaxed text-white/90 drop-shadow-sm">
             {pick(locale, {
-              ko: "한국인이 없는 낯선 캠퍼스를 택한 것은 제 바람이 아니라 부모님의 판단이었습니다. 그리고 그 한 번의 선택이, 장학생에서 병원 간호사에 이르는 완전히 다른 인생을 열었습니다. 부모의 선택은 아이가 가 보지 못한 길의 문을 엽니다.",
-              en: "Choosing an unfamiliar campus with no Koreans was not my wish but my parents' judgment. And that single choice opened an entirely different life — from scholarship student to hospital nurse. A parent's choice opens the door to a road the child has never seen.",
-              zh: "选择一个没有韩国人的陌生校园，并非我的意愿，而是父母的判断。正是那一次选择，开启了一段截然不同的人生——从奖学金学生到医院护士。父母的选择，为孩子打开通往未曾走过之路的门。",
-              ja: "韓国人のいない見知らぬキャンパスを選んだのは、私の願いではなく親の判断でした。そしてその一度の選択が、奨学生から病院の看護師へと、まったく別の人生を開いたのです。親の選択は、子どもがまだ見たことのない道の扉を開きます。",
-              it: "Scegliere un campus sconosciuto senza coreani non fu il mio desiderio, ma il giudizio dei miei genitori. E quell'unica scelta aprì una vita del tutto diversa: da studentessa con borsa a infermiera in ospedale. La scelta di un genitore apre la porta di una strada che il figlio non ha mai visto.",
-              fr: "Choisir un campus inconnu sans Coréens n'était pas mon souhait, mais le jugement de mes parents. Et ce seul choix a ouvert une vie tout autre — d'étudiante boursière à infirmière hospitalière. Le choix d'un parent ouvre la porte d'un chemin que l'enfant n'a jamais vu.",
-              es: "Elegir un campus desconocido sin coreanos no fue mi deseo, sino el criterio de mis padres. Y esa única elección abrió una vida completamente distinta: de estudiante becada a enfermera de hospital. La elección de un padre abre la puerta de un camino que el hijo nunca ha visto.",
+              ko: "한국인이 없는 환경을 선택한 것은 부모님의 판단이었습니다. 그리고 그 한 번의 선택이, 장학생의 기회를 대학병원 간호사에 이르는 완전히 다른 인생으로 바꾸었습니다. 지금 부모님께서 내리시는 결정이, 수많은 기회로 한 아이의 인생을 다르게 만듭니다.",
+              en: "Choosing an environment with no Koreans was the parents' decision. And that single choice turned a scholarship opportunity into an entirely different life — all the way to a university-hospital nurse. The decision parents make today reshapes a child's life through countless opportunities.",
+              zh: "选择一个没有韩国人的环境，是父母的决定。正是那一次选择，把一个奖学金的机会，变成了直至大学医院护士的截然不同的人生。父母此刻所做的决定，会以无数机会改变一个孩子的人生。",
+              ja: "韓国人のいない環境を選んだのは、親の判断でした。そしてその一度の選択が、奨学生としての機会を、大学病院の看護師に至るまったく別の人生へと変えました。今、親が下す決断が、数えきれない機会となって一人の子どもの人生を変えていきます。",
+              it: "Scegliere un ambiente senza coreani fu la decisione dei genitori. E quell'unica scelta trasformò l'opportunità di una borsa di studio in una vita del tutto diversa, fino a diventare infermiera in un ospedale universitario. La decisione che i genitori prendono oggi ridisegna la vita di un figlio attraverso infinite opportunità.",
+              fr: "Choisir un environnement sans Coréens fut la décision des parents. Et ce seul choix a transformé l'opportunité d'une bourse en une vie tout autre, jusqu'à devenir infirmière dans un hôpital universitaire. La décision que les parents prennent aujourd'hui remodèle la vie d'un enfant à travers d'innombrables opportunités.",
+              es: "Elegir un entorno sin coreanos fue la decisión de los padres. Y esa única elección convirtió la oportunidad de una beca en una vida completamente distinta, hasta llegar a ser enfermera en un hospital universitario. La decisión que los padres toman hoy transforma la vida de un hijo a través de innumerables oportunidades.",
             })}
           </p>
         </div>
