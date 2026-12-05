@@ -373,36 +373,36 @@ export async function MentoringStory() {
           </p>
           <h2 className="mt-4 break-keep font-display text-2xl font-bold leading-tight text-ink sm:text-4xl">
             {pick(locale, {
-              ko: "왜 멘토가 필요한가 — 그리고 왜 오성국 원장인가",
-              en: "Why a mentor matters — and why Director Oh Seong-gook",
-              zh: "为什么需要导师——以及为什么是吴成国院长",
-              ja: "なぜメンターが必要か——そしてなぜオ・ソングク院長なのか",
-              it: "Perché un mentore conta e perché il direttore Oh Seong-gook",
-              fr: "Pourquoi un mentor compte — et pourquoi le directeur Oh Seong-gook",
-              es: "Por qué importa un mentor y por qué el director Oh Seong-gook",
+              ko: "왜 오성국 대표 원장인가",
+              en: "Why Executive Director Oh Seong-gook",
+              zh: "为什么是吴成国代表院长",
+              ja: "なぜオ・ソングク代表院長なのか",
+              it: "Perché il direttore esecutivo Oh Seong-gook",
+              fr: "Pourquoi le directeur exécutif Oh Seong-gook",
+              es: "Por qué el director ejecutivo Oh Seong-gook",
             })}
           </h2>
           <div className="mt-6 space-y-5 break-keep text-[15px] leading-relaxed text-muted">
             <p>
               {pick(locale, {
-                ko: "많은 학생이 유학을 떠나고도 학업을 끝까지 잇지 못하고 돌아옵니다. 그 이유 중 하나는, 낯선 환경에서 계속 동기를 부여하고 가능성을 보여 줄 멘토의 부재입니다. 언어·학업·운동·장학금 유지·생활 관리까지 — 아이 혼자 감당하기엔 너무 많은 짐입니다. 저는 그 무게를 직접 겪었습니다.",
-                en: "Many students go abroad yet return without finishing their studies. One reason is the absence of a mentor who keeps motivating them and showing them what's possible in an unfamiliar place. Language, academics, athletics, keeping a scholarship, managing daily life — it is far too much for a child to carry alone. I carried that weight myself.",
-                zh: "许多学生远赴海外，却未能坚持完成学业便返回。原因之一，是缺少一位能在陌生环境中持续给予动力、让他们看见可能性的导师。语言、学业、训练、维持奖学金、生活管理——这一切对一个孩子来说太过沉重。我亲身背负过这份重量。",
-                ja: "多くの学生が留学に出ても、学業を最後まで続けられずに帰ってきます。その理由の一つが、慣れない環境で動機を与え続け、可能性を見せてくれるメンターの不在です。言語・学業・運動・奨学金の維持・生活管理まで——子ども一人で背負うにはあまりに多い荷物です。私はその重さを身をもって経験しました。",
-                it: "Molti studenti vanno all'estero ma tornano senza finire gli studi. Una ragione è l'assenza di un mentore che continui a motivarli e a mostrare loro ciò che è possibile in un luogo sconosciuto. Lingua, studio, sport, mantenere la borsa, gestire la vita quotidiana: è troppo perché un ragazzo lo porti da solo. Ho portato quel peso in prima persona.",
-                fr: "Beaucoup d'étudiants partent à l'étranger mais reviennent sans achever leurs études. L'une des raisons est l'absence d'un mentor qui continue de les motiver et de leur montrer le possible dans un lieu inconnu. Langue, études, sport, maintien de la bourse, gestion du quotidien : c'est bien trop lourd à porter seul pour un enfant. J'ai porté ce poids moi-même.",
-                es: "Muchos estudiantes se van al extranjero y regresan sin terminar sus estudios. Una razón es la ausencia de un mentor que siga motivándolos y mostrándoles lo posible en un lugar desconocido. Idioma, estudios, deporte, mantener la beca, gestionar la vida diaria: es demasiado para que un niño lo cargue solo. Llevé ese peso en persona.",
+                ko: "벌써 미국 생활 6년차입니다. 현지에서도 많은 유학생이 학업을 끝까지 잇지 못하고 돌아갑니다. 그 이유 중 하나는, 낯선 환경에서도 계속 동기를 부여하고 가능성을 믿어 주는 멘토의 부재입니다. 언어·학업·운동·장학금 유지·생활 관리까지 — 혼자 감당하기엔 큰 부담이라는 것을, 제가 직접 겪었기에 온전히 공감합니다.",
+                en: "I'm already in my sixth year of life in America. Even here, many international students return home without finishing their studies. One reason is the absence of a mentor who keeps motivating them and believing in their potential, even in an unfamiliar place. Language, academics, athletics, keeping a scholarship, managing daily life — I know firsthand how heavy a burden that is to carry alone, so I understand it completely.",
+                zh: "我在美国生活已经是第六个年头了。即便在当地，也有许多留学生没能坚持完成学业便返回。原因之一，是缺少一位在陌生环境中仍不断给予动力、相信你潜力的导师。语言、学业、训练、维持奖学金、生活管理——独自承担是多么沉重的负担，我亲身经历过，所以能够完全感同身受。",
+                ja: "アメリカでの生活はもう6年目です。現地でも、多くの留学生が学業を最後まで続けられずに帰っていきます。その理由の一つが、慣れない環境でも動機を与え続け、可能性を信じてくれるメンターの不在です。言語・学業・運動・奨学金の維持・生活管理まで——一人で抱えるには大きな負担だということを、私自身が経験したからこそ、心から共感できます。",
+                it: "Vivo in America già da sei anni. Anche qui, molti studenti internazionali tornano a casa senza finire gli studi. Una ragione è l'assenza di un mentore che, anche in un ambiente estraneo, continui a motivarli e a credere nel loro potenziale. Lingua, studio, sport, mantenere la borsa, gestire la vita quotidiana: so per esperienza diretta quanto sia pesante portarlo da soli, perciò lo comprendo pienamente.",
+                fr: "Cela fait déjà six ans que je vis en Amérique. Même ici, beaucoup d'étudiants étrangers rentrent chez eux sans achever leurs études. L'une des raisons est l'absence d'un mentor qui, même dans un environnement inconnu, continue de les motiver et de croire en leur potentiel. Langue, études, sport, maintien de la bourse, gestion du quotidien : je sais d'expérience à quel point ce fardeau est lourd à porter seul, c'est pourquoi je le comprends pleinement.",
+                es: "Ya llevo seis años viviendo en América. Incluso aquí, muchos estudiantes internacionales regresan a casa sin terminar sus estudios. Una razón es la ausencia de un mentor que, aun en un entorno desconocido, siga motivándolos y creyendo en su potencial. Idioma, estudios, deporte, mantener la beca, gestionar la vida diaria: sé por experiencia propia lo pesada que es esa carga a solas, por eso lo comprendo por completo.",
               })}
             </p>
             <p>
               {pick(locale, {
-                ko: "그 모든 어려움을 누구보다 잘 아는 사람이 바로 오빠, 오성국 원장입니다. GCM이 믿는 멘토링은 아이를 해외로 ‘보내는’ 데서 끝나지 않습니다. 떠난 뒤에도 동기를 부여하고, 학업과 진로를 함께 관리하며, 흔들리는 순간마다 곁을 지키는 것 — 학생 한 명 한 명이 스스로 선택한 길에서 끝내 꿈을 이루도록 끝까지 함께하는 것입니다.",
-                en: "The person who understands all of those hardships better than anyone is my brother, Director Oh Seong-gook. The mentoring GCM believes in does not end with 'sending' a child abroad. It keeps motivating them after they leave, manages their academics and career alongside them, and stays close through every wavering moment — walking with each student all the way, until they realize the dream on the path they chose.",
-                zh: "比任何人都更懂这些艰难的，正是我的哥哥——吴成国院长。GCM所信奉的导师之道，并不止于把孩子“送”出国。它在孩子离开后仍持续给予动力，与他们一同管理学业与前程，在每一个动摇的时刻守在身旁——陪每一位学生走到最后，直到他们在自己选择的路上实现梦想。",
-                ja: "そのすべての困難を誰よりもよく知る人こそ、兄であるオ・ソングク院長です。GCMが信じるメンタリングは、子どもを海外へ‘送り出す’ことで終わりません。旅立った後も動機を与え続け、学業と進路を共に管理し、揺れるたびに傍らを守る——一人ひとりの学生が自ら選んだ道で最後まで夢を叶えられるよう、共に歩み続けることです。",
-                it: "La persona che comprende tutte queste difficoltà meglio di chiunque altro è mio fratello, il direttore Oh Seong-gook. Il mentoring in cui GCM crede non finisce con il 'mandare' un ragazzo all'estero. Continua a motivarlo dopo la partenza, ne gestisce studio e carriera al suo fianco e gli resta vicino in ogni momento di incertezza, camminando con ogni studente fino in fondo, finché non realizza il sogno sulla strada che ha scelto.",
-                fr: "Celui qui comprend toutes ces épreuves mieux que quiconque, c'est mon frère, le directeur Oh Seong-gook. Le mentorat auquel GCM croit ne s'arrête pas à « envoyer » un enfant à l'étranger. Il continue de le motiver après le départ, gère ses études et son orientation à ses côtés, et reste proche à chaque moment d'hésitation — marchant avec chaque élève jusqu'au bout, jusqu'à ce qu'il réalise son rêve sur la voie qu'il a choisie.",
-                es: "Quien comprende todas esas dificultades mejor que nadie es mi hermano, el director Oh Seong-gook. El mentoring en el que GCM cree no termina con 'enviar' a un niño al extranjero. Sigue motivándolo tras su partida, gestiona sus estudios y su carrera a su lado y permanece cerca en cada momento de duda, caminando con cada estudiante hasta el final, hasta que cumple el sueño en el camino que eligió.",
+                ko: "그 모든 어려움을 겪던 그때, 저보다 제 상황을 객관적으로 바라보며 멘토가 되어 주신 분이 바로 제 오빠, 오성국 대표 원장님입니다. GCM이 믿는 멘토링은 자녀를 해외로 ‘보내는’ 데서 끝나지 않습니다. 오히려 그때부터가 ‘시작’입니다. 지속적인 동기부여와 학업·진로 코칭·멘토링으로 어떤 순간에도 곁을 지키며, 스스로 선택한 길에서 끝내 꿈을 이룰 수 있도록 끝까지 함께합니다.",
+                en: "Through all of those hardships, the one who saw my situation more objectively than I could and became my mentor was my own brother, Executive Director Oh Seong-gook. The mentoring GCM believes in does not end with 'sending' a child abroad — that is where it 'begins.' With constant encouragement and coaching for academics and career, it stays beside each student through every moment, walking with them all the way, until they realize their dream on the path they chose.",
+                zh: "在经历那一切艰难的时候，比我更客观地看待我处境、成为我导师的，正是我的哥哥——吴成国代表院长。GCM所信奉的导师之道，并不止于把孩子‘送’出国。恰恰是从那一刻起，才是‘开始’。通过持续的激励，以及学业与前程的辅导和陪伴，在任何时刻都守在身旁——陪他们走到最后，直到在自己选择的路上实现梦想。",
+                ja: "そのすべての困難を経験していたとき、私自身よりも私の状況を客観的に見つめ、メンターになってくれたのが、ほかでもない兄のオ・ソングク代表院長です。GCMが信じるメンタリングは、子どもを海外へ‘送り出す’ことで終わりません。むしろ、そこからが‘始まり’です。絶え間ない動機づけと、学業・進路のコーチングやメンタリングで、どんな瞬間も傍らを守り、自ら選んだ道で最後まで夢を叶えられるよう、ともに歩み続けます。",
+                it: "In mezzo a tutte quelle difficoltà, chi seppe guardare la mia situazione più obiettivamente di me stessa e divenne il mio mentore fu proprio mio fratello, il direttore esecutivo Oh Seong-gook. Il mentoring in cui GCM crede non finisce con il 'mandare' un figlio all'estero: è proprio da lì che 'comincia'. Con una motivazione costante e un accompagnamento per studio e carriera, resta accanto a ogni studente in ogni momento, camminando con lui fino in fondo, finché non realizza il suo sogno sulla strada che ha scelto.",
+                fr: "Au milieu de toutes ces épreuves, celui qui a su regarder ma situation plus objectivement que moi-même et est devenu mon mentor, c'est justement mon frère, le directeur exécutif Oh Seong-gook. Le mentorat auquel GCM croit ne s'arrête pas à « envoyer » un enfant à l'étranger : c'est précisément là que tout « commence ». Par une motivation constante et un accompagnement pour les études et l'orientation, il reste auprès de chaque élève à chaque instant, marchant avec lui jusqu'au bout, jusqu'à ce qu'il réalise son rêve sur la voie qu'il a choisie.",
+                es: "En medio de todas esas dificultades, quien supo mirar mi situación con más objetividad que yo misma y se convirtió en mi mentor fue precisamente mi hermano, el director ejecutivo Oh Seong-gook. El mentoring en el que GCM cree no termina con 'enviar' a un hijo al extranjero: es justo ahí donde 'comienza'. Con una motivación constante y acompañamiento en los estudios y la carrera, permanece junto a cada estudiante en todo momento, caminando con él hasta el final, hasta que cumple su sueño en el camino que eligió.",
               })}
             </p>
           </div>
