@@ -104,22 +104,33 @@ export async function Insights() {
             <Link
               key={s.slug}
               href={`/insights/${s.slug}`}
-              className="group flex flex-col rounded-2xl border border-line bg-card p-6 transition-colors hover:border-court"
+              className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-card transition-colors hover:border-court"
             >
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-court">
-                {pick(locale, s.category)}
-              </p>
-              <h3 className="mt-2 break-keep font-display text-lg font-bold leading-snug text-ink transition-colors group-hover:text-court sm:text-xl">
-                {s.title}
-              </h3>
-              <p className="mt-1 text-sm font-medium text-muted">{s.org}</p>
-              <p className="mt-3 text-sm leading-relaxed text-ink/80">{pick(locale, s.teaser)}</p>
-              <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-court">
-                {READ_MORE}
-                <span aria-hidden className="transition-transform group-hover:translate-x-0.5">
-                  →
+              <div className="relative aspect-[16/9] w-full overflow-hidden bg-line/40">
+                <Image
+                  src={s.image}
+                  alt=""
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+              </div>
+              <div className="flex flex-1 flex-col p-6">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-court">
+                  {pick(locale, s.category)}
+                </p>
+                <h3 className="mt-2 break-keep font-display text-lg font-bold leading-snug text-ink transition-colors group-hover:text-court sm:text-xl">
+                  {s.title}
+                </h3>
+                <p className="mt-1 text-sm font-medium text-muted">{s.org}</p>
+                <p className="mt-3 text-sm leading-relaxed text-ink/80">{pick(locale, s.teaser)}</p>
+                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-court">
+                  {READ_MORE}
+                  <span aria-hidden className="transition-transform group-hover:translate-x-0.5">
+                    →
+                  </span>
                 </span>
-              </span>
+              </div>
             </Link>
           ))}
         </div>
