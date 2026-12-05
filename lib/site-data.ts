@@ -68,6 +68,7 @@ export const nav = [
       { label: "Kids", href: "/kids" },
       { label: "Scholars", href: "/scholarship" },
       { label: "Alumni Network", href: "/alumni" },
+      { label: "US College Map", href: "/us-colleges" },
     ],
   },
   {
