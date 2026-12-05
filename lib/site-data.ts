@@ -66,7 +66,6 @@ export const nav = [
       { label: "Winter Training", href: "/elite-program/winter-training" },
       { label: "Amateurs", href: "/amateurs" },
       { label: "Kids", href: "/kids" },
-      { label: "Kids Curriculum", href: "/kids-curriculum" },
       { label: "Scholars", href: "/scholarship" },
       { label: "Alumni Network", href: "/alumni" },
     ],
@@ -75,6 +74,7 @@ export const nav = [
     label: "Our Story",
     items: [
       { label: "GCM Story", href: "/gcm-story" },
+      { label: "Mentoring Story", href: "/mentoring" },
       { label: "Insights", href: "/insights" },
       { label: "Testimonial", href: "/testimonial" },
       { label: "Gallery", href: "/gallery" },
@@ -87,6 +87,7 @@ export const nav = [
     items: [
       { label: "GCM Festival at Hannam", href: "/events/gcm-festival-at-hannam" },
       { label: "Membership", href: "/membership" },
+      { label: "Supporters", href: "/supporters" },
     ],
   },
   {

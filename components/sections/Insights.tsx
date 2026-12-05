@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Link } from "@/components/i18n/Link";
 import { Section, SectionHeading } from "@/components/ui";
 import { getLocale } from "@/lib/i18n";
@@ -79,27 +80,57 @@ export async function Insights() {
           </div>
         </div>
 
+        <div className="mt-12 overflow-hidden rounded-3xl shadow-xl ring-1 ring-black/5">
+          <Image
+            src="/img/insights-hero.webp"
+            alt={pick(locale, {
+              ko: "위에서 내려다본 클레이 테니스 코트와 플레이하는 선수 — 근거로 보는 테니스의 가치",
+              en: "Aerial view of a clay tennis court with a player in motion — the value of tennis, read through evidence",
+              zh: "俯瞰红土网球场与挥拍中的选手 — 以依据审视网球的价值",
+              ja: "上から見下ろしたクレーコートとプレーする選手 — 根拠で見るテニスの価値",
+              it: "Veduta dall'alto di un campo in terra battuta con una giocatrice in azione — il valore del tennis letto attraverso le evidenze",
+              fr: "Vue aérienne d'un court en terre battue avec une joueuse en action — la valeur du tennis, lue à travers les preuves",
+              es: "Vista aérea de una pista de tierra batida con una jugadora en acción — el valor del tenis, leído a través de la evidencia",
+            })}
+            width={2000}
+            height={857}
+            sizes="(max-width: 1024px) 100vw, 1024px"
+            className="h-auto w-full"
+          />
+        </div>
+
         <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {INSIGHT_SOURCES.map((s) => (
             <Link
               key={s.slug}
               href={`/insights/${s.slug}`}
-              className="group flex flex-col rounded-2xl border border-line bg-card p-6 transition-colors hover:border-court"
+              className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-card transition-colors hover:border-court"
             >
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-court">
-                {pick(locale, s.category)}
-              </p>
-              <h3 className="mt-2 break-keep font-display text-lg font-bold leading-snug text-ink transition-colors group-hover:text-court sm:text-xl">
-                {s.title}
-              </h3>
-              <p className="mt-1 text-sm font-medium text-muted">{s.org}</p>
-              <p className="mt-3 text-sm leading-relaxed text-ink/80">{pick(locale, s.teaser)}</p>
-              <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-court">
-                {READ_MORE}
-                <span aria-hidden className="transition-transform group-hover:translate-x-0.5">
-                  →
+              <div className="relative aspect-[16/9] w-full overflow-hidden bg-line/40">
+                <Image
+                  src={s.image}
+                  alt=""
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+              </div>
+              <div className="flex flex-1 flex-col p-6">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-court">
+                  {pick(locale, s.category)}
+                </p>
+                <h3 className="mt-2 break-keep font-display text-lg font-bold leading-snug text-ink transition-colors group-hover:text-court sm:text-xl">
+                  {s.title}
+                </h3>
+                <p className="mt-1 text-sm font-medium text-muted">{s.org}</p>
+                <p className="mt-3 text-sm leading-relaxed text-ink/80">{pick(locale, s.teaser)}</p>
+                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-court">
+                  {READ_MORE}
+                  <span aria-hidden className="transition-transform group-hover:translate-x-0.5">
+                    →
+                  </span>
                 </span>
-              </span>
+              </div>
             </Link>
           ))}
         </div>

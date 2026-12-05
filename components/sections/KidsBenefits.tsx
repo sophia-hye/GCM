@@ -2,8 +2,7 @@ import { type ReactNode } from "react";
 import { Section, SectionHeading, Container } from "@/components/ui";
 import { Reveal } from "@/components/ui/Reveal";
 import { getLocale } from "@/lib/i18n";
-import { pick, type Locale } from "@/lib/i18n-pick";
-import { site } from "@/lib/site-data";
+import { pick, localizeHref, type Locale } from "@/lib/i18n-pick";
 import { getContentMap, cmsText } from "@/lib/cms";
 import { KB_TEXT, KIDS_REASONS, type Bi } from "@/lib/kids-content";
 
@@ -128,31 +127,29 @@ export async function KidsBenefits() {
           <h2 className="mt-3 break-keep font-display text-2xl font-black sm:text-3xl">
             {cx("kids.vip.title", KB_TEXT.vipTitle)}
           </h2>
-          <p className="mx-auto mt-4 max-w-xl break-keep text-sm leading-relaxed text-ink/85 sm:text-base">
+          <p className="mx-auto mt-4 max-w-xl break-keep text-sm leading-relaxed text-ink sm:text-[1rem]">
             {cx("kids.vip.desc", KB_TEXT.vipDesc)}
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <a
-              href={site.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#curriculum"
               className="rounded-full bg-court px-7 py-3.5 text-sm font-bold text-white transition hover:bg-court-deep"
             >
               {pick(locale, {
-                ko: "인스타그램 DM으로 신청하기 →",
-                en: "Apply via Instagram DM →",
-                zh: "通过 Instagram 私信申请 →",
-                ja: "Instagram DM で申し込む →",
-                it: "Richiedi via DM su Instagram →",
-                fr: "Demander par DM Instagram →",
-                es: "Solicitar por DM de Instagram →",
+                ko: "키즈 커리큘럼 자세히 보기 →",
+                en: "See the Kids Curriculum →",
+                zh: "查看儿童课程 →",
+                ja: "キッズ・カリキュラムを見る →",
+                it: "Scopri il curriculum Kids →",
+                fr: "Voir le programme Kids →",
+                es: "Ver el currículo Kids →",
               })}
             </a>
             <a
-              href="/contact"
+              href={localizeHref("/contact", locale)}
               className="rounded-full border border-line px-7 py-3.5 text-sm font-bold text-ink transition hover:border-court-bright"
             >
-              {pick(locale, { ko: "상담 문의", en: "Contact us", zh: "咨询垂询", ja: "お問い合わせ", it: "Contattaci", fr: "Nous contacter", es: "Contáctanos" })}
+              {pick(locale, { ko: "상담 신청", en: "Book a consultation", zh: "预约咨询", ja: "相談を申し込む", it: "Prenota una consulenza", fr: "Demander une consultation", es: "Solicitar consulta" })}
             </a>
           </div>
         </Reveal>

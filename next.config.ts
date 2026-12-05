@@ -39,6 +39,8 @@ const nextConfig: NextConfig = {
       },
       // Why Tennis 페이지 폐지 → 콘텐츠를 아마추어 페이지 하단으로 이동(구 URL 보존)
       { source: "/why-tennis", destination: "/amateurs", permanent: true },
+      // Kids Curriculum 페이지 폐지 → Kids 페이지로 통합(구 URL 보존, 커리큘럼 섹션 앵커로)
+      { source: "/kids-curriculum", destination: "/kids#curriculum", permanent: true },
     ];
   },
 };

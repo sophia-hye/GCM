@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { Link } from "@/components/i18n/Link";
@@ -76,6 +77,18 @@ export default async function InsightDetailPage({
               es: "Todos los Insights",
             })}
           </Link>
+
+          <div className="mt-6 overflow-hidden rounded-3xl shadow-xl ring-1 ring-black/5">
+            <Image
+              src={item.image}
+              alt={`${item.org} — ${item.title}`}
+              width={1400}
+              height={792}
+              priority
+              sizes="(max-width: 768px) 100vw, 768px"
+              className="h-auto w-full"
+            />
+          </div>
 
           <p className="mt-8 text-xs font-semibold uppercase tracking-[0.18em] text-court">
             {pick(locale, item.category)}
