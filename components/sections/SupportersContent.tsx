@@ -346,25 +346,37 @@ export function SupportersContent() {
         </div>
       </Section>
 
-      {/* 11. 마무리 */}
-      <Section tone="court">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="font-display text-xs font-bold uppercase tracking-[0.22em] text-court-bright">
+      {/* 11. 마무리 (CTA) */}
+      <section className="relative overflow-hidden bg-court-gradient py-24 sm:py-36">
+        {/* 석양 코트를 함께 걸어나가는 어른과 선수 — CTA 배경 */}
+        <Image
+          src="/img/supporters/cta.webp"
+          alt="석양이 내린 클레이 코트를 어깨를 감싼 채 함께 걸어나가는 어른과 주니어 선수"
+          fill
+          sizes="100vw"
+          className="pointer-events-none select-none object-cover object-center"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/80"
+        />
+        <div className="relative mx-auto max-w-3xl px-5 text-center sm:px-8">
+          <p className="font-display text-xs font-bold uppercase tracking-[0.22em] text-court-bright drop-shadow">
             GCM 엘리트 육성 · 서포터즈 · 보육원 장학재단 연계
           </p>
-          <h2 className="mt-5 break-keep font-display text-2xl font-bold leading-tight sm:text-4xl">
+          <h2 className="mt-5 break-keep font-display text-2xl font-bold leading-tight text-white drop-shadow-sm sm:text-4xl">
             유소년 선수들의 내일과 미래를 함께 만들어 갈
             <br className="hidden sm:block" /> 가장 따뜻한 어른이 되어주세요
           </h2>
-          <p className="mx-auto mt-6 max-w-2xl break-keep leading-relaxed text-white/85">
+          <p className="mx-auto mt-6 max-w-2xl break-keep leading-relaxed text-white/90 drop-shadow-sm">
             오늘 우리가 건넨 진심 어린 응원은 훗날 세상을 더 크게 품는 훌륭한 차세대 &ldquo;진짜 어른&rdquo;으로
             돌아옵니다.
           </p>
-          <p className="mt-6 text-sm font-semibold text-white/70">
+          <p className="mt-6 text-sm font-semibold text-white/80 drop-shadow-sm">
             공식 파트너 제안 가능 · 현재 윌슨(Wilson) 단독 협의중
           </p>
         </div>
-      </Section>
+      </section>
     </>
   );
 }
