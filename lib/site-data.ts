@@ -47,44 +47,55 @@ export const instagramAccounts = [
   },
 ] as const;
 
-/** 상단 내비게이션 — 그룹 + 서브메뉴(드롭다운) */
+/**
+ * 상단 내비게이션 — 그룹 + 서브메뉴(드롭다운)
+ * 방문자 의도 기준 6그룹: About(정체성) · Programs(단계별 훈련) · Pathways(진학·진로)
+ * · Stories(성과·이야기) · Community(참여) · Store. 라벨은 영문으로 통일한다.
+ */
 export const nav = [
   {
-    label: "Why GCM",
+    label: "About",
     items: [
-      { label: "About", href: "/about" },
-      { label: "대표원장 인사말", href: "/director-message" },
+      { label: "About GCM", href: "/about" },
+      { label: "Director's Message", href: "/director-message" },
+      { label: "Coaches", href: "/coaches" },
       { label: "Why Junior Tennis", href: "/why-junior-tennis" },
-      { label: "Our Coaches", href: "/coaches" },
     ],
   },
   {
-    label: "Who we are",
+    label: "Programs",
+    items: [
+      { label: "Training System", href: "/training" },
+      { label: "Elite Program", href: "/elite-program" },
+      { label: "Winter Training", href: "/elite-program/winter-training" },
+      { label: "Kids", href: "/kids" },
+      { label: "Recreational", href: "/recreational" },
+    ],
+  },
+  {
+    label: "Pathways",
+    items: [
+      { label: "Consulting", href: "/consulting" },
+      { label: "Scholarship", href: "/scholarship" },
+      { label: "US College Map", href: "/us-colleges" },
+      { label: "Global Career Track", href: "/global-career-track" },
+      { label: "Alumni Network", href: "/alumni" },
+    ],
+  },
+  {
+    label: "Stories",
     items: [
       { label: "Players", href: "/players" },
-      { label: "Elite", href: "/elite-program" },
-      { label: "Winter Training", href: "/elite-program/winter-training" },
-      { label: "Amateurs", href: "/amateurs" },
-      { label: "Kids", href: "/kids" },
-      { label: "Scholars", href: "/scholarship" },
-      { label: "Alumni Network", href: "/alumni" },
-      { label: "US College Map", href: "/us-colleges" },
-    ],
-  },
-  {
-    label: "Our Story",
-    items: [
       { label: "GCM Story", href: "/gcm-story" },
       { label: "Mentoring Story", href: "/mentoring" },
+      { label: "Testimonials", href: "/testimonial" },
+      { label: "Match Feedback", href: "/match-feedback" },
       { label: "Insights", href: "/insights" },
-      { label: "Testimonial", href: "/testimonial" },
       { label: "Gallery", href: "/gallery" },
-      { label: "Consulting", href: "/consulting" },
     ],
   },
-  { label: "Match Feedback", href: "/match-feedback" },
   {
-    label: "Social Events",
+    label: "Community",
     items: [
       { label: "GCM Festival at Hannam", href: "/events/gcm-festival-at-hannam" },
       { label: "Membership", href: "/membership" },
