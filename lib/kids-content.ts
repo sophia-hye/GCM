@@ -38,13 +38,13 @@ export const KB_TEXT = {
     es: "Oferta especial GCM KIDS VIP",
   },
   vipDesc: {
-    ko: "지금 바로 DM으로 ‘VIP 체험수업’을 신청해 보세요. 아이의 성향과 체형을 고려한 전담 코치진의 1:1 밀착 상담을 제공해 드립니다.",
-    en: "Apply for a ‘VIP trial lesson’ by DM right now. Our dedicated coaches provide close 1:1 consultation tailored to your child's disposition and physique.",
-    zh: "现在就通过私信申请『VIP 体验课』。我们将由专属教练团队，结合孩子的性格与体型，提供 1:1 贴身咨询。",
-    ja: "今すぐ DM で『VIP 体験レッスン』をお申し込みください。お子さまの性格と体型を考慮した専任コーチ陣による 1:1 の綿密なカウンセリングを提供します。",
-    it: "Richiedi subito una «lezione di prova VIP» via DM. I nostri coach dedicati offrono una consulenza 1:1 ravvicinata, su misura per il carattere e la corporatura di tuo figlio.",
-    fr: "Demandez dès maintenant une « leçon d'essai VIP » par message privé. Nos coachs dédiés offrent un accompagnement rapproché en 1:1, adapté au tempérament et à la morphologie de votre enfant.",
-    es: "Solicita ahora una «clase de prueba VIP» por mensaje directo. Nuestro equipo de entrenadores dedicados ofrece una asesoría cercana 1:1, adaptada al carácter y la constitución de tu hijo.",
+    ko: "GCM 키즈 8단계 커리큘럼을 먼저 살펴보고, ‘VIP 체험수업’ 상담을 신청해 보세요. 아이의 성향과 체형을 고려한 전담 코치진의 1:1 밀착 상담을 제공해 드립니다.",
+    en: "Explore the GCM Kids 8-step curriculum first, then request a ‘VIP trial lesson’ consultation. Our dedicated coaches provide close 1:1 consultation tailored to your child's disposition and physique.",
+    zh: "先了解 GCM 儿童 8 阶段课程，再申请『VIP 体验课』咨询。我们将由专属教练团队，结合孩子的性格与体型，提供 1:1 贴身咨询。",
+    ja: "まず GCM キッズ 8ステップ・カリキュラムをご覧いただき、『VIP 体験レッスン』の相談をお申し込みください。お子さまの性格と体型を考慮した専任コーチ陣による 1:1 の綿密なカウンセリングを提供します。",
+    it: "Scopri prima il curriculum Kids GCM in 8 fasi, poi richiedi una consulenza per la «lezione di prova VIP». I nostri coach dedicati offrono una consulenza 1:1 ravvicinata, su misura per il carattere e la corporatura di tuo figlio.",
+    fr: "Découvrez d'abord le programme Kids GCM en 8 étapes, puis demandez une consultation pour une « leçon d'essai VIP ». Nos coachs dédiés offrent un accompagnement rapproché en 1:1, adapté au tempérament et à la morphologie de votre enfant.",
+    es: "Primero explora el currículo Kids GCM de 8 fases y luego solicita una asesoría para una «clase de prueba VIP». Nuestro equipo de entrenadores dedicados ofrece una asesoría cercana 1:1, adaptada al carácter y la constitución de tu hijo.",
   },
 };
 
