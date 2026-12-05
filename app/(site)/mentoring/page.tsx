@@ -9,13 +9,13 @@ export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   return pageMetadata({
     title: pick(locale, {
-      ko: "멘토링 스토리 — 한 아이의 미래를 함께 설계하는 일 | GCM 테니스 아카데미",
-      en: "Mentoring Story — Designing a Child's Future Together | GCM Tennis Academy",
-      zh: "导师故事 — 与您一同设计一个孩子的未来 | GCM 网球学院",
-      ja: "メンタリングストーリー — 一人の子どもの未来を共に設計する | GCM テニスアカデミー",
-      it: "Storia di mentoring — Progettare insieme il futuro di un bambino | GCM Tennis Academy",
-      fr: "Histoire de mentorat — Concevoir ensemble l'avenir d'un enfant | GCM Tennis Academy",
-      es: "Historia de mentoring — Diseñar juntos el futuro de un niño | GCM Tennis Academy",
+      ko: "멘토링 스토리 — 한 선수의 미래를 함께 설계하는 일 | GCM 테니스 아카데미",
+      en: "Mentoring Story — Designing a Player's Future Together | GCM Tennis Academy",
+      zh: "导师故事 — 与您一同设计一位球员的未来 | GCM 网球学院",
+      ja: "メンタリングストーリー — 一人の選手の未来を共に設計する | GCM テニスアカデミー",
+      it: "Storia di mentoring — Progettare insieme il futuro di un giocatore | GCM Tennis Academy",
+      fr: "Histoire de mentorat — Concevoir ensemble l'avenir d'un joueur | GCM Tennis Academy",
+      es: "Historia de mentoring — Diseñar juntos el futuro de un jugador | GCM Tennis Academy",
     }),
     description: pick(locale, {
       ko: "구미의 테니스 코트에서 워싱턴 D.C. 조지타운 대학병원 간호사까지 — 부모의 선택과 끝까지 함께하는 멘토십이 한 아이의 인생을 어떻게 바꾸는지, 오희진의 성장 이야기로 전합니다.",

@@ -3,6 +3,9 @@ import { getLocale } from "@/lib/i18n";
 import { pick } from "@/lib/i18n-pick";
 import { PageJsonLd } from "@/components/PageJsonLd";
 import { Recreational } from "@/components/sections/Recreational";
+import { TacticalTraining } from "@/components/sections/TacticalTraining";
+import { AmateurLifestyle } from "@/components/sections/AmateurLifestyle";
+import { WhyTennisLeaders } from "@/components/sections/WhyTennisLeaders";
 
 export async function generateMetadata(): Promise<import("next").Metadata> {
   const locale = await getLocale();
@@ -46,6 +49,9 @@ export default async function RecreationalPage() {
         path="/recreational"
       />
       <Recreational />
+      <TacticalTraining />
+      <AmateurLifestyle />
+      <WhyTennisLeaders />
     </div>
   );
 }

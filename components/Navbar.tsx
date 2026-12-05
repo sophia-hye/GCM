@@ -70,7 +70,7 @@ export function Navbar({ auth = null }: { auth?: NavAuth }) {
             "href" in group ? (
               <Link
                 key={group.label}
-                href={group.href}
+                href={(group as unknown as { href: string }).href}
                 className={`whitespace-nowrap px-3 py-2 text-sm font-medium transition-colors hover:opacity-80 ${linkColor}`}
               >
                 {group.label}
@@ -169,13 +169,14 @@ export function Navbar({ auth = null }: { auth?: NavAuth }) {
           <nav className="flex max-h-[76vh] flex-col gap-1 overflow-y-auto border-t border-line py-4">
             {nav.map((group) => {
               if ("href" in group) {
+                const groupHref = (group as unknown as { href: string }).href;
                 return (
                   <Link
                     key={group.label}
-                    href={group.href}
+                    href={groupHref}
                     onClick={() => setOpen(false)}
                     className={`rounded-lg px-2 py-2.5 text-sm font-semibold hover:bg-card ${
-                      pathname === group.href ? "text-court" : "text-ink"
+                      pathname === groupHref ? "text-court" : "text-ink"
                     }`}
                   >
                     {group.label}
