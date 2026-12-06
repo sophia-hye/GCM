@@ -2,7 +2,8 @@ import { pageMetadata } from "@/lib/page-metadata";
 import { getLocale } from "@/lib/i18n";
 import { pick } from "@/lib/i18n-pick";
 import { PageJsonLd } from "@/components/PageJsonLd";
-import { Recreational } from "@/components/sections/Recreational";
+import { AdultClasses } from "@/components/sections/AdultClasses";
+import { RecreationalClass } from "@/components/sections/RecreationalClass";
 import { TacticalTraining } from "@/components/sections/TacticalTraining";
 import { AmateurLifestyle } from "@/components/sections/AmateurLifestyle";
 import { WhyTennisLeaders } from "@/components/sections/WhyTennisLeaders";
@@ -11,22 +12,22 @@ export async function generateMetadata(): Promise<import("next").Metadata> {
   const locale = await getLocale();
   return pageMetadata({
     title: pick(locale, {
-      ko: "키즈 · 성인 테니스 클래스 | GCM 테니스 아카데미",
-      en: "Kids · Adult Tennis Class | GCM Tennis Academy",
-      zh: "少儿 · 成人网球课程 | GCM Tennis Academy",
-      ja: "キッズ・大人テニスクラス | GCM Tennis Academy",
-      it: "Corsi di tennis per bambini e adulti | GCM Tennis Academy",
-      fr: "Cours de tennis enfants · adultes | GCM Tennis Academy",
-      es: "Clases de tenis para niños y adultos | GCM Tennis Academy",
+      ko: "성인 테니스 클래스 — 취미반 · 전술반 | GCM 테니스 아카데미",
+      en: "Adult Tennis Classes — Social & Tactical | GCM Tennis Academy",
+      zh: "成人网球课程 — 兴趣班 · 战术班 | GCM Tennis Academy",
+      ja: "大人のテニスクラス — 趣味クラス・戦術クラス | GCM Tennis Academy",
+      it: "Corsi di tennis per adulti — Amatoriale e tattico | GCM Tennis Academy",
+      fr: "Cours de tennis pour adultes — Loisir et tactique | GCM Tennis Academy",
+      es: "Clases de tenis para adultos — Ocio y táctica | GCM Tennis Academy",
     }),
     description: pick(locale, {
-      ko: "키즈 클래스와 성인 입문반부터, 현역 플레잉 코치의 고강도 전술 트레이닝까지 — GCM 테니스 소셜 클럽.",
-      en: "From kids classes and adult beginner lessons to high-intensity tactical training with active playing coaches — the GCM Tennis Social Club.",
-      zh: "从少儿课程、成人入门班，到现役选手教练的高强度战术训练——GCM 网球社交俱乐部。",
-      ja: "キッズクラスや大人の入門クラスから、現役プレイングコーチによる高強度の戦術トレーニングまで——GCM テニスソーシャルクラブ。",
-      it: "Dai corsi per bambini e per principianti adulti all'allenamento tattico ad alta intensità con coach-giocatori in attività: il GCM Tennis Social Club.",
-      fr: "Des cours enfants et d'initiation adultes à l'entraînement tactique à haute intensité avec des coachs-joueurs en activité : le GCM Tennis Social Club.",
-      es: "Desde clases infantiles y de iniciación para adultos hasta el entrenamiento táctico de alta intensidad con entrenadores-jugadores en activo: el GCM Tennis Social Club.",
+      ko: "성인을 위한 두 가지 커리큘럼 — 즐기며 배우는 취미반과 현역 플레잉 코치의 고강도 전술반. GCM 테니스 소셜 클럽.",
+      en: "Two curricula for adults — a social class to enjoy and learn, and a high-intensity tactical class with active playing coaches. The GCM Tennis Social Club.",
+      zh: "面向成人的两种课程——边享受边学习的兴趣班，以及现役选手教练的高强度战术班。GCM 网球社交俱乐部。",
+      ja: "大人のための2つのカリキュラム——楽しみながら学ぶ趣味クラスと、現役プレイングコーチによる高強度の戦術クラス。GCM テニスソーシャルクラブ。",
+      it: "Due percorsi per adulti: una classe amatoriale per divertirsi e imparare e una classe tattica ad alta intensità con coach-giocatori in attività. Il GCM Tennis Social Club.",
+      fr: "Deux parcours pour adultes : une classe loisir pour s'amuser et apprendre et une classe tactique à haute intensité avec des coachs-joueurs en activité. Le GCM Tennis Social Club.",
+      es: "Dos itinerarios para adultos: una clase de ocio para disfrutar y aprender y una clase táctica de alta intensidad con entrenadores-jugadores en activo. El GCM Tennis Social Club.",
     }),
     path: "/recreational",
   });
@@ -38,18 +39,33 @@ export default async function RecreationalPage() {
     <div className="pt-16">
       <PageJsonLd
         name={pick(locale, {
-          ko: "키즈·성인 클래스",
-          en: "Kids · Adult Class",
-          zh: "少儿 · 成人课程",
-          ja: "キッズ・大人クラス",
-          it: "Corsi bambini e adulti",
-          fr: "Cours enfants · adultes",
-          es: "Clases para niños y adultos",
+          ko: "성인 테니스 클래스",
+          en: "Adult Tennis Classes",
+          zh: "成人网球课程",
+          ja: "大人のテニスクラス",
+          it: "Corsi di tennis per adulti",
+          fr: "Cours de tennis pour adultes",
+          es: "Clases de tenis para adultos",
         })}
         path="/recreational"
       />
-      <Recreational />
-      <TacticalTraining />
+      <AdultClasses />
+      <RecreationalClass
+        classKey="ADULT"
+        id="social-class"
+        eyebrow={pick(locale, {
+          ko: "취미반 · 입문",
+          en: "Social Class · Beginner",
+          zh: "兴趣班 · 入门",
+          ja: "趣味クラス・入門",
+          it: "Classe amatoriale · Principianti",
+          fr: "Classe loisir · Débutant",
+          es: "Clase de ocio · Iniciación",
+        })}
+      />
+      <div id="tactical-class" className="scroll-mt-16">
+        <TacticalTraining />
+      </div>
       <AmateurLifestyle />
       <WhyTennisLeaders />
     </div>

@@ -284,10 +284,10 @@ const enRecreational = {
     },
     {
       key: "ADULT",
-      title: "Adult Beginner Class",
-      age: "Adult beginner–novice",
-      desc: "An adult class for those picking up a racket for the first time — building the fundamentals of strokes, volleys and serves step by step.",
-      points: ["Grip · swing · footwork basics", "Stroke · volley · serve for beginners", "Court adaptation through rallies", "A relaxed adult small-group class"],
+      title: "Adult Social Class (Beginner)",
+      age: "Adult beginner–intermediate",
+      desc: "Great even if you've never held a racket — an adult hobby class to enjoy tennis while you learn, from fundamentals to rallies and games.",
+      points: ["Grip · swing · footwork basics", "Stroke · volley · serve", "Court adaptation through rallies", "A relaxed adult small-group vibe"],
     },
   ],
 };
@@ -384,9 +384,9 @@ const enSiteGuide = [
     no: "07",
     label: "Tennis Social Club",
     href: "/recreational",
-    title: "Kids Class & Adult Beginner · Tactical",
-    desc: "From kids and adult beginner fundamentals to high-intensity tactical training with active playing coaches.",
-    items: ["Kids class (ages 5–13)", "Adult beginner class", "Adult tactical class (advanced training)"],
+    title: "Adult Tennis Classes (Social · Tactical)",
+    desc: "A social class to enjoy and learn, plus a high-intensity tactical class with active playing coaches — two curricula.",
+    items: ["Adult social class (beginner)", "Adult tactical class (high-intensity)", "Amateur lifestyle · community"],
   },
   {
     no: "08",

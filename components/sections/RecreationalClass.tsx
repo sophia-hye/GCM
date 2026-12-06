@@ -13,11 +13,14 @@ export async function RecreationalClass({
   classKey,
   eyebrow,
   videoId,
+  id,
 }: {
   classKey: "KIDS" | "ADULT";
   eyebrow: string;
   /** 지정 시 좌측 이미지 대신 유튜브 쇼츠(세로)를 페이지 안에서 바로 재생한다. */
   videoId?: string;
+  /** 섹션 앵커 id (페이지 내 이동용). */
+  id?: string;
 }) {
   const locale = await getLocale();
   const { recreational } = getDict(locale);
@@ -26,7 +29,7 @@ export async function RecreationalClass({
   if (!c) return null;
 
   return (
-    <Section tone="muted">
+    <Section id={id} tone="muted">
       <SectionHeading eyebrow={eyebrow} title={c.title} lead={c.desc} />
       <div className="mt-12 grid gap-10 lg:grid-cols-2 lg:items-start">
         {videoId ? (
