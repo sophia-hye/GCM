@@ -18,7 +18,7 @@ export async function Recreational() {
   return (
     <Section id="recreational" tone="muted">
       <SectionHeading
-        eyebrow="Kids & Amateur Club"
+        eyebrow="Tennis Social Club"
         title={ui.recreationalTitle}
         lead={cmsText(map, "section.recreationalLead", recreational.lead, locale)}
       />

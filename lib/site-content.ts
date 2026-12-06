@@ -273,7 +273,7 @@ const enConsulting = {
 };
 
 const enRecreational = {
-  lead: "You don't have to be on the competitive team. We run kids and adult hobby classes to enjoy and learn.",
+  lead: "Classes for kids and adults picking up tennis for the first time. The fundamentals you build here lead into the high-intensity training of the adult tactical program.",
   classes: [
     {
       key: "KIDS",
@@ -284,10 +284,10 @@ const enRecreational = {
     },
     {
       key: "ADULT",
-      title: "Adult Amateur Class",
-      age: "Adult beginner–intermediate",
-      desc: "Tennis that starts as a hobby and is enjoyed properly — from basics to tactics and game play.",
-      points: ["Fundamentals · tactics classes", "Stroke · volley · serve", "Tactics · game play", "Club games · etiquette"],
+      title: "Adult Beginner Class",
+      age: "Adult beginner–novice",
+      desc: "Perfectly fine even if it's your first time holding a racket — a step-by-step adult entry course that builds the fundamentals of strokes, volleys and serves.",
+      points: ["Grip · swing · footwork basics", "Stroke · volley · serve for beginners", "Court adaptation through rallies", "Leads into the adult tactical training track"],
     },
   ],
 };
@@ -382,11 +382,11 @@ const enSiteGuide = [
   },
   {
     no: "07",
-    label: "Kids & Amateur",
+    label: "Tennis Social Club",
     href: "/recreational",
-    title: "Kids & Amateur Club",
-    desc: "Enjoy and learn even off the competitive team — kids and adult hobby classes.",
-    items: ["Kids class (ages 5–13)", "Adult amateur class", "Fundamentals · tactics · games"],
+    title: "Kids Class & Adult Beginner · Tactical",
+    desc: "From kids and adult beginner fundamentals to high-intensity tactical training with active playing coaches.",
+    items: ["Kids class (ages 5–13)", "Adult beginner class", "Adult tactical class (advanced training)"],
   },
   {
     no: "08",
@@ -525,7 +525,7 @@ export const UI = {
     safetyTitleAccent: "프로 OR 대학",
     safetyLead: "탄탄한 트레이닝을 기점으로, 프로와 대학 두 갈래의 길로 선수를 이끕니다.",
     pathwayLabel: "Player Pathway · 5단계 프로세스",
-    recreationalTitle: "키즈 & 아마추어 클럽",
+    recreationalTitle: "키즈 클래스 & 성인 입문반",
     contactTitle: "문의하기",
     contactLead: "궁금한 점이 있으신가요? 편하신 방법으로 연락 주세요.",
     galleryTitle: "갤러리",
@@ -557,7 +557,7 @@ export const UI = {
     safetyTitleAccent: "Pro OR College",
     safetyLead: "From a solid training base, we lead athletes down two paths: pro and college.",
     pathwayLabel: "Player Pathway · 5-Step Process",
-    recreationalTitle: "Kids & Amateur Club",
+    recreationalTitle: "Kids Class & Adult Beginner",
     contactTitle: "Contact Us",
     contactLead: "Have a question? Reach out in whatever way is easiest for you.",
     galleryTitle: "Gallery",
