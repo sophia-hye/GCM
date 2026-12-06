@@ -2,6 +2,7 @@
 
 import { useCallback, useMemo, useRef, useState } from "react";
 import Image from "next/image";
+import { Reveal } from "@/components/ui/Reveal";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { pick } from "@/lib/i18n-pick";
 import { US_MAP_VIEWBOX, US_STATE_SHAPES } from "@/lib/us-map";
@@ -33,6 +34,8 @@ function zoomTarget(bbox: DOMRect): VB {
   const cy = bbox.y + bbox.height / 2;
   return [cx - w / 2, cy - h / 2, w, h];
 }
+
+const pad2 = (n: number) => String(n).padStart(2, "0");
 
 export function UsSchoolsMap({ schools }: { schools: LocalizedUSSchool[] }) {
   const locale = useLocale();
@@ -67,7 +70,7 @@ export function UsSchoolsMap({ schools }: { schools: LocalizedUSSchool[] }) {
     if (rafRef.current) cancelAnimationFrame(rafRef.current);
     const start = vbRef.current;
     const t0 = performance.now();
-    const dur = 550;
+    const dur = 650;
     const step = (now: number) => {
       const k = Math.min(1, (now - t0) / dur);
       const e = easeInOutCubic(k);
@@ -112,13 +115,22 @@ export function UsSchoolsMap({ schools }: { schools: LocalizedUSSchool[] }) {
 
   const t = {
     intro: pick(locale, {
-      ko: "주를 누르면 지도가 확대되고, 그 주의 캠퍼스 사진과 대학 목록을 볼 수 있어요.",
-      en: "Tap a state to zoom in and see its campus photos and the universities located there.",
-      zh: "点击一个州即可放大，查看该州的校园照片与所在大学列表。",
-      ja: "州をタップすると拡大し、その州のキャンパス写真と大学一覧を表示します。",
-      it: "Tocca uno stato per ingrandirlo e vedere le foto dei campus e le università che ospita.",
-      fr: "Touchez un État pour zoomer et voir ses photos de campus et les universités qui s'y trouvent.",
-      es: "Toca un estado para ampliarlo y ver sus fotos de campus y las universidades que alberga.",
+      ko: "주를 누르면 지도가 확대되고, 그 주의 캠퍼스와 대학들이 한 편의 큐레이션처럼 펼쳐집니다.",
+      en: "Tap a state and the map zooms in, unfolding its campuses and universities like a curated feature.",
+      zh: "点击一个州，地图随即放大，将该州的校园与大学如一场策展般徐徐展开。",
+      ja: "州をタップすると地図が拡大し、その州のキャンパスと大学が一編のキュレーションのように広がります。",
+      it: "Tocca uno stato e la mappa si ingrandisce, svelando campus e università come in un servizio curato.",
+      fr: "Touchez un État : la carte zoome et déploie ses campus et universités comme un cahier curatorial.",
+      es: "Toca un estado y el mapa se amplía, desplegando sus campus y universidades como una curaduría.",
+    }),
+    curated: pick(locale, {
+      ko: "큐레이션 캠퍼스",
+      en: "Curated campuses",
+      zh: "策展校园",
+      ja: "キュレーション・キャンパス",
+      it: "Campus curati",
+      fr: "Campus en vitrine",
+      es: "Campus en exhibición",
     }),
     pickState: pick(locale, {
       ko: "대학이 있는 주",
@@ -166,7 +178,7 @@ export function UsSchoolsMap({ schools }: { schools: LocalizedUSSchool[] }) {
       es: "Wikipedia",
     }),
     alumni: pick(locale, {
-      ko: "GCM 동문 진학",
+      ko: "GCM 동문",
       en: "GCM alumnus",
       zh: "GCM 校友",
       ja: "GCM 卒業生",
@@ -178,186 +190,248 @@ export function UsSchoolsMap({ schools }: { schools: LocalizedUSSchool[] }) {
 
   return (
     <div className="grid gap-8 lg:grid-cols-[1.05fr_1fr] lg:items-start">
-      {/* 지도 */}
-      <div className="rounded-3xl border border-line bg-base p-4 sm:p-6">
-        <svg
-          viewBox={viewBox}
-          preserveAspectRatio="xMidYMid meet"
-          className="h-auto w-full"
-          role="img"
-          aria-label={pick(locale, {
-            ko: "미국 대학 지도",
-            en: "Map of U.S. universities",
-            zh: "美国大学地图",
-            ja: "アメリカの大学地図",
-            it: "Mappa delle università statunitensi",
-            fr: "Carte des universités américaines",
-            es: "Mapa de universidades de EE. UU.",
-          })}
-        >
-          {US_STATE_SHAPES.map((s) => {
-            const active = schoolsByState.has(s.id);
-            const isSelected = selected === s.id;
-            const count = schoolsByState.get(s.id)?.length ?? 0;
-            return (
-              <path
-                key={s.id}
-                ref={(el) => {
-                  pathRefs.current[s.id] = el;
-                }}
-                d={s.path}
-                vectorEffect="non-scaling-stroke"
-                className={[
-                  "stroke-white outline-none transition-colors",
-                  active
-                    ? isSelected
-                      ? "cursor-pointer fill-court"
-                      : "cursor-pointer fill-court/55 hover:fill-court/80"
-                    : "fill-ink/10",
-                ].join(" ")}
-                style={{ strokeWidth: 0.8 }}
-                onClick={active ? () => selectState(s.id) : undefined}
-                onKeyDown={
-                  active
-                    ? (e) => {
-                        if (e.key === "Enter" || e.key === " ") {
-                          e.preventDefault();
-                          selectState(s.id);
+      {/* 지도 — 갤러리 플레이트 */}
+      <div className="lg:sticky lg:top-24">
+        <div className="relative overflow-hidden rounded-[1.75rem] border border-line bg-gradient-to-br from-base to-card p-4 shadow-[0_1px_0_rgba(255,255,255,0.5)_inset,0_24px_60px_-40px_rgba(39,34,25,0.5)] sm:p-7">
+          <span className="pointer-events-none absolute right-6 top-4 font-accent text-xs italic tracking-wide text-ink/30">
+            United States
+          </span>
+          <svg
+            viewBox={viewBox}
+            preserveAspectRatio="xMidYMid meet"
+            className="h-auto w-full"
+            role="img"
+            aria-label={pick(locale, {
+              ko: "미국 대학 지도",
+              en: "Map of U.S. universities",
+              zh: "美国大学地图",
+              ja: "アメリカの大学地図",
+              it: "Mappa delle università statunitensi",
+              fr: "Carte des universités américaines",
+              es: "Mapa de universidades de EE. UU.",
+            })}
+          >
+            <defs>
+              <linearGradient id="gcmStateActive" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="var(--color-court)" />
+                <stop offset="100%" stopColor="var(--color-court-deep)" />
+              </linearGradient>
+              <filter id="gcmStateGlow" x="-40%" y="-40%" width="180%" height="180%">
+                <feDropShadow
+                  dx="0"
+                  dy="0.6"
+                  stdDeviation="1.6"
+                  floodColor="var(--color-court-deep)"
+                  floodOpacity="0.55"
+                />
+              </filter>
+            </defs>
+            {US_STATE_SHAPES.map((s) => {
+              const active = schoolsByState.has(s.id);
+              const isSelected = selected === s.id;
+              const dimmed = !!selected && active && !isSelected;
+              const count = schoolsByState.get(s.id)?.length ?? 0;
+              return (
+                <path
+                  key={s.id}
+                  ref={(el) => {
+                    pathRefs.current[s.id] = el;
+                  }}
+                  d={s.path}
+                  vectorEffect="non-scaling-stroke"
+                  fill={active ? "url(#gcmStateActive)" : "var(--color-ink)"}
+                  filter={isSelected ? "url(#gcmStateGlow)" : undefined}
+                  className={[
+                    "outline-none transition-[opacity] duration-500 ease-out [stroke:var(--color-base)]",
+                    active
+                      ? isSelected
+                        ? "cursor-pointer opacity-100"
+                        : dimmed
+                          ? "cursor-pointer opacity-25 hover:opacity-60"
+                          : "cursor-pointer opacity-90 hover:opacity-100"
+                      : "opacity-[0.07]",
+                  ].join(" ")}
+                  style={{ strokeWidth: 0.9 }}
+                  onClick={active ? () => selectState(s.id) : undefined}
+                  onKeyDown={
+                    active
+                      ? (e) => {
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            selectState(s.id);
+                          }
                         }
-                      }
-                    : undefined
-                }
-                tabIndex={active ? 0 : undefined}
-                role={active ? "button" : undefined}
-                aria-label={
-                  active ? `${stateName(s.id)} — ${count}${t.schoolsHere}` : undefined
-                }
-              >
-                <title>
-                  {active
-                    ? `${stateName(s.id)} · ${count}${t.schoolsHere}`
-                    : stateName(s.id)}
-                </title>
-              </path>
-            );
-          })}
-        </svg>
+                      : undefined
+                  }
+                  tabIndex={active ? 0 : undefined}
+                  role={active ? "button" : undefined}
+                  aria-label={active ? `${stateName(s.id)} — ${count}${t.schoolsHere}` : undefined}
+                >
+                  <title>
+                    {active ? `${stateName(s.id)} · ${count}${t.schoolsHere}` : stateName(s.id)}
+                  </title>
+                </path>
+              );
+            })}
+          </svg>
 
-        {/* 범례 + 전체보기 */}
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 px-1">
-          <div className="flex items-center gap-4 text-xs text-muted">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="inline-block h-3 w-3 rounded-sm bg-court" />
+          {/* 범례 + 전체보기 */}
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 px-1">
+            <span className="inline-flex items-center gap-2 text-xs tracking-wide text-muted">
+              <span className="inline-block h-2.5 w-2.5 rounded-full bg-[image:linear-gradient(to_bottom,var(--color-court),var(--color-court-deep))]" />
               {t.pickState}
             </span>
+            {selected ? (
+              <button
+                type="button"
+                onClick={reset}
+                className="rounded-full border border-line bg-base/70 px-3.5 py-1.5 text-xs font-semibold text-ink backdrop-blur transition-colors hover:border-court hover:text-court"
+              >
+                ← {t.viewAll}
+              </button>
+            ) : null}
           </div>
-          {selected ? (
-            <button
-              type="button"
-              onClick={reset}
-              className="rounded-full border border-line px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-court hover:text-court"
-            >
-              {t.viewAll}
-            </button>
-          ) : null}
         </div>
       </div>
 
-      {/* 상세 패널 */}
+      {/* 상세 패널 — 매거진 큐레이션 */}
       <div ref={panelRef} className="scroll-mt-24">
         {selected ? (
           <div>
-            <div className="flex items-baseline justify-between gap-3">
-              <h3 className="font-display text-2xl font-bold text-ink sm:text-3xl">
-                {stateName(selected)}
-              </h3>
-              <span className="text-sm font-semibold text-court">
-                {selectedSchools.length}
-                {t.schoolsHere}
-              </span>
+            <div className="border-b border-line pb-5">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-court-bright">
+                {t.curated}
+              </p>
+              <div className="mt-2 flex items-end justify-between gap-3">
+                <h3 className="font-accent text-4xl font-medium leading-none text-ink sm:text-5xl">
+                  {stateName(selected)}
+                </h3>
+                <span className="shrink-0 font-accent text-lg italic text-muted">
+                  {pad2(selectedSchools.length)} {t.schoolsHere}
+                </span>
+              </div>
             </div>
-            <ul className="mt-6 space-y-6">
-              {selectedSchools.map((s) => (
-                <li
-                  key={s.slug}
-                  className="overflow-hidden rounded-2xl border border-line bg-base"
-                >
-                  {s.photo ? (
-                    <div className="relative aspect-[16/9] w-full bg-ink/5">
-                      <Image
-                        src={s.photo}
-                        alt={`${s.name} 캠퍼스`}
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 520px"
-                        className="object-cover"
-                      />
+
+            <ul className="mt-8 space-y-10">
+              {selectedSchools.map((s, i) => (
+                <Reveal key={s.slug} delay={Math.min(i, 8) * 70}>
+                  <li className="group">
+                    {/* 인덱스 */}
+                    <div className="mb-3 flex items-center gap-3">
+                      <span className="font-accent text-sm tabular-nums text-court/70">
+                        {pad2(i + 1)}
+                      </span>
+                      <span className="h-px flex-1 bg-line" />
                     </div>
-                  ) : null}
-                  <div className="p-5">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <h4 className="font-display text-lg font-bold text-ink">{s.name}</h4>
-                      {s.gcmAlumni ? (
-                        <span className="inline-flex items-center rounded-full bg-court/10 px-2.5 py-0.5 text-xs font-semibold text-court-bright">
-                          {t.alumni} · {s.gcmAlumni}
-                        </span>
+
+                    {/* 비주얼 플레이트 */}
+                    <div className="relative overflow-hidden rounded-2xl border border-line">
+                      {s.photo ? (
+                        <div className="relative aspect-[4/3] w-full bg-ink/5">
+                          <Image
+                            src={s.photo}
+                            alt={s.name}
+                            fill
+                            sizes="(max-width: 1024px) 100vw, 520px"
+                            className="object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.06]"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/15 to-transparent" />
+                          <div className="absolute inset-x-0 bottom-0 p-5">
+                            <h4 className="font-accent text-2xl font-medium leading-tight text-white drop-shadow">
+                              {s.name}
+                            </h4>
+                            <p className="mt-1 text-xs uppercase tracking-[0.18em] text-white/75">
+                              {s.city}
+                              {s.note ? ` · ${s.note}` : ""}
+                            </p>
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden bg-gradient-to-br from-card via-base to-card p-6">
+                          <span className="pointer-events-none absolute -right-3 -top-8 select-none font-accent text-[9rem] font-bold leading-none text-court/[0.07]">
+                            {s.state}
+                          </span>
+                          <div className="relative text-center">
+                            <h4 className="font-accent text-2xl font-medium leading-tight text-ink">
+                              {s.name}
+                            </h4>
+                            <p className="mt-1.5 text-xs uppercase tracking-[0.18em] text-muted">
+                              {s.city}
+                              {s.note ? ` · ${s.note}` : ""}
+                            </p>
+                          </div>
+                        </div>
+                      )}
+
+                      {/* 배지 */}
+                      {(s.gcmAlumni || s.usNewsRank) && (
+                        <div className="absolute right-3 top-3 flex flex-col items-end gap-1.5">
+                          {s.gcmAlumni ? (
+                            <span className="inline-flex items-center rounded-full bg-court px-2.5 py-1 text-[11px] font-semibold text-white shadow-sm">
+                              {t.alumni} · {s.gcmAlumni}
+                            </span>
+                          ) : null}
+                          {s.usNewsRank ? (
+                            <span className="inline-flex items-center rounded-full bg-base/85 px-2.5 py-1 text-[11px] font-semibold text-ink backdrop-blur">
+                              US News #{s.usNewsRank}
+                            </span>
+                          ) : null}
+                        </div>
+                      )}
+                    </div>
+
+                    {/* 캡션 */}
+                    <div className="mt-4 px-0.5">
+                      <p className="break-keep text-sm leading-relaxed text-ink/80">{s.summary}</p>
+                      <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-sm font-semibold">
+                        <a
+                          href={s.homepage}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group/link inline-flex items-center gap-1 text-court transition-colors hover:text-court-deep"
+                        >
+                          {t.homepage}
+                          <span aria-hidden className="transition-transform group-hover/link:translate-x-0.5">
+                            ↗
+                          </span>
+                        </a>
+                        <a
+                          href={s.wiki}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-muted transition-colors hover:text-ink"
+                        >
+                          {t.wiki}
+                          <span aria-hidden>↗</span>
+                        </a>
+                      </div>
+                      {s.photoCredit ? (
+                        <p className="mt-2.5 text-[11px] leading-snug text-muted/70">{s.photoCredit}</p>
                       ) : null}
-                      {s.usNewsRank ? (
-                        <span className="inline-flex items-center rounded-full border border-line px-2 py-0.5 text-xs font-semibold text-muted">
-                          US News #{s.usNewsRank}
-                        </span>
-                      ) : null}
                     </div>
-                    <p className="mt-1 text-sm text-muted">
-                      {s.city}
-                      {s.note ? ` · ${s.note}` : ""}
-                    </p>
-                    <p className="mt-3 text-sm leading-relaxed text-ink/85">{s.summary}</p>
-                    <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold">
-                      <a
-                        href={s.homepage}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-court transition-colors hover:text-court-deep"
-                      >
-                        {t.homepage}
-                        <span aria-hidden>↗</span>
-                      </a>
-                      <a
-                        href={s.wiki}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-muted transition-colors hover:text-ink"
-                      >
-                        {t.wiki}
-                        <span aria-hidden>↗</span>
-                      </a>
-                    </div>
-                    {s.photoCredit ? (
-                      <p className="mt-3 text-[11px] leading-snug text-muted/70">
-                        {s.photoCredit}
-                      </p>
-                    ) : null}
-                  </div>
-                </li>
+                  </li>
+                </Reveal>
               ))}
             </ul>
           </div>
         ) : (
-          <div>
-            <p className="text-base leading-relaxed text-ink/85">{t.intro}</p>
-            <p className="mt-6 text-xs font-bold uppercase tracking-[0.2em] text-court-bright">
+          <div className="lg:pt-6">
+            <p className="font-accent text-xl italic leading-relaxed text-ink/80 sm:text-2xl">
+              {t.intro}
+            </p>
+            <p className="mt-8 text-[11px] font-semibold uppercase tracking-[0.28em] text-court-bright">
               {t.pickState}
             </p>
-            <div className="mt-3 flex flex-wrap gap-2">
+            <div className="mt-4 flex flex-wrap gap-2">
               {activeStates.map((s) => (
                 <button
                   key={s.id}
                   type="button"
                   onClick={() => selectState(s.id)}
-                  className="rounded-full border border-line bg-base px-3.5 py-1.5 text-sm font-semibold text-ink transition-colors hover:border-court hover:text-court"
+                  className="group inline-flex items-center gap-1.5 rounded-full border border-line bg-base px-3.5 py-1.5 text-sm font-semibold text-ink transition-all hover:-translate-y-0.5 hover:border-court hover:text-court hover:shadow-sm"
                 >
                   {stateName(s.id)}
-                  <span className="ml-1.5 text-xs text-muted">
+                  <span className="text-xs text-muted transition-colors group-hover:text-court/70">
                     {schoolsByState.get(s.id)?.length}
                   </span>
                 </button>
