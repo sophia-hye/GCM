@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { Reveal } from "@/components/ui/Reveal";
 import { useLocale } from "@/components/i18n/LocaleProvider";
@@ -66,6 +66,21 @@ export function UsSchoolsMap({ schools }: { schools: LocalizedUSSchool[] }) {
   const pathRefs = useRef<Record<string, SVGPathElement | null>>({});
   const panelRef = useRef<HTMLDivElement | null>(null);
 
+  // 주 라벨 위치(경로 bbox 중심) — 렌더 후 1회 계산
+  const [centroids, setCentroids] = useState<
+    Record<string, { cx: number; cy: number; r: number }>
+  >({});
+  useEffect(() => {
+    const next: Record<string, { cx: number; cy: number; r: number }> = {};
+    for (const s of US_STATE_SHAPES) {
+      const el = pathRefs.current[s.id];
+      if (!el) continue;
+      const b = el.getBBox();
+      next[s.id] = { cx: b.x + b.width / 2, cy: b.y + b.height / 2, r: Math.min(b.width, b.height) };
+    }
+    setCentroids(next);
+  }, []);
+
   const animateTo = useCallback((target: VB) => {
     if (rafRef.current) cancelAnimationFrame(rafRef.current);
     const start = vbRef.current;
@@ -113,6 +128,10 @@ export function UsSchoolsMap({ schools }: { schools: LocalizedUSSchool[] }) {
 
   const selectedSchools = selected ? schoolsByState.get(selected) ?? [] : [];
 
+  // 현재 줌 배율 — 확대해도 라벨이 화면상 비슷한 크기를 유지하도록 폰트를 역보정
+  const curVBW = Number(viewBox.split(/\s+/)[2]) || FULL_VB[2];
+  const labelScale = curVBW / FULL_VB[2];
+
   const t = {
     intro: pick(locale, {
       ko: "주를 누르면 지도가 확대되고, 그 주의 캠퍼스와 대학들이 한 편의 큐레이션처럼 펼쳐집니다.",
@@ -132,14 +151,23 @@ export function UsSchoolsMap({ schools }: { schools: LocalizedUSSchool[] }) {
       fr: "Campus en vitrine",
       es: "Campus en exhibición",
     }),
+    tapHint: pick(locale, {
+      ko: "지도에서 주를 눌러보세요",
+      en: "Tap a state on the map",
+      zh: "点击地图上的州",
+      ja: "地図の州をタップ",
+      it: "Tocca uno stato sulla mappa",
+      fr: "Touchez un État sur la carte",
+      es: "Toca un estado en el mapa",
+    }),
     pickState: pick(locale, {
-      ko: "대학이 있는 주",
-      en: "States with universities",
-      zh: "设有大学的州",
-      ja: "大学がある州",
-      it: "Stati con università",
-      fr: "États avec universités",
-      es: "Estados con universidades",
+      ko: "주 선택",
+      en: "Browse by state",
+      zh: "按州浏览",
+      ja: "州を選ぶ",
+      it: "Esplora per stato",
+      fr: "Explorer par État",
+      es: "Explorar por estado",
     }),
     schoolsHere: pick(locale, {
       ko: "곳의 대학",
@@ -227,9 +255,8 @@ export function UsSchoolsMap({ schools }: { schools: LocalizedUSSchool[] }) {
               </filter>
             </defs>
             {US_STATE_SHAPES.map((s) => {
-              const active = schoolsByState.has(s.id);
               const isSelected = selected === s.id;
-              const dimmed = !!selected && active && !isSelected;
+              const dimmed = !!selected && !isSelected;
               const count = schoolsByState.get(s.id)?.length ?? 0;
               return (
                 <path
@@ -239,47 +266,67 @@ export function UsSchoolsMap({ schools }: { schools: LocalizedUSSchool[] }) {
                   }}
                   d={s.path}
                   vectorEffect="non-scaling-stroke"
-                  fill={active ? "url(#gcmStateActive)" : "var(--color-ink)"}
+                  fill="url(#gcmStateActive)"
                   filter={isSelected ? "url(#gcmStateGlow)" : undefined}
                   className={[
-                    "outline-none transition-[opacity] duration-500 ease-out [stroke:var(--color-base)]",
-                    active
-                      ? isSelected
-                        ? "cursor-pointer opacity-100"
-                        : dimmed
-                          ? "cursor-pointer opacity-25 hover:opacity-60"
-                          : "cursor-pointer opacity-90 hover:opacity-100"
-                      : "opacity-[0.07]",
+                    "cursor-pointer outline-none transition-[opacity] duration-500 ease-out [stroke:var(--color-base)]",
+                    isSelected
+                      ? "opacity-100"
+                      : dimmed
+                        ? "opacity-25 hover:opacity-60"
+                        : "opacity-90 hover:opacity-100",
                   ].join(" ")}
                   style={{ strokeWidth: 0.9 }}
-                  onClick={active ? () => selectState(s.id) : undefined}
-                  onKeyDown={
-                    active
-                      ? (e) => {
-                          if (e.key === "Enter" || e.key === " ") {
-                            e.preventDefault();
-                            selectState(s.id);
-                          }
-                        }
-                      : undefined
-                  }
-                  tabIndex={active ? 0 : undefined}
-                  role={active ? "button" : undefined}
-                  aria-label={active ? `${stateName(s.id)} — ${count}${t.schoolsHere}` : undefined}
+                  onClick={() => selectState(s.id)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      selectState(s.id);
+                    }
+                  }}
+                  tabIndex={0}
+                  role="button"
+                  aria-label={`${stateName(s.id)} — ${count}${t.schoolsHere}`}
                 >
-                  <title>
-                    {active ? `${stateName(s.id)} · ${count}${t.schoolsHere}` : stateName(s.id)}
-                  </title>
+                  <title>{`${stateName(s.id)} · ${count}${t.schoolsHere}`}</title>
                 </path>
+              );
+            })}
+
+            {/* 주 약자 라벨 — 줌 배율에 맞춰 화면상 크기를 일정하게 유지 */}
+            {US_STATE_SHAPES.map((s) => {
+              const c = centroids[s.id];
+              if (!c) return null;
+              const isSelected = selected === s.id;
+              const dimmed = !!selected && !isSelected;
+              const fs = Math.max(8, Math.min(16, c.r * 0.5)) * labelScale;
+              return (
+                <text
+                  key={`lbl-${s.id}`}
+                  x={c.cx}
+                  y={c.cy}
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  className="pointer-events-none select-none fill-white font-semibold"
+                  style={{
+                    fontSize: fs,
+                    paintOrder: "stroke",
+                    stroke: "var(--color-court-deep)",
+                    strokeWidth: fs * 0.08,
+                    opacity: dimmed ? 0.3 : 0.95,
+                    transition: "opacity 500ms ease-out",
+                  }}
+                >
+                  {s.id}
+                </text>
               );
             })}
           </svg>
 
-          {/* 범례 + 전체보기 */}
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 px-1">
-            <span className="inline-flex items-center gap-2 text-xs tracking-wide text-muted">
-              <span className="inline-block h-2.5 w-2.5 rounded-full bg-[image:linear-gradient(to_bottom,var(--color-court),var(--color-court-deep))]" />
-              {t.pickState}
+          {/* 안내 + 전체보기 */}
+          <div className="mt-4 flex min-h-8 flex-wrap items-center justify-between gap-3 px-1">
+            <span className="text-xs tracking-wide text-muted">
+              {selected ? stateName(selected) : t.tapHint}
             </span>
             {selected ? (
               <button
