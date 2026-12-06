@@ -113,6 +113,77 @@ html:not([lang="ko"]) .break-keep {
   animation: marquee 28s linear infinite;
 }
 
+/* ─────────────────────────────────────────────
+ * 에디토리얼 폴리시 레이어 (매거진/갤러리 톤, 전 페이지 공통)
+ * ───────────────────────────────────────────── */
+
+/* 브랜드 선택 영역 */
+::selection {
+  background: rgba(194, 73, 43, 0.18);
+  color: var(--color-ink);
+}
+
+/* 제목 균형 줄바꿈 — 들쭉날쭉한 끝단 방지 */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+/* 에디토리얼 구분선(좌→우로 사라지는 헤어라인) */
+.rule {
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-court), transparent);
+}
+
+/* 호버 시 좌→우로 그어지는 밑줄 */
+.link-underline {
+  background-image: linear-gradient(var(--color-court), var(--color-court));
+  background-size: 0% 1.5px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.link-underline:hover {
+  background-size: 100% 1.5px;
+}
+
+/* 카드 부드러운 리프트(그림자 포함) */
+.card-lift {
+  transition:
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.45s ease,
+    border-color 0.45s ease;
+}
+.card-lift:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 28px 55px -34px rgba(39, 34, 25, 0.55);
+}
+
+/* 이미지 느린 줌 — 부모 .media(overflow 숨김) 호버/그룹 호버 시 */
+.media {
+  overflow: hidden;
+}
+.media img {
+  transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+.media:hover img,
+.group:hover .media img {
+  transform: scale(1.06);
+}
+
+/* 드롭캡 — 리드 문단 첫 글자를 세리프로 (opt-in) */
+.drop-cap::first-letter {
+  font-family: var(--font-accent);
+  font-size: 3.1em;
+  line-height: 0.82;
+  float: left;
+  margin: 0.06em 0.14em 0 0;
+  color: var(--color-court);
+  font-weight: 600;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -121,5 +192,17 @@ html:not([lang="ko"]) .break-keep {
   .animate-marquee,
   .reveal {
     animation: none;
+  }
+  .card-lift,
+  .media img,
+  .link-underline {
+    transition: none;
+  }
+  .card-lift:hover {
+    transform: none;
+  }
+  .media:hover img,
+  .group:hover .media img {
+    transform: none;
   }
 }

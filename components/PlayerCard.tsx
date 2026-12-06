@@ -32,15 +32,15 @@ export async function PlayerCard({
   const tagline = bio.replace(/#[^\s#]+/g, "").replace(/\s+/g, " ").trim();
 
   return (
-    <Link href={`/players/${p.slug}`} className="group block">
-      <div className="relative flex aspect-[4/5] items-center justify-center overflow-hidden rounded-xl bg-court-deep">
+    <Link href={`/players/${p.slug}`} className="group block card-lift">
+      <div className="relative flex aspect-[4/5] items-center justify-center overflow-hidden rounded-2xl bg-court-deep">
         {p.image ? (
           <Image
             src={p.image}
             alt={p.name}
             fill
             sizes="(max-width: 768px) 100vw, 25vw"
-            className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+            className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.05]"
           />
         ) : (
           <>

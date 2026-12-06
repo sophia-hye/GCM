@@ -42,17 +42,18 @@ export function Button({
         {...ext}
         className={`group inline-flex items-center gap-1.5 text-sm font-semibold text-ink transition-colors hover:text-court ${className}`}
       >
-        {children}
+        <span className="link-underline pb-0.5">{children}</span>
         <span className="transition-transform group-hover:translate-x-0.5">→</span>
       </Link>
     );
   }
 
   const base =
-    "inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold tracking-wide transition-transform duration-200 hover:-translate-y-0.5";
+    "inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold tracking-wide transition-[transform,box-shadow,background-color,filter,border-color] duration-200 hover:-translate-y-0.5";
   const variants: Record<string, string> = {
-    lime: "bg-lime text-white hover:brightness-105",
-    court: "bg-court text-white hover:bg-court-deep",
+    lime: "bg-lime text-white shadow-[0_12px_30px_-18px_rgba(156,58,32,0.75)] hover:shadow-[0_18px_38px_-18px_rgba(156,58,32,0.8)] hover:brightness-105",
+    court:
+      "bg-court text-white shadow-[0_12px_30px_-18px_rgba(156,58,32,0.75)] hover:shadow-[0_18px_38px_-18px_rgba(156,58,32,0.8)] hover:bg-court-deep",
     outline: "border border-line text-ink hover:border-court hover:text-court",
     "outline-light": "border border-white/40 text-white hover:bg-white/10",
   };
@@ -74,19 +75,28 @@ export function Badge({ children }: { children: ReactNode }) {
 export function Eyebrow({
   children,
   onDark = false,
+  rule = false,
 }: {
   children: ReactNode;
   onDark?: boolean;
+  /** 앞에 에디토리얼 헤어라인을 둔다(좌측 정렬 헤딩 전용). */
+  rule?: boolean;
 }) {
-  return (
-    <p
-      className={`font-display text-xs font-bold uppercase tracking-[0.25em] ${
-        onDark ? "text-white/75" : "text-court-bright"
-      }`}
-    >
-      {children}
-    </p>
-  );
+  const cls = `font-display text-xs font-bold uppercase tracking-[0.25em] ${
+    onDark ? "text-white/75" : "text-court-bright"
+  }`;
+  if (rule) {
+    return (
+      <p className={`flex items-center gap-3 ${cls}`}>
+        <span
+          aria-hidden
+          className={`h-px w-7 shrink-0 ${onDark ? "bg-white/40" : "bg-court/50"}`}
+        />
+        {children}
+      </p>
+    );
+  }
+  return <p className={cls}>{children}</p>;
 }
 
 export function SectionHeading({
@@ -111,7 +121,11 @@ export function SectionHeading({
 }) {
   return (
     <div className={center ? "mx-auto text-center" : ""}>
-      {eyebrow ? <Eyebrow onDark={onCourt}>{eyebrow}</Eyebrow> : null}
+      {eyebrow ? (
+        <Eyebrow onDark={onCourt} rule={!center}>
+          {eyebrow}
+        </Eyebrow>
+      ) : null}
       <h2
         className={`mt-4 break-keep font-display text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl ${
           nowrap ? "lg:whitespace-nowrap" : ""
