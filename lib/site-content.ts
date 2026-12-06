@@ -273,12 +273,12 @@ const enConsulting = {
 };
 
 const enRecreational = {
-  lead: "Classes for kids and adults picking up tennis for the first time. The fundamentals you build here lead into the high-intensity training of the adult tactical program.",
+  lead: "A kids class for children, plus two separate adult classes — a beginner class and a tactical class. The beginner class builds fundamentals from scratch; the tactical class is high-intensity training with active playing coaches. Choose the class that fits your goal.",
   classes: [
     {
       key: "KIDS",
       title: "Kids Class",
-      age: "Ages 5–13",
+      age: "Children ages 5–13",
       desc: "First tennis learned like play — athleticism, court adaptation and fundamentals, joyfully.",
       points: ["Small group coaching by age", "Fundamentals · footwork · coordination", "Fun-centered motivation"],
     },
@@ -286,8 +286,8 @@ const enRecreational = {
       key: "ADULT",
       title: "Adult Beginner Class",
       age: "Adult beginner–novice",
-      desc: "Perfectly fine even if it's your first time holding a racket — a step-by-step adult entry course that builds the fundamentals of strokes, volleys and serves.",
-      points: ["Grip · swing · footwork basics", "Stroke · volley · serve for beginners", "Court adaptation through rallies", "Leads into the adult tactical training track"],
+      desc: "An adult class for those picking up a racket for the first time — building the fundamentals of strokes, volleys and serves step by step.",
+      points: ["Grip · swing · footwork basics", "Stroke · volley · serve for beginners", "Court adaptation through rallies", "A relaxed adult small-group class"],
     },
   ],
 };
@@ -525,7 +525,7 @@ export const UI = {
     safetyTitleAccent: "프로 OR 대학",
     safetyLead: "탄탄한 트레이닝을 기점으로, 프로와 대학 두 갈래의 길로 선수를 이끕니다.",
     pathwayLabel: "Player Pathway · 5단계 프로세스",
-    recreationalTitle: "키즈 클래스 & 성인 입문반",
+    recreationalTitle: "키즈 클래스 & 성인 클래스",
     contactTitle: "문의하기",
     contactLead: "궁금한 점이 있으신가요? 편하신 방법으로 연락 주세요.",
     galleryTitle: "갤러리",
@@ -557,7 +557,7 @@ export const UI = {
     safetyTitleAccent: "Pro OR College",
     safetyLead: "From a solid training base, we lead athletes down two paths: pro and college.",
     pathwayLabel: "Player Pathway · 5-Step Process",
-    recreationalTitle: "Kids Class & Adult Beginner",
+    recreationalTitle: "Kids & Adult Classes",
     contactTitle: "Contact Us",
     contactLead: "Have a question? Reach out in whatever way is easiest for you.",
     galleryTitle: "Gallery",
