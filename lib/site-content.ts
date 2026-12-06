@@ -273,21 +273,21 @@ const enConsulting = {
 };
 
 const enRecreational = {
-  lead: "You don't have to be on the competitive team. We run kids and adult hobby classes to enjoy and learn.",
+  lead: "A kids class for children, plus two separate adult classes — a beginner class and a tactical class. The beginner class builds fundamentals from scratch; the tactical class is high-intensity training with active playing coaches. Choose the class that fits your goal.",
   classes: [
     {
       key: "KIDS",
       title: "Kids Class",
-      age: "Ages 5–13",
+      age: "Children ages 5–13",
       desc: "First tennis learned like play — athleticism, court adaptation and fundamentals, joyfully.",
       points: ["Small group coaching by age", "Fundamentals · footwork · coordination", "Fun-centered motivation"],
     },
     {
       key: "ADULT",
-      title: "Adult Amateur Class",
+      title: "Adult Social Class (Beginner)",
       age: "Adult beginner–intermediate",
-      desc: "Tennis that starts as a hobby and is enjoyed properly — from basics to tactics and game play.",
-      points: ["Fundamentals · tactics classes", "Stroke · volley · serve", "Tactics · game play", "Club games · etiquette"],
+      desc: "Great even if you've never held a racket — an adult hobby class to enjoy tennis while you learn, from fundamentals to rallies and games.",
+      points: ["Grip · swing · footwork basics", "Stroke · volley · serve", "Court adaptation through rallies", "A relaxed adult small-group vibe"],
     },
   ],
 };
@@ -382,11 +382,11 @@ const enSiteGuide = [
   },
   {
     no: "07",
-    label: "Kids & Amateur",
+    label: "Tennis Social Club",
     href: "/recreational",
-    title: "Kids & Amateur Club",
-    desc: "Enjoy and learn even off the competitive team — kids and adult hobby classes.",
-    items: ["Kids class (ages 5–13)", "Adult amateur class", "Fundamentals · tactics · games"],
+    title: "Adult Tennis Classes (Social · Tactical)",
+    desc: "A social class to enjoy and learn, plus a high-intensity tactical class with active playing coaches — two curricula.",
+    items: ["Adult social class (beginner)", "Adult tactical class (high-intensity)", "Amateur lifestyle · community"],
   },
   {
     no: "08",
@@ -525,7 +525,7 @@ export const UI = {
     safetyTitleAccent: "프로 OR 대학",
     safetyLead: "탄탄한 트레이닝을 기점으로, 프로와 대학 두 갈래의 길로 선수를 이끕니다.",
     pathwayLabel: "Player Pathway · 5단계 프로세스",
-    recreationalTitle: "키즈 & 아마추어 클럽",
+    recreationalTitle: "키즈 클래스 & 성인 클래스",
     contactTitle: "문의하기",
     contactLead: "궁금한 점이 있으신가요? 편하신 방법으로 연락 주세요.",
     galleryTitle: "갤러리",
@@ -557,7 +557,7 @@ export const UI = {
     safetyTitleAccent: "Pro OR College",
     safetyLead: "From a solid training base, we lead athletes down two paths: pro and college.",
     pathwayLabel: "Player Pathway · 5-Step Process",
-    recreationalTitle: "Kids & Amateur Club",
+    recreationalTitle: "Kids & Adult Classes",
     contactTitle: "Contact Us",
     contactLead: "Have a question? Reach out in whatever way is easiest for you.",
     galleryTitle: "Gallery",

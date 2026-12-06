@@ -69,7 +69,7 @@ export const nav = [
       { label: "Elite Program", href: "/elite-program" },
       { label: "Winter Training", href: "/elite-program/winter-training" },
       { label: "Kids", href: "/kids" },
-      { label: "Recreational", href: "/recreational" },
+      { label: "Tennis Social Club", href: "/recreational" },
     ],
   },
   {
@@ -166,11 +166,11 @@ export const siteGuide = [
   },
   {
     no: "07",
-    label: "Kids & Amateur",
+    label: "Tennis Social Club",
     href: "/recreational",
-    title: "키즈 · 아마추어 클럽",
-    desc: "선수반이 아니어도 즐기며 배우는 키즈 · 성인 취미 클래스.",
-    items: ["키즈 클래스 (5–13세)", "성인 아마추어 클래스", "기본기 · 전술 · 게임"],
+    title: "성인 테니스 클래스 (취미반 · 전술반)",
+    desc: "즐기며 배우는 취미반과 현역 플레잉 코치의 고강도 전술반, 두 가지 커리큘럼.",
+    items: ["성인 취미반 (입문)", "성인 전술반 (고강도 트레이닝)", "아마추어 라이프스타일 · 커뮤니티"],
   },
   {
     no: "08",
@@ -241,21 +241,21 @@ export const directorMessage = {
 };
 
 export const recreational = {
-  lead: "선수반이 아니어도 괜찮습니다. 즐기며 배우는 키즈·성인 취미 클래스를 운영합니다.",
+  lead: "어린이를 위한 키즈 클래스, 그리고 성인을 위한 두 가지 클래스 — 입문반과 전술반을 운영합니다. 입문반은 처음 시작하는 분의 기본기를, 전술반은 현역 플레잉 코치의 고강도 훈련을. 목적에 맞는 클래스를 선택하세요.",
   classes: [
     {
       key: "KIDS",
       title: "키즈 클래스",
-      age: "5–13세",
+      age: "어린이 5–13세",
       desc: "놀이처럼 배우는 첫 테니스. 운동 능력과 코트 적응, 기본기를 즐겁게.",
       points: ["연령별 소그룹 지도", "기본기 · 풋워크 · 협응력", "재미 중심 동기 부여"],
     },
     {
       key: "ADULT",
-      title: "성인 아마추어 클래스",
+      title: "성인 취미반 (입문)",
       age: "성인 입문~중급",
-      desc: "취미로 시작해 제대로 즐기는 테니스. 입문부터 전술·게임 운영까지.",
-      points: ["기본기반 · 전술반 클래스", "스트로크 · 발리 · 서브", "전술 · 게임 운영", "동호인 게임 · 매너"],
+      desc: "라켓을 처음 잡아도 괜찮습니다. 기본기부터 랠리·게임까지, 테니스를 즐기며 배우는 성인 취미 클래스입니다.",
+      points: ["그립 · 스윙 · 풋워크 기본기", "스트로크 · 발리 · 서브", "랠리로 이어지는 코트 적응", "부담 없는 성인 소그룹 분위기"],
     },
   ],
 };
