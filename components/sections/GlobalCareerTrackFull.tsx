@@ -281,7 +281,7 @@ export async function GlobalCareerTrackFull() {
     <>
       {/* 인트로 + 5단계 트랙 */}
       <Section id="track">
-        <div className="mb-10 overflow-hidden rounded-3xl shadow-xl ring-1 ring-black/5 sm:mb-12">
+        <div className="mx-auto mb-10 max-w-3xl overflow-hidden rounded-3xl shadow-xl ring-1 ring-black/5 sm:mb-12">
           <Image
             src="/img/global-career-track-hero.webp"
             alt={pick(locale, {
@@ -296,7 +296,7 @@ export async function GlobalCareerTrackFull() {
             width={2000}
             height={1344}
             priority
-            sizes="(max-width: 1024px) 100vw, 1024px"
+            sizes="(max-width: 768px) 100vw, 768px"
             className="h-auto w-full"
           />
         </div>
