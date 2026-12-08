@@ -1,4 +1,5 @@
 import { type ReactNode } from "react";
+import Image from "next/image";
 import { Section, SectionHeading, Container } from "@/components/ui";
 import { Reveal } from "@/components/ui/Reveal";
 import { getLocale } from "@/lib/i18n";
@@ -66,9 +67,31 @@ export async function KidsBenefits() {
 
   return (
     <>
-      {/* 인트로 */}
-      <section className="bg-court-gradient">
-        <Container className="py-20 text-center sm:py-28">
+      {/* 인트로 (HERO) */}
+      <section className="relative overflow-hidden bg-court-gradient">
+        <Image
+          src="/img/kids-hero.webp"
+          alt={t({
+            ko: "석양빛 클레이 코트에서 다양한 연령대의 아이들이 코치와 함께 즐겁게 테니스를 치는 모습",
+            en: "Children of different ages happily playing tennis with a coach on a clay court at golden hour",
+            zh: "黄昏时分，不同年龄的孩子们在红土球场上与教练一起开心地打网球",
+            ja: "夕暮れのクレーコートで、様々な年代の子どもたちがコーチと一緒に楽しくテニスをする様子",
+            it: "Bambini di diverse età giocano felici a tennis con un coach su un campo in terra rossa all'ora dorata",
+            fr: "Des enfants d'âges différents jouent joyeusement au tennis avec un coach sur un court en terre battue à l'heure dorée",
+            es: "Niños de diferentes edades juegan felices al tenis con un entrenador en una pista de tierra batida a la hora dorada",
+          })}
+          fill
+          priority
+          sizes="100vw"
+          className="pointer-events-none select-none object-cover"
+        />
+        {/* 가독성 스크림 — 중앙 정렬 텍스트가 밝은 하늘 위에서도 또렷하게 */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/55 via-black/35 to-black/65"
+        />
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-court/25" />
+        <Container className="relative py-20 text-center sm:py-28">
           <Reveal>
             <p className="font-display text-xs font-bold uppercase tracking-[0.28em] text-white/80">
               GCM Kids
@@ -76,7 +99,7 @@ export async function KidsBenefits() {
             <h1 className="mx-auto mt-5 max-w-3xl break-keep font-display text-3xl font-black leading-[1.2] text-white sm:text-5xl">
               {HERO_TITLE[locale]}
             </h1>
-            <p className="mx-auto mt-6 max-w-2xl break-keep text-base leading-relaxed text-white/85 sm:text-lg">
+            <p className="mx-auto mt-6 max-w-2xl break-keep text-base leading-relaxed text-white/90 sm:text-lg">
               {cx("kids.hero.intro", KB_TEXT.heroIntro)}
             </p>
           </Reveal>
