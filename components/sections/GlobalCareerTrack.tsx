@@ -64,13 +64,13 @@ export async function GlobalCareerTrack() {
         es: "Escalar el ranking internacional y debutar como profesional.",
       }),
       tagline: pick(locale, {
-        ko: "20살 시점 경쟁력 판단 후 대안 전환",
-        en: "Reassess at 20, with an alternative ready",
-        zh: "20岁时评估竞争力，备好替代方案",
-        ja: "20歳時点で競争力を見極め、代替案へ転換",
-        it: "Verifica a 20 anni, con un'alternativa pronta",
-        fr: "Bilan à 20 ans, avec une alternative prête",
-        es: "Evaluación a los 20 años, con una alternativa lista",
+        ko: "성장 시점에 맞춰 경쟁력을 점검하고 대안 전환",
+        en: "Reassess competitiveness at the right time, with an alternative ready",
+        zh: "在合适的成长阶段评估竞争力，备好替代方案",
+        ja: "成長の時点に合わせて競争力を見極め、代替案へ転換",
+        it: "Verifica la competitività al momento giusto, con un'alternativa pronta",
+        fr: "Faire le point sur la compétitivité au bon moment, avec une alternative prête",
+        es: "Evaluar la competitividad en el momento adecuado, con una alternativa lista",
       }),
     },
     {
@@ -155,19 +155,19 @@ export async function GlobalCareerTrack() {
         />
         <div className="relative">
           <p className="font-display text-3xl font-extrabold leading-tight tracking-tight drop-shadow-sm sm:text-4xl">
-            BEYOND TENNIS.
+            ONE JOURNEY.
             <br />
-            BEYOND LIMITS.
+            EVERY STAGE.
           </p>
           <p className="mx-auto mt-5 max-w-xl break-keep text-base leading-relaxed text-white/90 drop-shadow-sm">
             {pick(locale, {
-              ko: "테니스 그 이상의 가능성. 한계를 넘어선 한 선수의 미래.",
-              en: "Possibility beyond tennis. The future of an athlete beyond limits.",
-              zh: "超越网球的可能，突破极限的选手未来。",
-              ja: "テニスを超える可能性。限界を越えた一人の選手の未来。",
-              it: "Possibilità oltre il tennis. Il futuro di un atleta oltre i limiti.",
-              fr: "Des possibilités au-delà du tennis. L'avenir d'un athlète au-delà des limites.",
-              es: "Posibilidades más allá del tenis. El futuro de un atleta más allá de los límites.",
+              ko: "만 6세의 첫 시작부터 현역 선수의 다음 커리어까지. 아이의 가능성에 나이를 정하지 않습니다.",
+              en: "From a first lesson at six to a player's next career. We put no age on a child's potential.",
+              zh: "从六岁的起点到现役选手的下一段职业生涯。我们不为孩子的可能性设定年龄。",
+              ja: "6歳の最初の一歩から現役選手の次のキャリアまで。子どもの可能性に年齢を定めません。",
+              it: "Dal primo colpo a sei anni alla carriera successiva di un atleta. Non mettiamo un'età sul potenziale.",
+              fr: "Du premier cours à six ans à la prochaine carrière d'un joueur. Nous ne fixons aucun âge au potentiel.",
+              es: "Desde la primera clase a los seis años hasta la siguiente carrera de un jugador. No ponemos edad al potencial.",
             })}
           </p>
         </div>

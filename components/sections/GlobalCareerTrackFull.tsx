@@ -4,282 +4,364 @@ import { getLocale } from "@/lib/i18n";
 import { pick } from "@/lib/i18n-pick";
 
 /**
- * GCM GLOBAL CAREER TRACK — 장기 성장 프레임워크 전용 페이지 본문.
- * 5단계 트랙 + 서비스/가치 표 + 3대 핵심 축 + 슬로건. (7개 로케일 다국어)
+ * GCM GLOBAL CAREER TRACK — 전 생애 성장·진로 지원 체계 전용 페이지 본문.
+ * ONE JOURNEY. EVERY STAGE. — 만 6세 유소년부터 대학생·현역 선수까지 연령 제한 없이
+ * 성장 단계에 맞춰 경기력·학업·언어·국제 경험과 진로를 연결한다.
+ *
+ * 주의(법적 표현): 학력 인정과 대학 입학 자격은 국가·학교·대학별로 다르며,
+ * GCM 직접 교육과 외부 공인기관을 통한 학력 취득 과정은 구분한다.
+ * GCM이 학력 인정·입학 자격을 일괄 보장한다고 표현하지 않는다.
+ *
+ * i18n: ko+en 작성, 나머지 로케일은 en 폴백.
  */
 
 export async function GlobalCareerTrackFull() {
   const locale = await getLocale();
 
-  const STAGES: { no: string; name: string; headline: string; desc: string }[] = [
+  // 01. THINK BEYOND BORDERS — 세계 무대에서 필요한 여섯 가지 경쟁력
+  const COMPETENCIES: { no: string; name: string; title: string; desc: string }[] = [
     {
       no: "01",
-      name: "DISCOVER",
-      headline: pick(locale, {
-        ko: "자녀의 가능성을 발견합니다.",
-        en: "We discover your child's potential.",
-        zh: "发现孩子的可能性。",
-        ja: "子どもの可能性を見つけます。",
-        it: "Scopriamo il potenziale di tuo figlio.",
-        fr: "Nous révélons le potentiel de votre enfant.",
-        es: "Descubrimos el potencial de su hijo.",
+      name: "ATHLETIC READINESS",
+      title: pick(locale, {
+        ko: "국제 경쟁력을 갖춘 경기력",
+        en: "Match play ready for the world",
       }),
       desc: pick(locale, {
-        ko: "운동 적성, 성향, 목표, 학업과 언어 역량을 살펴보고 개인별 성장 방향을 설정합니다.",
-        en: "We look at athletic aptitude, temperament, goals, and academic and language ability to set a personal direction for growth.",
-        zh: "考察运动天赋、性格、目标以及学业与语言能力，为每个孩子制定专属的成长方向。",
-        ja: "運動適性、性格、目標、学業と語学力を見極め、一人ひとりの成長の方向性を定めます。",
-        it: "Osserviamo attitudine atletica, indole, obiettivi e competenze scolastiche e linguistiche per definire un percorso di crescita personale.",
-        fr: "Nous examinons les aptitudes sportives, le tempérament, les objectifs ainsi que les compétences scolaires et linguistiques pour définir une trajectoire de croissance personnalisée.",
-        es: "Observamos la aptitud deportiva, el carácter, los objetivos y las competencias académicas y lingüísticas para definir una dirección de crecimiento personalizada.",
+        ko: "국내외 다양한 경쟁 환경에서도 기량을 발휘할 수 있도록 기본기, 신체 능력, 경기 운영과 실전 대응력을 발전시킵니다.",
+        en: "We develop fundamentals, physical ability, match management, and in-game response so a player can perform across varied competitive environments at home and abroad.",
       }),
     },
     {
       no: "02",
-      name: "DEVELOP",
-      headline: pick(locale, {
-        ko: "경쟁력과 경험을 축적합니다.",
-        en: "We build competitiveness and experience.",
-        zh: "积累竞争力与经验。",
-        ja: "競争力と経験を積み重ねます。",
-        it: "Costruiamo competitività ed esperienza.",
-        fr: "Nous bâtissons compétitivité et expérience.",
-        es: "Acumulamos competitividad y experiencia.",
+      name: "GLOBAL COMMUNICATION",
+      title: pick(locale, {
+        ko: "세계와 연결되는 언어 능력",
+        en: "Language that connects to the world",
       }),
       desc: pick(locale, {
-        ko: "훈련, 경기 기록, UTR, 대회 경험, 영어 소통, 자기관리 역량을 단계적으로 발전시킵니다.",
-        en: "We develop training, match records, UTR, tournament experience, English communication, and self-management step by step.",
-        zh: "循序渐进地提升训练、比赛记录、UTR、赛事经验、英语沟通与自我管理能力。",
-        ja: "トレーニング、試合記録、UTR、大会経験、英語でのコミュニケーション、自己管理の力を段階的に伸ばします。",
-        it: "Sviluppiamo passo dopo passo allenamento, risultati di gara, UTR, esperienza nei tornei, comunicazione in inglese e autogestione.",
-        fr: "Nous développons progressivement l'entraînement, les résultats de matchs, l'UTR, l'expérience en tournoi, la communication en anglais et l'autogestion.",
-        es: "Desarrollamos paso a paso el entrenamiento, los registros de partidos, el UTR, la experiencia en torneos, la comunicación en inglés y la autogestión.",
+        ko: "외국인 코치와 선수의 설명을 이해하고, 자신의 의견을 논리적으로 표현하며, 공식적인 자리에서도 자신감 있게 소통하는 영어 활용 능력과 스피치 감각을 키웁니다.",
+        en: "We build practical English and speaking skills — understanding foreign coaches and players, expressing opinions clearly, and communicating with confidence in formal settings.",
       }),
     },
     {
       no: "03",
-      name: "EXPLORE",
-      headline: pick(locale, {
-        ko: "가능한 진로를 탐색합니다.",
-        en: "We explore the possible paths ahead.",
-        zh: "探索可能的发展方向。",
-        ja: "進める進路を探ります。",
-        it: "Esploriamo i percorsi possibili.",
-        fr: "Nous explorons les voies possibles.",
-        es: "Exploramos las trayectorias posibles.",
+      name: "ACADEMIC READINESS",
+      title: pick(locale, {
+        ko: "미래의 선택지를 넓히는 학업 기반",
+        en: "Academics that widen future options",
       }),
       desc: pick(locale, {
-        ko: "선수, 코치, 미국 대학 진학, 스포츠 산업, 다양한 전문 분야를 자녀의 관심과 역량에 맞춰 탐색합니다.",
-        en: "We explore paths as a player, a coach, a U.S. university student, the sports industry, and other professional fields, matched to the child's interests and abilities.",
-        zh: "依据孩子的兴趣与能力，探索选手、教练、升入美国大学、体育产业等多元专业领域。",
-        ja: "選手、コーチ、アメリカの大学進学、スポーツ産業など、さまざまな専門分野を子どもの興味と適性に合わせて探ります。",
-        it: "Esploriamo i percorsi come atleta, allenatore, studente universitario negli Stati Uniti, nell'industria sportiva e in altri campi professionali, in base agli interessi e alle capacità del bambino.",
-        fr: "Nous explorons les voies de joueur, d'entraîneur, d'études dans une université américaine, de l'industrie du sport et d'autres domaines professionnels, selon les intérêts et les aptitudes de l'enfant.",
-        es: "Exploramos los caminos como jugador, entrenador, estudiante en una universidad de EE. UU., la industria del deporte y otros campos profesionales, según los intereses y capacidades del niño.",
+        ko: "운동에 집중하는 시기에도 학업의 연속성이 유지되도록 학습 습관과 언어 역량을 함께 관리합니다. 국내 학력 체계는 물론 미국·캐나다를 포함한 해외 교육과정과 다양한 학력 인정 경로를 검토해 목표에 맞는 준비 방향을 설계합니다.",
+        en: "We keep learning habits and language ability on track even during intense training, and review options — Korean schooling, U.S. and Canadian curricula, and various routes to recognized credentials — to shape a direction that fits each goal.",
       }),
     },
     {
       no: "04",
-      name: "PLAN",
-      headline: pick(locale, {
-        ko: "현실적인 경로를 설계합니다.",
-        en: "We design a realistic path.",
-        zh: "规划切实可行的路径。",
-        ja: "現実的な道筋を設計します。",
-        it: "Progettiamo un percorso realistico.",
-        fr: "Nous concevons un parcours réaliste.",
-        es: "Diseñamos una ruta realista.",
+      name: "GLOBAL ETIQUETTE",
+      title: pick(locale, {
+        ko: "신뢰를 형성하는 국제적 소양",
+        en: "Etiquette that builds trust",
       }),
       desc: pick(locale, {
-        ko: "대학별 입학 및 운동 자격, 학업, 영어, 경기력, 재정 지원 조건을 검토해 실행 계획을 세웁니다.",
-        en: "We review each university's admission and athletic eligibility, academics, English, playing level, and financial aid requirements to build an action plan.",
-        zh: "审视各大学的入学与运动资格、学业、英语、竞技水平及资助条件，制定可执行的行动计划。",
-        ja: "大学ごとの入学・競技資格、学業、英語、競技力、学費支援の条件を検討し、実行計画を立てます。",
-        it: "Esaminiamo i requisiti di ammissione e di idoneità sportiva, accademici, di inglese, di livello di gioco e di sostegno finanziario di ogni università per costruire un piano d'azione.",
-        fr: "Nous examinons les conditions d'admission et d'éligibilité sportive, les exigences scolaires, d'anglais, de niveau de jeu et d'aide financière de chaque université pour établir un plan d'action.",
-        es: "Revisamos los requisitos de admisión y elegibilidad deportiva, académicos, de inglés, de nivel de juego y de ayuda financiera de cada universidad para elaborar un plan de acción.",
+        ko: "시간 약속, 예절, 규칙과 질서에 대한 존중, 문화적 차이에 대한 이해를 익힙니다. 지도자의 피드백을 열린 자세로 수용하면서 자신의 생각도 적절히 표현하고, 다양한 사람과 협력하는 태도를 기릅니다.",
+        en: "Punctuality, courtesy, respect for rules, and an understanding of cultural difference — taking feedback with an open mind while expressing one's own view, and working well with many kinds of people.",
       }),
     },
     {
       no: "05",
-      name: "MENTOR",
-      headline: pick(locale, {
-        ko: "선택의 과정에 함께합니다.",
-        en: "We walk alongside every choice.",
-        zh: "陪伴每一次选择。",
-        ja: "選択の過程に寄り添います。",
-        it: "Accompagniamo ogni scelta.",
-        fr: "Nous accompagnons chaque choix.",
-        es: "Acompañamos cada decisión.",
+      name: "PERSONAL INDEPENDENCE",
+      title: pick(locale, {
+        ko: "스스로 해내는 자기관리 능력",
+        en: "Self-management that stands on its own",
       }),
       desc: pick(locale, {
-        ko: "성장 상황에 따라 목표를 점검하고, 진로가 바뀌더라도 다음 선택을 함께 고민합니다.",
-        en: "We revisit the goals as the child grows, and even if the path changes, we think through the next choice together.",
-        zh: "随着成长情况检视目标；即使方向改变，也与孩子一起思考下一步的选择。",
-        ja: "成長の状況に応じて目標を見直し、進路が変わっても次の選択を一緒に考えます。",
-        it: "Rivediamo gli obiettivi man mano che il bambino cresce e, anche se il percorso cambia, riflettiamo insieme sulla scelta successiva.",
-        fr: "Nous réexaminons les objectifs à mesure que l'enfant grandit et, même si la voie change, nous réfléchissons ensemble au prochain choix.",
-        es: "Revisamos los objetivos a medida que el niño crece y, aunque el rumbo cambie, pensamos juntos la siguiente decisión.",
+        ko: "훈련 준비, 일정 관리, 컨디션 조절, 학습 계획과 자신의 역할에 대한 책임감을 발전시킵니다. 연령과 경험에 맞게 스스로 판단하고 실행하는 독립적인 역량을 키웁니다.",
+        en: "Training prep, scheduling, condition management, study planning, and ownership of one's role — building the independence to judge and act for oneself, suited to age and experience.",
+      }),
+    },
+    {
+      no: "06",
+      name: "CAREER READINESS",
+      title: pick(locale, {
+        ko: "다음 무대를 설계하는 미래 역량",
+        en: "Readiness for the next stage",
+      }),
+      desc: pick(locale, {
+        ko: "선수로서의 성장뿐 아니라 대학 진학, 국제 스포츠 활동, 전문 분야 진출과 선수 이후의 커리어까지 시야를 넓힙니다. 지금의 경험이 미래의 다양한 기회로 이어지도록 준비합니다.",
+        en: "Beyond growth as a player — university, international sport, professional fields, and a career after competing — we widen the horizon so today's experience leads to tomorrow's opportunities.",
       }),
     },
   ];
 
-  const SERVICES: { key: string; service: string; value: string }[] = [
+  // 02. THE RIGHT TIME TO PREPARE — 성장 단계별 준비 블록
+  const PREPARE: { label: string; headline: string; body: string }[] = [
     {
-      key: "report",
-      service: pick(locale, {
-        ko: "개인별 성장 리포트",
-        en: "Personalized growth report",
-        zh: "个人成长报告",
-        ja: "個人別の成長レポート",
-        it: "Report di crescita personalizzato",
-        fr: "Rapport de croissance personnalisé",
-        es: "Informe de crecimiento personalizado",
+      label: "EARLY FOUNDATION",
+      headline: pick(locale, {
+        ko: "어릴수록 더 넓은 가능성을 준비할 수 있습니다.",
+        en: "The earlier the start, the wider the possibilities.",
       }),
-      value: pick(locale, {
-        ko: "자녀가 어떻게 발전하고 있는지 확인",
-        en: "See how your child is progressing",
-        zh: "了解孩子的成长进展",
-        ja: "子どもがどのように成長しているかを確認",
-        it: "Vedere come sta progredendo tuo figlio",
-        fr: "Voir comment votre enfant progresse",
-        es: "Ver cómo progresa su hijo",
+      body: pick(locale, {
+        ko: "만 6세부터 시작하는 유소년에게는 운동의 즐거움과 기본기, 바른 생활 습관, 언어에 대한 친숙함이 중요합니다. 이 시기에 축적한 경험은 훗날 국제 대회와 해외 진학에 도전할 때 든든한 기반이 됩니다.",
+        en: "For juniors starting from age six, what matters is the joy of the sport, fundamentals, good daily habits, and familiarity with language. Experience gathered now becomes a firm base for international tournaments and study abroad later.",
       }),
     },
     {
-      key: "utr",
-      service: pick(locale, {
-        ko: "UTR 및 경기 기록 관리",
-        en: "UTR and match record tracking",
-        zh: "UTR 与比赛记录管理",
-        ja: "UTR・試合記録の管理",
-        it: "Gestione di UTR e risultati di gara",
-        fr: "Suivi de l'UTR et des résultats de matchs",
-        es: "Gestión del UTR y los registros de partidos",
+      label: "DEVELOPMENT & IMMERSION",
+      headline: pick(locale, {
+        ko: "실력에 깊이를 더하고, 학업과 언어의 기반을 함께 쌓습니다.",
+        en: "Deepen the game while building academics and language together.",
       }),
-      value: pick(locale, {
-        ko: "객관적인 경기력 변화 확인",
-        en: "See objective changes in performance",
-        zh: "客观掌握竞技水平的变化",
-        ja: "客観的な競技力の変化を確認",
-        it: "Vedere i cambiamenti oggettivi del rendimento",
-        fr: "Voir l'évolution objective des performances",
-        es: "Ver los cambios objetivos en el rendimiento",
+      body: pick(locale, {
+        ko: "성장하는 선수에게는 훈련의 집중도와 실전 경험이 중요합니다. GCM은 테니스 성장에 필요한 몰입을 존중하면서도 학업과 영어 소통 역량이 단절되지 않도록 함께 살핍니다.",
+        en: "For developing players, focus in training and real match experience matter most. GCM respects the immersion tennis requires while making sure academics and English communication never fall by the wayside.",
       }),
     },
     {
-      key: "english",
-      service: pick(locale, {
-        ko: "영어 학습 및 소통 기록",
-        en: "English learning and communication log",
-        zh: "英语学习与沟通记录",
-        ja: "英語学習・コミュニケーションの記録",
-        it: "Registro dell'apprendimento e della comunicazione in inglese",
-        fr: "Suivi de l'apprentissage et de la communication en anglais",
-        es: "Registro de aprendizaje y comunicación en inglés",
+      label: "TRANSITION & NEXT CAREER",
+      headline: pick(locale, {
+        ko: "이미 성장한 선수에게도 다음 무대는 열려 있습니다.",
+        en: "For established players, the next stage is still open.",
       }),
-      value: pick(locale, {
-        ko: "글로벌 역량의 발전 확인",
-        en: "See global skills develop",
-        zh: "见证全球化能力的成长",
-        ja: "グローバルな力の成長を確認",
-        it: "Vedere crescere le competenze globali",
-        fr: "Voir se développer les compétences internationales",
-        es: "Ver cómo se desarrollan las competencias globales",
-      }),
-    },
-    {
-      key: "roadmap",
-      service: pick(locale, {
-        ko: "미국 대학 진학 로드맵",
-        en: "U.S. university admissions roadmap",
-        zh: "美国大学升学路线图",
-        ja: "アメリカ大学進学のロードマップ",
-        it: "Roadmap per l'ammissione alle università statunitensi",
-        fr: "Feuille de route pour l'admission aux universités américaines",
-        es: "Hoja de ruta para la admisión a universidades de EE. UU.",
-      }),
-      value: pick(locale, {
-        ko: "준비해야 할 사항과 시기 확인",
-        en: "Know what to prepare and when",
-        zh: "明确需要准备的事项与时间",
-        ja: "準備すべきことと時期を確認",
-        it: "Sapere cosa preparare e quando",
-        fr: "Savoir quoi préparer et à quel moment",
-        es: "Saber qué preparar y cuándo",
-      }),
-    },
-    {
-      key: "counsel",
-      service: pick(locale, {
-        ko: "정기 진로 상담",
-        en: "Regular career counseling",
-        zh: "定期的发展规划咨询",
-        ja: "定期的な進路相談",
-        it: "Consulenza regolare sul percorso",
-        fr: "Accompagnement d'orientation régulier",
-        es: "Asesoramiento de orientación periódico",
-      }),
-      value: pick(locale, {
-        ko: "자녀의 방향을 함께 점검",
-        en: "Review your child's direction together",
-        zh: "共同检视孩子的发展方向",
-        ja: "子どもの方向性を一緒に確認",
-        it: "Verificare insieme la direzione di tuo figlio",
-        fr: "Faire le point ensemble sur la direction de votre enfant",
-        es: "Revisar juntos la dirección de su hijo",
+      body: pick(locale, {
+        ko: "고등학생과 대학생, 현역 선수에게는 지금까지의 경기 경력과 학업 이력, 언어 역량과 미래 목표를 바탕으로 해외 진출, 대학 진학, 선수 생활의 연장 또는 새로운 전문 분야로의 전환을 검토합니다.",
+        en: "For high-schoolers, university students, and current players, we review paths abroad, university admission, extending a playing career, or a move into a new professional field — based on competitive record, academic history, language ability, and future goals.",
       }),
     },
   ];
 
-  const PILLARS: { no: string; eyebrow: string; title: string; desc: string }[] = [
+  // 03. FIVE-STAGE DEVELOPMENT SYSTEM
+  const STAGES: { no: string; name: string; headline: string; desc: string; outcome: string }[] = [
     {
       no: "01",
-      eyebrow: "EDUCATION",
-      title: "BUILD THE PERSON.",
+      name: "DISCOVER",
+      headline: pick(locale, {
+        ko: "현재를 이해하고 가능성을 발견합니다.",
+        en: "Understand the present, discover the potential.",
+      }),
       desc: pick(locale, {
-        ko: "테니스를 통해 실력뿐 아니라 판단력, 회복탄력성, 자기관리, 책임감을 기릅니다.",
-        en: "Through tennis we build not only skill but judgment, resilience, self-management, and responsibility.",
-        zh: "通过网球，不仅锤炼球技，更培养判断力、抗挫力、自我管理与责任感。",
-        ja: "テニスを通して実力だけでなく、判断力、回復力、自己管理、責任感を育てます。",
-        it: "Attraverso il tennis coltiviamo non solo l'abilità, ma anche il giudizio, la resilienza, l'autogestione e il senso di responsabilità.",
-        fr: "Par le tennis, nous cultivons non seulement le talent, mais aussi le jugement, la résilience, l'autogestion et le sens des responsabilités.",
-        es: "A través del tenis cultivamos no solo la técnica, sino también el criterio, la resiliencia, la autogestión y la responsabilidad.",
+        ko: "연령, 경기 수준, 운동 성향, 학업 이력, 영어 활용 능력과 관심 분야를 종합적으로 살펴 현재 상황에 맞는 성장 방향을 설정합니다.",
+        en: "We look at age, playing level, temperament, academic history, English ability, and interests together, and set a direction that fits the current situation.",
+      }),
+      outcome: pick(locale, {
+        ko: "개인별 현재 역량과 성장 방향에 대한 이해",
+        en: "A clear read on current ability and direction",
       }),
     },
     {
       no: "02",
-      eyebrow: "OPPORTUNITY",
-      title: "OPEN THE WORLD.",
+      name: "BUILD",
+      headline: pick(locale, {
+        ko: "다음 단계에 필요한 역량을 축적합니다.",
+        en: "Build the capabilities the next step requires.",
+      }),
       desc: pick(locale, {
-        ko: "국제 경험, 영어, 미국 대학 진학, 글로벌 네트워크 등 더 넓은 기회를 탐색합니다.",
-        en: "We open wider opportunities: international experience, English, U.S. university admissions, and a global network.",
-        zh: "探索更广阔的机会——国际经历、英语、升入美国大学与全球人脉。",
-        ja: "国際経験、英語、アメリカの大学進学、グローバルなネットワークなど、より広い機会を探ります。",
-        it: "Apriamo opportunità più ampie: esperienza internazionale, inglese, ammissione alle università statunitensi e una rete globale.",
-        fr: "Nous ouvrons des opportunités plus larges : expérience internationale, anglais, admission dans les universités américaines et réseau mondial.",
-        es: "Abrimos oportunidades más amplias: experiencia internacional, inglés, admisión a universidades de EE. UU. y una red global.",
+        ko: "경기력 향상 훈련, 자체 영어 워크북과 실전 커뮤니케이션 코칭, 학습 습관과 학업 기반 관리, 국제적 예절과 생활 태도를 목표에 맞게 연결합니다.",
+        en: "Performance training, our own English workbook and real-world communication coaching, learning habits and academic grounding, and international etiquette — connected to each goal.",
+      }),
+      outcome: pick(locale, {
+        ko: "다음 도전을 뒷받침하는 실질적인 역량 축적",
+        en: "Tangible capability that supports the next challenge",
       }),
     },
     {
       no: "03",
-      eyebrow: "GUIDANCE",
-      title: "DESIGN THE FUTURE.",
+      name: "EXPAND",
+      headline: pick(locale, {
+        ko: "경험의 범위를 국내에서 세계로 넓힙니다.",
+        en: "Expand experience from home to the world.",
+      }),
       desc: pick(locale, {
-        ko: "선수 이후까지 고려하며 자녀의 가능성과 선택에 맞는 진로를 함께 설계합니다.",
-        en: "Looking beyond the playing years, we design a path together that fits the child's potential and choices.",
-        zh: "着眼于选手生涯之后，与孩子一起设计契合其潜力与选择的发展道路。",
-        ja: "選手としての時期の先まで見据え、子どもの可能性と選択に合う進路を一緒に設計します。",
-        it: "Guardando oltre gli anni da atleta, progettiamo insieme un percorso adatto al potenziale e alle scelte del bambino.",
-        fr: "En regardant au-delà des années de compétition, nous concevons ensemble un parcours adapté au potentiel et aux choix de l'enfant.",
-        es: "Mirando más allá de los años como jugador, diseñamos juntos una trayectoria acorde al potencial y las decisiones del niño.",
+        ko: "국내외 대회와 경쟁 수준 확대, UTR 등 객관적 지표 활용, 외국인 코치·선수와의 실전 소통, 해외 교육·훈련 환경 탐색과 국제적 관계 형성을 경험합니다.",
+        en: "Wider competition at home and abroad, objective metrics such as UTR, real communication with foreign coaches and players, and exposure to overseas education, training, and international relationships.",
+      }),
+      outcome: pick(locale, {
+        ko: "더 넓은 환경에서 자신의 역량을 발휘하는 경험",
+        en: "Experience performing in a wider environment",
+      }),
+    },
+    {
+      no: "04",
+      name: "TRANSITION",
+      headline: pick(locale, {
+        ko: "성장 단계에 맞는 다음 기회를 구체화합니다.",
+        en: "Give shape to the next opportunity.",
+      }),
+      desc: pick(locale, {
+        ko: "축적된 경기력·학업·언어 역량과 개인의 목표를 바탕으로 해외 유학과 대학 진학 경로, 국내외 학력 인정 및 학업 요건, 대학 스포츠와 국제 선수 활동, 프로·실업팀 진출, 학업 병행, 새로운 전문 분야로의 전환을 검토합니다.",
+        en: "Drawing on built-up performance, academics, and language, we review study abroad and university routes, credential recognition and academic requirements, college and international sport, pro and corporate teams, balancing study, and a move into a new field.",
+      }),
+      outcome: pick(locale, {
+        ko: "현실적인 조건에 기반한 다음 단계의 실행 방향",
+        en: "A next step grounded in realistic conditions",
+      }),
+    },
+    {
+      no: "05",
+      name: "EVOLVE",
+      headline: pick(locale, {
+        ko: "선수 이후까지, 새로운 가능성을 이어갑니다.",
+        en: "Carry possibility beyond the playing years.",
+      }),
+      desc: pick(locale, {
+        ko: "진학이나 선수 경력의 특정 단계에서 멈추지 않고 대학 진학 이후의 성장, 국제 스포츠·전문 분야 네트워크, 선수 경력을 활용한 커리어 확장, 코칭과 스포츠 비즈니스 등 새로운 목표와 기회를 함께 찾아갑니다.",
+        en: "Rather than stopping at one milestone, we keep looking — growth after university, international and professional networks, careers built on a playing background, coaching and sports business, and new goals.",
+      }),
+      outcome: pick(locale, {
+        ko: "현재의 경험을 다음 기회로 연결하는 지속적인 성장",
+        en: "Continuous growth that links today to the next chance",
+      }),
+    },
+  ];
+
+  // 04. SIX PILLARS OF GLOBAL DEVELOPMENT
+  const PILLARS: { area: string; build: string }[] = [
+    {
+      area: "ATHLETIC",
+      build: pick(locale, {
+        ko: "경기력, 피지컬, 전술 및 실전 대응력",
+        en: "Performance, physicality, tactics, in-game response",
+      }),
+    },
+    {
+      area: "COMMUNICATION",
+      build: pick(locale, {
+        ko: "영어 이해, 회화, 스피치와 자기표현",
+        en: "English comprehension, conversation, speech, self-expression",
+      }),
+    },
+    {
+      area: "ACADEMIC",
+      build: pick(locale, {
+        ko: "학업 기반, 학습 습관, 교육과정 이해",
+        en: "Academic grounding, learning habits, curriculum literacy",
+      }),
+    },
+    {
+      area: "GLOBAL ETIQUETTE",
+      build: pick(locale, {
+        ko: "예절, 규칙 존중, 문화적 이해와 협력",
+        en: "Courtesy, respect for rules, cultural understanding, cooperation",
+      }),
+    },
+    {
+      area: "INDEPENDENCE",
+      build: pick(locale, {
+        ko: "자기관리, 책임감, 독립적인 실행력",
+        en: "Self-management, responsibility, independent execution",
+      }),
+    },
+    {
+      area: "CAREER & NETWORK",
+      build: pick(locale, {
+        ko: "국제 경험, 인적 네트워크, 진로 확장",
+        en: "International experience, networks, widening paths",
+      }),
+    },
+  ];
+
+  // 05. THE GCM DIFFERENCE — 통합 지원 체계 6항목
+  const DIFFERENCE: { no: string; name: string; desc: string }[] = [
+    {
+      no: "01",
+      name: "PROFESSIONAL TENNIS DEVELOPMENT",
+      desc: pick(locale, {
+        ko: "경기력과 실전 경험을 체계적으로 발전시키는 전문 훈련",
+        en: "Specialized training that develops performance and match experience systematically",
+      }),
+    },
+    {
+      no: "02",
+      name: "GCM ENGLISH PROGRAM",
+      desc: pick(locale, {
+        ko: "자체 제작 워크북과 코칭을 통한 테니스 영어 및 실전 커뮤니케이션 역량 강화",
+        en: "Tennis English and real-world communication built with our own workbook and coaching",
+      }),
+    },
+    {
+      no: "03",
+      name: "ACADEMIC PATHWAY GUIDANCE",
+      desc: pick(locale, {
+        ko: "미국·캐나다를 포함한 국내외 학업 경로와 학력 인정 및 진학 요건에 대한 검토와 준비 방향 안내",
+        en: "Guidance on academic routes at home and abroad — including the U.S. and Canada — and on credential recognition and admission requirements",
+      }),
+    },
+    {
+      no: "04",
+      name: "GLOBAL EXPERIENCE",
+      desc: pick(locale, {
+        ko: "국내외 대회와 국제 교류, 해외 훈련 및 다양한 환경에 대한 경험 확대",
+        en: "Wider exposure through domestic and international events, exchange, and overseas training",
+      }),
+    },
+    {
+      no: "05",
+      name: "PERSONAL GROWTH & MENTORSHIP",
+      desc: pick(locale, {
+        ko: "자기관리, 생활 태도, 책임감 및 성장 단계별 멘토링",
+        en: "Self-management, daily attitude, responsibility, and stage-by-stage mentoring",
+      }),
+    },
+    {
+      no: "06",
+      name: "CAREER CONNECTION",
+      desc: pick(locale, {
+        ko: "대학 진학, 선수 경력의 발전, 전문 분야 탐색 및 다음 커리어에 대한 방향 설정",
+        en: "University, a growing playing career, professional fields, and direction for the next career",
+      }),
+    },
+  ];
+
+  // 06. ONE FOUNDATION, MANY POSSIBILITIES — 진로 6갈래
+  const POSSIBILITIES: { name: string; desc: string }[] = [
+    {
+      name: "INTERNATIONAL TENNIS PLAYER",
+      desc: pick(locale, {
+        ko: "세계 주니어 대회와 국제 투어, 국가대표 및 프로 무대에 도전하는 선수.",
+        en: "Players taking on world junior events, the international tour, national teams, and the pro stage.",
+      }),
+    },
+    {
+      name: "GLOBAL COLLEGE ATHLETE",
+      desc: pick(locale, {
+        ko: "미국·캐나다를 포함한 해외 대학에서 학업과 스포츠를 함께 이어가는 학생 선수.",
+        en: "Student-athletes continuing study and sport at universities abroad, including the U.S. and Canada.",
+      }),
+    },
+    {
+      name: "ELITE & PROFESSIONAL ATHLETE",
+      desc: pick(locale, {
+        ko: "국내외 실업팀과 프로 무대에서 자신의 선수 경력을 발전시키는 전문 선수.",
+        en: "Professional players building a career with corporate teams and on the pro stage.",
+      }),
+    },
+    {
+      name: "SPORTS & GLOBAL PROFESSIONAL",
+      desc: pick(locale, {
+        ko: "스포츠 비즈니스, 스포츠 테크, 데이터 분석, 국제 스포츠 행정 등으로 경험을 확장하는 인재.",
+        en: "Talent extending into sports business, sports tech, data analysis, and international sports administration.",
+      }),
+    },
+    {
+      name: "ACADEMIC & PROFESSIONAL CAREER",
+      desc: pick(locale, {
+        ko: "테니스를 통해 기른 자기관리와 글로벌 소통 역량을 바탕으로 의료, 과학, 비즈니스, 미디어 등 다양한 분야에 도전하는 인재.",
+        en: "People bringing the self-management and global communication tennis builds into medicine, science, business, media, and more.",
+      }),
+    },
+    {
+      name: "COACHING & LEADERSHIP",
+      desc: pick(locale, {
+        ko: "선수 경험과 국제적인 시야를 바탕으로 후배를 지도하고 새로운 리더십을 발휘하는 인재.",
+        en: "Those who mentor the next generation and lead, drawing on playing experience and a global perspective.",
       }),
     },
   ];
 
   return (
     <>
-      {/* 인트로 + 5단계 트랙 */}
+      {/* HERO — ONE JOURNEY. EVERY STAGE. */}
       <Section id="track">
         <div className="mx-auto mb-10 max-w-3xl overflow-hidden rounded-3xl shadow-xl ring-1 ring-black/5 sm:mb-12">
           <Image
@@ -287,11 +369,6 @@ export async function GlobalCareerTrackFull() {
             alt={pick(locale, {
               ko: "노을 진 테니스 코트로 걸어 들어가는 유소년 선수",
               en: "A young tennis player walking onto a court at sunset",
-              zh: "一名少年球员在日落时走向网球场",
-              ja: "夕暮れのテニスコートへ歩いていく少年選手",
-              it: "Una giovane giocatrice di tennis che entra in campo al tramonto",
-              fr: "Une jeune joueuse de tennis entrant sur le court au coucher du soleil",
-              es: "Una joven jugadora de tenis caminando hacia la cancha al atardecer",
             })}
             width={2000}
             height={1344}
@@ -300,40 +377,104 @@ export async function GlobalCareerTrackFull() {
             className="h-auto w-full"
           />
         </div>
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="font-display text-xs font-bold uppercase tracking-[0.28em] text-court">
+            GCM Global Career Track
+          </p>
+          <h1 className="mt-4 font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-ink sm:text-5xl">
+            ONE JOURNEY.
+            <br />
+            EVERY STAGE.
+          </h1>
+          <p className="mt-4 text-sm font-semibold uppercase tracking-[0.2em] text-muted">
+            A World-Ready Development &amp; Career System
+          </p>
+          <p className="mx-auto mt-6 max-w-2xl break-keep text-base leading-relaxed text-ink/85">
+            {pick(locale, {
+              ko: "만 6세의 첫 시작부터 대학 진학, 현역 선수의 다음 커리어까지. 아이의 가능성에 나이를 정하지 않습니다. GCM Global Career Track은 각자의 성장 단계에 맞춰 경기력·학업·언어·글로벌 역량과 미래 진로를 연결하는 통합 성장 및 멘토링 시스템입니다.",
+              en: "From a first lesson at age six to university and a player's next career. We put no age on a child's potential. The GCM Global Career Track is an integrated growth and mentoring system that connects performance, academics, language, global skills, and future direction at each stage.",
+            })}
+          </p>
+        </div>
+      </Section>
+
+      {/* 01. THINK BEYOND BORDERS — 여섯 가지 경쟁력 */}
+      <Section id="borders" tone="muted">
         <SectionHeading
-          eyebrow="GCM Global Career Track"
+          eyebrow="01 · Think Beyond Borders"
           title={pick(locale, {
-            ko: "GCM 선수 성장 프로젝트",
-            en: "GCM Player Growth Project",
-            zh: "GCM 球员成长计划",
-            ja: "GCM 選手成長プロジェクト",
-            it: "GCM Player Growth Project",
-            fr: "GCM Player Growth Project",
-            es: "GCM Player Growth Project",
+            ko: "왜 처음부터 더 넓은 가능성을 준비해야 할까요?",
+            en: "Why prepare for a wider world from the very start?",
           })}
           lead={pick(locale, {
-            ko: "A Long-Term Development Framework — 자녀의 가능성을 발견하는 것에서 시작해, 선수 이후의 미래까지 함께 설계하는 다섯 단계.",
-            en: "A Long-Term Development Framework — five stages that begin with discovering your child's potential and go on to design the future beyond their playing years.",
-            zh: "A Long-Term Development Framework — 从发现孩子的可能性开始，直至共同规划选手生涯之后的未来，共五个阶段。",
-            ja: "A Long-Term Development Framework — 子どもの可能性を見つけることから始まり、選手としての先の未来まで一緒に設計する五つの段階。",
-            it: "A Long-Term Development Framework — cinque fasi che iniziano con la scoperta del potenziale di tuo figlio e arrivano a progettare il futuro oltre gli anni da atleta.",
-            fr: "A Long-Term Development Framework — cinq étapes qui commencent par révéler le potentiel de votre enfant et vont jusqu'à concevoir l'avenir au-delà de ses années de compétition.",
-            es: "A Long-Term Development Framework — cinco etapas que comienzan descubriendo el potencial de su hijo y llegan a diseñar el futuro más allá de sus años como jugador.",
+            ko: "해외 진출이나 글로벌 진로는 어느 날 갑자기 결정되지 않습니다. 태도와 언어, 학업 기반, 자기관리 습관과 경기 경험은 오랜 시간에 걸쳐 쌓입니다. GCM은 그보다 앞선 시점부터 아이의 가능성을 살핍니다.",
+            en: "A move abroad or a global career is never decided overnight. Attitude, language, academic grounding, self-management, and match experience accumulate over years. GCM looks at a child's potential well before that moment.",
           })}
+          wideLead
         />
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {COMPETENCIES.map((c) => (
+            <div key={c.no} className="rounded-2xl border border-line bg-base p-6">
+              <span className="font-display text-sm font-bold text-court">{c.no}</span>
+              <p className="mt-1 text-xs font-semibold uppercase tracking-[0.16em] text-muted">
+                {c.name}
+              </p>
+              <p className="mt-3 break-keep font-display text-lg font-bold text-ink">{c.title}</p>
+              <p className="mt-2 break-keep text-sm leading-relaxed text-muted">{c.desc}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
 
-        <p className="mt-8 max-w-2xl text-base leading-relaxed text-ink/85">
+      {/* 02. THE RIGHT TIME TO PREPARE */}
+      <Section id="timing">
+        <SectionHeading
+          eyebrow="02 · The Right Time to Prepare"
+          title={pick(locale, {
+            ko: "해외 진출을 결정한 뒤가 아니라, 가능성이 열려 있을 때부터.",
+            en: "Not after the decision to go abroad — while possibilities are still open.",
+          })}
+          lead={pick(locale, {
+            ko: "미국 대학 진학을 고려한다면 고등학교 과정의 성적과 학업 이력, 영어 능력, 대학별 입학 요건과 선수 자격을 사전에 살펴야 합니다. 미국 대학에서는 9학년부터의 성적이 평가에 포함되는 경우가 일반적이어서, 중학교 시기부터 학업 경로를 함께 검토하는 것이 중요합니다.",
+            en: "If a U.S. university is in view, high-school grades and academic history, English ability, each school's admission requirements, and athletic eligibility all deserve early attention. U.S. universities commonly weigh grades from grade nine, so reviewing the academic route from the middle-school years matters.",
+          })}
+          wideLead
+        />
+        <div className="mt-10 grid gap-5 lg:grid-cols-3">
+          {PREPARE.map((p) => (
+            <div key={p.label} className="rounded-2xl border border-line bg-card/40 p-7">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-court">
+                {p.label}
+              </p>
+              <p className="mt-3 break-keep font-display text-lg font-bold text-ink">
+                {p.headline}
+              </p>
+              <p className="mt-2 break-keep text-sm leading-relaxed text-muted">{p.body}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-8 max-w-3xl break-keep text-sm leading-relaxed text-muted">
           {pick(locale, {
-            ko: "GCM은 자녀의 현재 실력만 보는 것이 아니라, 자녀가 앞으로 어떤 사람이 될 수 있을지를 생각합니다. 선수, 미국 대학 진학, 그리고 또 다른 전문 분야까지 — 자녀가 더 많은 선택지를 가질 수 있도록 다섯 단계로 체계적으로 준비합니다.",
-            en: "GCM looks not only at a child's current ability, but at who that child can become. A player, a U.S. university student, and yet another professional field — we prepare systematically across five stages so that your child can have more choices.",
-            zh: "GCM 不只看孩子当下的实力，更思考这个孩子未来能成为怎样的人。成为选手、升入美国大学，乃至走向其他专业领域——我们以五个阶段系统地准备，让孩子拥有更多选择。",
-            ja: "GCMは子どもの今の実力だけを見るのではなく、その子がこれからどんな人になれるかを考えます。選手、アメリカの大学進学、そしてまた別の専門分野まで — 子どもがより多くの選択肢を持てるよう、五つの段階で体系的に準備します。",
-            it: "GCM non guarda solo alle capacità attuali di un bambino, ma a chi può diventare. Atleta, studente universitario negli Stati Uniti e ancora un altro campo professionale: prepariamo in modo sistematico lungo cinque fasi, perché tuo figlio possa avere più scelte.",
-            fr: "GCM ne regarde pas seulement le niveau actuel de l'enfant, mais ce qu'il peut devenir. Joueur, étudiant dans une université américaine, et encore un autre domaine professionnel : nous préparons de façon systématique sur cinq étapes, pour que votre enfant dispose de plus de choix.",
-            es: "GCM no mira solo la capacidad actual del niño, sino en quién puede convertirse. Jugador, estudiante en una universidad de EE. UU. y aún otro campo profesional: preparamos de forma sistemática a lo largo de cinco etapas para que su hijo tenga más opciones.",
+            ko: "※ 미국·캐나다 등 해외 고등학교 과정, 국내 학력 인정 및 검정고시 등 여러 경로가 있으며, 학력 인정과 대학 입학 자격은 지원하는 국가·학교·대학의 요건에 따라 달라지므로 개별적으로 확인해야 합니다. GCM이 직접 제공하는 교육과 외부 학교·공인기관을 통해 취득하는 학력 과정은 구분되며, GCM이 학력 인정이나 입학 자격을 일괄 보장하지 않습니다.",
+            en: "Note: multiple routes exist — overseas high-school programs in the U.S., Canada, and elsewhere, plus domestic credential recognition and qualification exams. Recognition and admission eligibility depend on the requirements of the destination country, school, and university and must be confirmed individually. Education GCM provides directly is distinct from credentials earned through external schools or accredited bodies; GCM does not guarantee recognition or admission eligibility.",
           })}
         </p>
+      </Section>
 
+      {/* 03. FIVE-STAGE DEVELOPMENT SYSTEM */}
+      <Section id="stages" tone="muted">
+        <SectionHeading
+          eyebrow="03 · Five-Stage Development System"
+          title={pick(locale, {
+            ko: "모든 연령과 성장 단계에 연결되는 다섯 가지 과정",
+            en: "Five stages that connect to every age and phase",
+          })}
+          lead={pick(locale, {
+            ko: "GCM의 성장 시스템은 특정 나이에 끝나는 프로그램이 아닙니다. 각자의 출발점에서 현재를 확인하고, 기반을 축적하며, 더 넓은 기회를 경험하고, 다음 진로로 연결하는 지속적인 과정입니다.",
+            en: "GCM's system is not a program that ends at a certain age. From each starting point, it is a continuous process: read the present, build the base, reach wider opportunities, and connect to the next path.",
+          })}
+          wideLead
+        />
         <ol className="mt-12 space-y-0">
           {STAGES.map((s, i) => (
             <li
@@ -352,147 +493,156 @@ export async function GlobalCareerTrackFull() {
                 <p className="text-sm font-semibold uppercase tracking-[0.18em] text-court">
                   {s.name}
                 </p>
-                <p className="mt-1.5 font-display text-lg font-bold text-ink sm:text-xl">
+                <p className="mt-1.5 break-keep font-display text-lg font-bold text-ink sm:text-xl">
                   {s.headline}
                 </p>
-                <p className="mt-2 max-w-xl text-base leading-relaxed text-muted">{s.desc}</p>
+                <p className="mt-2 max-w-xl break-keep text-base leading-relaxed text-muted">
+                  {s.desc}
+                </p>
+                <p className="mt-3 inline-block rounded-full border border-line bg-base px-3 py-1 text-xs font-semibold text-court">
+                  {pick(locale, { ko: "결과", en: "Outcome" })} · {s.outcome}
+                </p>
               </div>
             </li>
           ))}
         </ol>
       </Section>
 
-      {/* 제공 서비스 / 학부모가 느끼는 가치 */}
-      <Section id="services" tone="muted">
+      {/* 04. SIX PILLARS OF GLOBAL DEVELOPMENT */}
+      <Section id="pillars">
         <SectionHeading
-          eyebrow="What We Provide"
+          eyebrow="04 · Six Pillars of Global Development"
           title={pick(locale, {
-            ko: "제공 서비스와 학부모가 느끼는 가치",
-            en: "What we provide and the value parents feel",
-            zh: "我们提供的服务与家长感受到的价值",
-            ja: "提供するサービスと保護者が感じる価値",
-            it: "Ciò che offriamo e il valore che i genitori percepiscono",
-            fr: "Ce que nous offrons et la valeur que les parents ressentent",
-            es: "Lo que ofrecemos y el valor que sienten los padres",
+            ko: "경기력 하나만으로는 완성되지 않는 세계 경쟁력",
+            en: "World-level readiness is never built on performance alone",
           })}
+          lead={pick(locale, {
+            ko: "여섯 영역은 따로 존재하지 않습니다. 훈련과 경기, 영어 학습, 팀 생활, 학업과 국제 경험 속에서 서로 연결되며 성장합니다. GCM은 아이의 나이와 목표에 따라 각 영역의 중요도와 준비 순서를 조정합니다.",
+            en: "The six areas do not stand apart. They grow together through training and matches, English study, team life, academics, and international experience. GCM adjusts each area's weight and order to a child's age and goals.",
+          })}
+          wideLead
         />
         <div className="mt-10 overflow-hidden rounded-2xl border border-line bg-base">
-          <div className="grid grid-cols-2 bg-card/60 text-sm font-semibold text-ink">
+          <div className="grid grid-cols-[1fr_1.6fr] bg-card/60 text-sm font-semibold text-ink">
             <div className="px-5 py-4 sm:px-7">
-              {pick(locale, {
-                ko: "제공 서비스",
-                en: "What we provide",
-                zh: "提供的服务",
-                ja: "提供サービス",
-                it: "Ciò che offriamo",
-                fr: "Ce que nous offrons",
-                es: "Lo que ofrecemos",
-              })}
+              {pick(locale, { ko: "개발 영역", en: "Development area" })}
             </div>
             <div className="border-l border-line px-5 py-4 sm:px-7">
-              {pick(locale, {
-                ko: "학부모가 느끼는 가치",
-                en: "The value parents feel",
-                zh: "家长感受到的价值",
-                ja: "保護者が感じる価値",
-                it: "Il valore che i genitori percepiscono",
-                fr: "La valeur que les parents ressentent",
-                es: "El valor que sienten los padres",
-              })}
+              {pick(locale, { ko: "길러내는 역량", en: "What we build" })}
             </div>
           </div>
-          {SERVICES.map((r) => (
-            <div key={r.key} className="grid grid-cols-2 border-t border-line">
-              <div className="px-5 py-4 text-base font-medium text-ink sm:px-7">{r.service}</div>
+          {PILLARS.map((p) => (
+            <div key={p.area} className="grid grid-cols-[1fr_1.6fr] border-t border-line">
+              <div className="px-5 py-4 text-sm font-bold uppercase tracking-[0.1em] text-court sm:px-7">
+                {p.area}
+              </div>
               <div className="border-l border-line px-5 py-4 text-base text-muted sm:px-7">
-                {r.value}
+                {p.build}
               </div>
             </div>
           ))}
         </div>
       </Section>
 
-      {/* 3대 핵심 축 */}
-      <Section id="pillars">
+      {/* 05. THE GCM DIFFERENCE */}
+      <Section id="difference" tone="muted">
         <SectionHeading
-          eyebrow="Three Pillars"
+          eyebrow="05 · The GCM Difference"
           title={pick(locale, {
-            ko: "브랜드의 세 가지 핵심 축",
-            en: "The brand's three pillars",
-            zh: "品牌的三大核心支柱",
-            ja: "ブランドの三つの柱",
-            it: "I tre pilastri del marchio",
-            fr: "Les trois piliers de la marque",
-            es: "Los tres pilares de la marca",
+            ko: "여러 기관을 찾아다니며 연결해야 했던 준비를 하나의 성장 방향으로.",
+            en: "The preparation that once meant juggling many providers, now one direction.",
           })}
+          lead={pick(locale, {
+            ko: "테니스 훈련, 영어 교육, 학업 관리, 해외 대회, 진학 정보와 진로 상담까지. 각각 따로 준비하면 시간과 비용뿐 아니라 교육의 방향도 분산됩니다. GCM은 전문 테니스 교육을 중심으로 아이의 성장에 필요한 영역을 연결하는 통합 지원 체계를 지향합니다.",
+            en: "Tennis training, English, academics, overseas events, admissions information, and career counseling — prepared separately, they scatter not only time and cost but also direction. GCM centers on specialized tennis and connects the areas a child's growth needs into one integrated system.",
+          })}
+          wideLead
         />
-        <div className="mt-10 grid gap-5 lg:grid-cols-3">
-          {PILLARS.map((p) => (
-            <div key={p.no} className="rounded-2xl border border-line bg-base p-7">
-              <span className="font-display text-sm font-bold text-court">
-                {p.no} · {p.eyebrow}
-              </span>
-              <p className="mt-4 font-display text-2xl font-extrabold tracking-tight text-ink">
-                {p.title}
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {DIFFERENCE.map((d) => (
+            <div key={d.no} className="rounded-2xl border border-line bg-base p-6">
+              <span className="font-display text-sm font-bold text-court">{d.no}</span>
+              <p className="mt-2 break-keep font-display text-base font-bold uppercase tracking-[0.06em] text-ink">
+                {d.name}
               </p>
-              <p className="mt-3 text-base leading-relaxed text-muted">{p.desc}</p>
+              <p className="mt-2 break-keep text-sm leading-relaxed text-muted">{d.desc}</p>
             </div>
           ))}
         </div>
-
-        <p className="mt-12 max-w-2xl border-l-2 border-court pl-5 text-lg font-semibold leading-relaxed text-ink">
+        <p className="mt-8 max-w-3xl break-keep text-sm leading-relaxed text-muted">
           {pick(locale, {
-            ko: "GCM은 자녀의 미래를 대신 결정하는 곳이 아니라, 자녀가 더 많은 선택지를 가질 수 있도록 준비시키는 곳입니다.",
-            en: "GCM is not a place that decides a child's future for them, but a place that prepares your child to have more choices.",
-            zh: "GCM 不是替孩子决定未来的地方，而是让孩子拥有更多选择的准备之所。",
-            ja: "GCMは子どもの未来を代わりに決める場所ではなく、子どもがより多くの選択肢を持てるように準備する場所です。",
-            it: "GCM non è un luogo che decide al posto del bambino il suo futuro, ma un luogo che prepara tuo figlio ad avere più scelte.",
-            fr: "GCM n'est pas un lieu qui décide à la place de l'enfant de son avenir, mais un lieu qui prépare votre enfant à disposer de plus de choix.",
-            es: "GCM no es un lugar que decide el futuro del niño por él, sino un lugar que prepara a su hijo para tener más opciones.",
+            ko: "각 영역은 아이의 목표와 성장 상황에 따라 필요한 방식으로 연결됩니다. 모든 아이에게 동일한 프로그램을 적용하기보다 현재 필요한 지원을 우선순위에 맞춰 구성합니다.",
+            en: "Each area connects in the way a child's goals and situation call for. Rather than one program for everyone, we arrange the support most needed now, by priority.",
           })}
         </p>
       </Section>
 
-      {/* 슬로건 + CTA */}
+      {/* 06. ONE FOUNDATION, MANY POSSIBILITIES */}
+      <Section id="possibilities">
+        <SectionHeading
+          eyebrow="06 · One Foundation, Many Possibilities"
+          title={pick(locale, {
+            ko: "하나의 경험에서 시작해, 각자의 미래로.",
+            en: "One foundation, each to their own future.",
+          })}
+          lead={pick(locale, {
+            ko: "GCM Global Career Track은 모든 아이를 하나의 진로로 이끌지 않습니다. 재능과 관심, 경기력, 학업 수준과 목표가 저마다 다르기 때문입니다. 다양한 가능성을 열어두고 각자에게 맞는 다음 단계를 함께 찾아갑니다.",
+            en: "The GCM Global Career Track does not funnel every child into one path. Talent, interests, performance, academics, and goals all differ. We keep many possibilities open and find the next step that fits each person.",
+          })}
+          wideLead
+        />
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {POSSIBILITIES.map((p) => (
+            <div key={p.name} className="rounded-2xl border border-line bg-base p-6">
+              <p className="break-keep font-display text-base font-bold uppercase tracking-[0.04em] text-court">
+                {p.name}
+              </p>
+              <p className="mt-2 break-keep text-sm leading-relaxed text-muted">{p.desc}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-10 max-w-2xl border-l-2 border-court pl-5 break-keep text-lg font-semibold leading-relaxed text-ink">
+          {pick(locale, {
+            ko: "중요한 것은 처음부터 어떤 길을 선택하느냐가 아니라, 어떤 길을 선택하더라도 그 기회를 자신의 것으로 만들 수 있는 역량을 갖추는 것입니다.",
+            en: "What matters is not which path is chosen at the start, but having the capability to make any chosen opportunity your own.",
+          })}
+        </p>
+      </Section>
+
+      {/* 07. A PROMISE — 슬로건 + CTA */}
       <Section tone="court" compact>
         <div className="mx-auto max-w-2xl text-center">
-          <p className="font-display text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">
-            BEYOND TENNIS.
+          <p className="text-xs font-bold uppercase tracking-[0.25em] text-white/70">
+            07 · A Promise to Every Family
+          </p>
+          <p className="mt-5 font-display text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">
+            BEYOND BORDERS.
             <br />
-            BEYOND LIMITS.
+            BEYOND EXPECTATIONS.
           </p>
           <p className="mx-auto mt-5 max-w-xl break-keep text-base leading-relaxed text-white/85">
             {pick(locale, {
-              ko: "테니스 그 이상의 가능성. 한계를 넘어선 한 선수의 미래.",
-              en: "Possibility beyond tennis. The future of an athlete beyond limits.",
-              zh: "超越网球的可能，突破极限的选手未来。",
-              ja: "テニスを超える可能性。限界を越えた一人の選手の未来。",
-              it: "Possibilità oltre il tennis. Il futuro di un atleta oltre i limiti.",
-              fr: "Des possibilités au-delà du tennis. L'avenir d'un athlète au-delà des limites.",
-              es: "Posibilidades más allá del tenis. El futuro de un atleta más allá de los límites.",
+              ko: "지금 당장 아이의 진로를 결정하지 않으셔도 됩니다. 다만 아이가 더 넓은 세상에 도전하고 싶어졌을 때, 준비가 부족해 그 기회를 놓치지 않도록 지금부터 필요한 기반을 함께 만들어 갑니다.",
+              en: "You do not have to decide your child's path today. But when they want to reach for a wider world, we make sure a lack of preparation never costs them the chance — building the foundation together, starting now.",
+            })}
+          </p>
+          <p className="mx-auto mt-6 max-w-xl break-keep text-sm leading-relaxed text-white/70">
+            {pick(locale, {
+              ko: "한국에서 세계를 준비하고, 세계에서 새로운 가능성을 발견하다. We prepare the person. We develop the player. We open the possibilities.",
+              en: "Prepare for the world in Korea, discover new possibility in the world. We prepare the person. We develop the player. We open the possibilities.",
             })}
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Button href="/consulting" variant="lime">
               {pick(locale, {
-                ko: "상담하기",
-                en: "Get in touch",
-                zh: "预约咨询",
-                ja: "相談する",
-                it: "Richiedi una consulenza",
-                fr: "Nous contacter",
-                es: "Solicitar asesoramiento",
+                ko: "우리 아이의 성장 방향 상담하기",
+                en: "Talk about your child's growth",
               })}
             </Button>
             <Button href="/about" variant="outline-light">
               {pick(locale, {
                 ko: "아카데미 소개",
                 en: "About the academy",
-                zh: "了解学院",
-                ja: "アカデミー紹介",
-                it: "Scopri l'accademia",
-                fr: "Découvrir l'académie",
-                es: "Conocer la academia",
               })}
             </Button>
           </div>
