@@ -29,7 +29,7 @@ const DIVISIONS: DivisionBlock[] = [
       { name: "Stanford", ko: "스탠퍼드", slug: "stanford" },
       { name: "Princeton", ko: "프린스턴", slug: "princeton" },
       { name: "Columbia", ko: "컬럼비아", slug: "columbia" },
-      { name: "UPenn", ko: "펜실베이니아", slug: null },
+      { name: "UPenn", ko: "펜실베이니아", slug: "upenn" },
       { name: "Duke", ko: "듀크", slug: "duke" },
       { name: "Virginia", ko: "버지니아", slug: "virginia" },
       { name: "UNC", ko: "노스캐롤라이나", slug: "unc" },
@@ -59,9 +59,9 @@ const DIVISIONS: DivisionBlock[] = [
       es: "Equilibrio entre estudios y tenis",
     },
     colleges: [
-      { name: "Hillsdale", ko: "힐스데일", slug: null },
-      { name: "Bentley", ko: "벤틀리", slug: null },
-      { name: "Rollins", ko: "롤린스", slug: null },
+      { name: "Hillsdale", ko: "힐스데일", slug: "hillsdale" },
+      { name: "Bentley", ko: "벤틀리", slug: "bentley" },
+      { name: "Rollins", ko: "롤린스", slug: "rollins" },
     ],
   },
   {
@@ -77,8 +77,8 @@ const DIVISIONS: DivisionBlock[] = [
     },
     colleges: [
       { name: "UChicago", ko: "시카고", slug: "uchicago" },
-      { name: "MIT", ko: "MIT", slug: null },
-      { name: "Johns Hopkins", ko: "존스홉킨스", slug: null },
+      { name: "MIT", ko: "MIT", slug: "mit" },
+      { name: "Johns Hopkins", ko: "존스홉킨스", slug: "johns-hopkins" },
     ],
   },
 ];
