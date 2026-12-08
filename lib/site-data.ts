@@ -96,9 +96,9 @@ export const nav = [
   {
     label: "Community",
     items: [
+      { label: "GCM Supporters", href: "/supporters" },
       { label: "GCM Festival at Hannam", href: "/events/gcm-festival-at-hannam" },
       { label: "Memberships", href: "/membership" },
-      { label: "GCM Supporters", href: "/supporters" },
     ],
   },
   {
