@@ -22,13 +22,13 @@ export async function generateMetadata(): Promise<import("next").Metadata> {
       es: "GCM Tennis Academy",
     })}`,
     description: pick(locale, {
-      ko: "TENNIS. MUSIC. LIGHT. 한남에서 열리는 GCM Festival at Hannam — 낮과 밤을 잇는 데이&나이트 테니스 축제. 2026.8.29 HANNAM, SEOUL.",
-      en: "TENNIS. MUSIC. LIGHT. GCM Festival at Hannam — a day-and-night tennis festival bridging day and evening. 2026.8.29 HANNAM, SEOUL.",
-      zh: "TENNIS. MUSIC. LIGHT. 在汉南举办的 GCM Festival at Hannam — 连接白昼与夜晚的日与夜网球节。2026.8.29 HANNAM, SEOUL。",
-      ja: "TENNIS. MUSIC. LIGHT. 漢南（ハンナム）で開催されるGCM Festival at Hannam — 昼と夜をつなぐデイ＆ナイトのテニスフェスティバル。2026.8.29 HANNAM, SEOUL。",
-      it: "TENNIS. MUSIC. LIGHT. GCM Festival at Hannam — un festival di tennis day-and-night che unisce giorno e sera. 2026.8.29 HANNAM, SEOUL.",
-      fr: "TENNIS. MUSIC. LIGHT. GCM Festival at Hannam — un festival de tennis jour et nuit reliant le jour et le soir. 2026.8.29 HANNAM, SEOUL.",
-      es: "TENNIS. MUSIC. LIGHT. GCM Festival at Hannam — un festival de tenis de día y de noche que une el día y la tarde. 2026.8.29 HANNAM, SEOUL.",
+      ko: "TENNIS. MUSIC. LIGHT. 한남에서 열리는 GCM Festival at Hannam — 커뮤니티 · 뮤직 · 글로우 테니스 축제. 2027 HANNAM, SEOUL. 일정 업데이트 예정.",
+      en: "TENNIS. MUSIC. LIGHT. GCM Festival at Hannam — a community, music and glow tennis festival. 2027 HANNAM, SEOUL. Dates to be announced.",
+      zh: "TENNIS. MUSIC. LIGHT. 在汉南举办的 GCM Festival at Hannam — 社区 · 音乐 · 荧光网球节。2027 HANNAM, SEOUL。日程待更新。",
+      ja: "TENNIS. MUSIC. LIGHT. 漢南（ハンナム）で開催されるGCM Festival at Hannam — コミュニティ · ミュージック · グロウテニスのフェスティバル。2027 HANNAM, SEOUL。日程は後日更新。",
+      it: "TENNIS. MUSIC. LIGHT. GCM Festival at Hannam — un festival di community, musica e glow tennis. 2027 HANNAM, SEOUL. Date da annunciare.",
+      fr: "TENNIS. MUSIC. LIGHT. GCM Festival at Hannam — un festival communautaire, musique et glow tennis. 2027 HANNAM, SEOUL. Dates à venir.",
+      es: "TENNIS. MUSIC. LIGHT. GCM Festival at Hannam — un festival de comunidad, música y glow tennis. 2027 HANNAM, SEOUL. Fechas por anunciar.",
     }),
     path: "/events/gcm-festival-at-hannam",
   });
@@ -90,25 +90,33 @@ export default async function GcmFestivalPage() {
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3 text-sm">
             <span className="rounded-full border border-[#d4ff3d]/50 px-4 py-1.5 font-bold text-[#d4ff3d]">
-              2026. 8. 29
+              2027
             </span>
             <span className="rounded-full border border-white/25 px-4 py-1.5 text-white/85">
               HANNAM, SEOUL
             </span>
-            <span className="rounded-full border border-white/25 px-4 py-1.5 uppercase tracking-widest text-white/70">
-              Coming Soon
+            <span className="rounded-full border border-white/25 px-4 py-1.5 text-white/70">
+              {pick(locale, {
+                ko: "일정 업데이트 예정",
+                en: "Dates to be announced",
+                zh: "日程待更新",
+                ja: "日程は後日更新",
+                it: "Date da annunciare",
+                fr: "Dates à venir",
+                es: "Fechas por anunciar",
+              })}
             </span>
           </div>
 
           <p className="mx-auto mt-10 max-w-md break-keep text-sm leading-relaxed text-white/70">
             {pick(locale, {
-              ko: "낮과 밤을 잇는 데이 & 나이트 테니스 축제. 커뮤니티 · 뮤직 · 글로우 테니스. 키즈부터 시니어까지, 모두가 하나의 코트에서.",
-              en: "A day & night tennis event. Community · Music · Glow Tennis. From kids to seniors — everyone on one court.",
-              zh: "连接白昼与夜晚的日与夜网球盛会。社区 · 音乐 · 荧光网球。从儿童到长者，所有人共聚一片球场。",
-              ja: "昼と夜をつなぐデイ＆ナイトのテニスイベント。コミュニティ · ミュージック · グロウテニス。キッズからシニアまで、みんなが一つのコートで。",
-              it: "Un evento di tennis day & night. Community · Musica · Glow Tennis. Dai bambini ai senior — tutti su un unico campo.",
-              fr: "Un événement de tennis jour & nuit. Communauté · Musique · Glow Tennis. Des enfants aux seniors — tous sur un même court.",
-              es: "Un evento de tenis de día y de noche. Comunidad · Música · Glow Tennis. Desde niños hasta seniors — todos en una misma cancha.",
+              ko: "커뮤니티 · 뮤직 · 글로우 테니스. 키즈부터 시니어까지, 모두가 하나의 코트에서.",
+              en: "Community · Music · Glow Tennis. From kids to seniors — everyone on one court.",
+              zh: "社区 · 音乐 · 荧光网球。从儿童到长者，所有人共聚一片球场。",
+              ja: "コミュニティ · ミュージック · グロウテニス。キッズからシニアまで、みんなが一つのコートで。",
+              it: "Community · Musica · Glow Tennis. Dai bambini ai senior — tutti su un unico campo.",
+              fr: "Communauté · Musique · Glow Tennis. Des enfants aux seniors — tous sur un même court.",
+              es: "Comunidad · Música · Glow Tennis. Desde niños hasta seniors — todos en una misma cancha.",
             })}
           </p>
           <p className="mt-6 font-display text-xs font-bold uppercase tracking-[0.25em] text-white/50">
@@ -117,7 +125,7 @@ export default async function GcmFestivalPage() {
         </Container>
       </section>
 
-      {/* 낮 & 밤 — 하나의 코트 */}
+      {/* Day & Glow Night — one court */}
       <section className="bg-[#07070e] pb-16 sm:pb-24">
         <Container>
           <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
@@ -127,7 +135,7 @@ export default async function GcmFestivalPage() {
                 sm: "/img/festival-day-vertical.png",
                 label: "Day Tennis",
                 sub: pick(locale, {
-                  ko: "낮의 코트",
+                  ko: "By day",
                   en: "By day",
                   zh: "白昼的球场",
                   ja: "昼のコート",
@@ -141,7 +149,7 @@ export default async function GcmFestivalPage() {
                 sm: "/img/festival-glow-vertical.png",
                 label: "Glow Night",
                 sub: pick(locale, {
-                  ko: "밤의 코트",
+                  ko: "By night",
                   en: "By night",
                   zh: "夜晚的球场",
                   ja: "夜のコート",
@@ -196,13 +204,13 @@ export default async function GcmFestivalPage() {
               es: "Momentos del festival",
             })}
             lead={pick(locale, {
-              ko: `${FESTIVAL_NAME}의 낮과 밤, 그날의 순간들을 담았습니다.`,
-              en: "Day and night at the GCM Festival — moments we captured.",
-              zh: `${FESTIVAL_NAME} 的白昼与夜晚，我们记录下了那一天的瞬间。`,
-              ja: `${FESTIVAL_NAME}の昼と夜、その日の瞬間を収めました。`,
-              it: `Giorno e notte al ${FESTIVAL_NAME} — i momenti che abbiamo immortalato.`,
-              fr: `Jour et nuit au ${FESTIVAL_NAME} — les moments que nous avons capturés.`,
-              es: `Día y noche en el ${FESTIVAL_NAME} — los momentos que capturamos.`,
+              ko: `${FESTIVAL_NAME}, 그날의 순간들을 담았습니다.`,
+              en: `${FESTIVAL_NAME} — moments we captured.`,
+              zh: `${FESTIVAL_NAME}，我们记录下了那一天的瞬间。`,
+              ja: `${FESTIVAL_NAME}、その日の瞬間を収めました。`,
+              it: `${FESTIVAL_NAME} — i momenti che abbiamo immortalato.`,
+              fr: `${FESTIVAL_NAME} — les moments que nous avons capturés.`,
+              es: `${FESTIVAL_NAME} — los momentos que capturamos.`,
             })}
             wideLead
           />

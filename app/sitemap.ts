@@ -30,7 +30,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/alumni", priority: 0.7, changeFrequency: "monthly" },
     { path: "/testimonial", priority: 0.7, changeFrequency: "weekly" },
     { path: "/gallery", priority: 0.7, changeFrequency: "weekly" },
-    { path: "/training", priority: 0.8, changeFrequency: "monthly" },
     { path: "/recreational", priority: 0.7, changeFrequency: "monthly" },
     { path: "/elite-program", priority: 0.8, changeFrequency: "monthly" },
     { path: "/elite-program/winter-training", priority: 0.8, changeFrequency: "weekly" },

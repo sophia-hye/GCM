@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Section, SectionHeading, Button } from "@/components/ui";
 import { getLocale } from "@/lib/i18n";
 import { pick } from "@/lib/i18n-pick";
@@ -15,7 +16,7 @@ export async function GlobalCareerTrackFull() {
       no: "01",
       name: "DISCOVER",
       headline: pick(locale, {
-        ko: "아이의 가능성을 발견합니다.",
+        ko: "자녀의 가능성을 발견합니다.",
         en: "We discover your child's potential.",
         zh: "发现孩子的可能性。",
         ja: "子どもの可能性を見つけます。",
@@ -68,7 +69,7 @@ export async function GlobalCareerTrackFull() {
         es: "Exploramos las trayectorias posibles.",
       }),
       desc: pick(locale, {
-        ko: "선수, 코치, 미국 대학 진학, 스포츠 산업, 다양한 전문 분야를 아이의 관심과 역량에 맞춰 탐색합니다.",
+        ko: "선수, 코치, 미국 대학 진학, 스포츠 산업, 다양한 전문 분야를 자녀의 관심과 역량에 맞춰 탐색합니다.",
         en: "We explore paths as a player, a coach, a U.S. university student, the sports industry, and other professional fields, matched to the child's interests and abilities.",
         zh: "依据孩子的兴趣与能力，探索选手、教练、升入美国大学、体育产业等多元专业领域。",
         ja: "選手、コーチ、アメリカの大学進学、スポーツ産業など、さまざまな専門分野を子どもの興味と適性に合わせて探ります。",
@@ -136,7 +137,7 @@ export async function GlobalCareerTrackFull() {
         es: "Informe de crecimiento personalizado",
       }),
       value: pick(locale, {
-        ko: "아이가 어떻게 발전하고 있는지 확인",
+        ko: "자녀가 어떻게 발전하고 있는지 확인",
         en: "See how your child is progressing",
         zh: "了解孩子的成长进展",
         ja: "子どもがどのように成長しているかを確認",
@@ -220,7 +221,7 @@ export async function GlobalCareerTrackFull() {
         es: "Asesoramiento de orientación periódico",
       }),
       value: pick(locale, {
-        ko: "아이의 방향을 함께 점검",
+        ko: "자녀의 방향을 함께 점검",
         en: "Review your child's direction together",
         zh: "共同检视孩子的发展方向",
         ja: "子どもの方向性を一緒に確認",
@@ -265,7 +266,7 @@ export async function GlobalCareerTrackFull() {
       eyebrow: "GUIDANCE",
       title: "DESIGN THE FUTURE.",
       desc: pick(locale, {
-        ko: "선수 이후까지 고려하며 아이의 가능성과 선택에 맞는 진로를 함께 설계합니다.",
+        ko: "선수 이후까지 고려하며 자녀의 가능성과 선택에 맞는 진로를 함께 설계합니다.",
         en: "Looking beyond the playing years, we design a path together that fits the child's potential and choices.",
         zh: "着眼于选手生涯之后，与孩子一起设计契合其潜力与选择的发展道路。",
         ja: "選手としての時期の先まで見据え、子どもの可能性と選択に合う進路を一緒に設計します。",
@@ -280,19 +281,38 @@ export async function GlobalCareerTrackFull() {
     <>
       {/* 인트로 + 5단계 트랙 */}
       <Section id="track">
+        <div className="mb-10 overflow-hidden rounded-3xl shadow-xl ring-1 ring-black/5 sm:mb-12">
+          <Image
+            src="/img/global-career-track-hero.webp"
+            alt={pick(locale, {
+              ko: "노을 진 테니스 코트로 걸어 들어가는 유소년 선수",
+              en: "A young tennis player walking onto a court at sunset",
+              zh: "一名少年球员在日落时走向网球场",
+              ja: "夕暮れのテニスコートへ歩いていく少年選手",
+              it: "Una giovane giocatrice di tennis che entra in campo al tramonto",
+              fr: "Une jeune joueuse de tennis entrant sur le court au coucher du soleil",
+              es: "Una joven jugadora de tenis caminando hacia la cancha al atardecer",
+            })}
+            width={2000}
+            height={1344}
+            priority
+            sizes="(max-width: 1024px) 100vw, 1024px"
+            className="h-auto w-full"
+          />
+        </div>
         <SectionHeading
           eyebrow="GCM Global Career Track"
           title={pick(locale, {
-            ko: "장기 성장 프레임워크",
-            en: "A Long-Term Development Framework",
-            zh: "长期成长框架",
-            ja: "長期成長フレームワーク",
-            it: "Un quadro di sviluppo a lungo termine",
-            fr: "Un cadre de développement à long terme",
-            es: "Un marco de desarrollo a largo plazo",
+            ko: "GCM 선수 성장 프로젝트",
+            en: "GCM Player Growth Project",
+            zh: "GCM 球员成长计划",
+            ja: "GCM 選手成長プロジェクト",
+            it: "GCM Player Growth Project",
+            fr: "GCM Player Growth Project",
+            es: "GCM Player Growth Project",
           })}
           lead={pick(locale, {
-            ko: "A Long-Term Development Framework — 아이의 가능성을 발견하는 것에서 시작해, 선수 이후의 미래까지 함께 설계하는 다섯 단계.",
+            ko: "A Long-Term Development Framework — 자녀의 가능성을 발견하는 것에서 시작해, 선수 이후의 미래까지 함께 설계하는 다섯 단계.",
             en: "A Long-Term Development Framework — five stages that begin with discovering your child's potential and go on to design the future beyond their playing years.",
             zh: "A Long-Term Development Framework — 从发现孩子的可能性开始，直至共同规划选手生涯之后的未来，共五个阶段。",
             ja: "A Long-Term Development Framework — 子どもの可能性を見つけることから始まり、選手としての先の未来まで一緒に設計する五つの段階。",
@@ -304,7 +324,7 @@ export async function GlobalCareerTrackFull() {
 
         <p className="mt-8 max-w-2xl text-base leading-relaxed text-ink/85">
           {pick(locale, {
-            ko: "GCM은 아이의 현재 실력만 보는 것이 아니라, 아이가 앞으로 어떤 사람이 될 수 있을지를 생각합니다. 선수, 미국 대학 진학, 그리고 또 다른 전문 분야까지 — 아이가 더 많은 선택지를 가질 수 있도록 다섯 단계로 체계적으로 준비합니다.",
+            ko: "GCM은 자녀의 현재 실력만 보는 것이 아니라, 자녀가 앞으로 어떤 사람이 될 수 있을지를 생각합니다. 선수, 미국 대학 진학, 그리고 또 다른 전문 분야까지 — 자녀가 더 많은 선택지를 가질 수 있도록 다섯 단계로 체계적으로 준비합니다.",
             en: "GCM looks not only at a child's current ability, but at who that child can become. A player, a U.S. university student, and yet another professional field — we prepare systematically across five stages so that your child can have more choices.",
             zh: "GCM 不只看孩子当下的实力，更思考这个孩子未来能成为怎样的人。成为选手、升入美国大学，乃至走向其他专业领域——我们以五个阶段系统地准备，让孩子拥有更多选择。",
             ja: "GCMは子どもの今の実力だけを見るのではなく、その子がこれからどんな人になれるかを考えます。選手、アメリカの大学進学、そしてまた別の専門分野まで — 子どもがより多くの選択肢を持てるよう、五つの段階で体系的に準備します。",
@@ -422,7 +442,7 @@ export async function GlobalCareerTrackFull() {
 
         <p className="mt-12 max-w-2xl border-l-2 border-court pl-5 text-lg font-semibold leading-relaxed text-ink">
           {pick(locale, {
-            ko: "GCM은 아이의 미래를 대신 결정하는 곳이 아니라, 아이가 더 많은 선택지를 가질 수 있도록 준비시키는 곳입니다.",
+            ko: "GCM은 자녀의 미래를 대신 결정하는 곳이 아니라, 자녀가 더 많은 선택지를 가질 수 있도록 준비시키는 곳입니다.",
             en: "GCM is not a place that decides a child's future for them, but a place that prepares your child to have more choices.",
             zh: "GCM 不是替孩子决定未来的地方，而是让孩子拥有更多选择的准备之所。",
             ja: "GCMは子どもの未来を代わりに決める場所ではなく、子どもがより多くの選択肢を持てるように準備する場所です。",

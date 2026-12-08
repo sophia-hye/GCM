@@ -46,14 +46,14 @@ export function CoachCard({
 
   return (
     <div ref={rootRef} id={anchorId} className="group scroll-mt-28">
-      <div className="relative flex aspect-[4/5] items-center justify-center overflow-hidden rounded-xl bg-court-deep">
+      <div className="relative flex aspect-[4/5] items-center justify-center overflow-hidden rounded-2xl bg-court-deep">
         {member.image ? (
           <Image
             src={member.image}
             alt={member.name}
             fill
             sizes="(max-width: 768px) 100vw, 25vw"
-            className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+            className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.05]"
           />
         ) : (
           <>

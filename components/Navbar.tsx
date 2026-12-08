@@ -23,6 +23,7 @@ const NAV_T: Record<Locale, { login: string; signup: string; mypage: string; log
 /** nav 라벨은 대부분 영문이지만 한국어인 항목만 비한국어 로케일에서 번역 */
 const NAV_LABEL_EN: Record<string, string> = {
   "대표원장 인사말": "Director's Message",
+  "성인반": "Adult Class",
 };
 function navLabel(label: string, locale: Locale): string {
   return locale === "ko" ? label : NAV_LABEL_EN[label] ?? label;

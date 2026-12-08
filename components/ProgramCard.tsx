@@ -7,14 +7,14 @@ import { pick, type Locale } from "@/lib/i18n-pick";
 export function ProgramCard({ program, locale }: { program: Program; locale: Locale }) {
   const p = localizeProgram(program, locale);
   return (
-    <Link href={`/store/programs/${p.slug}`} className="group block">
-      <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-xl bg-court-deep">
+    <Link href={`/store/programs/${p.slug}`} className="group block card-lift">
+      <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-2xl bg-court-deep">
         {p.image ? (
           <MediaFill
             src={p.image}
             alt={p.title}
             sizes="(max-width: 768px) 100vw, 33vw"
-            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            className="object-cover transition-transform duration-700 group-hover:scale-[1.05]"
           />
         ) : (
           <CourtLines className="absolute inset-0 h-full w-full text-white/15" />

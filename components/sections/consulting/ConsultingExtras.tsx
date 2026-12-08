@@ -2,6 +2,7 @@ import { getLocale } from "@/lib/i18n";
 import { getConsultingExtra } from "@/lib/consulting-content";
 import { getContentMap, cmsText, cmsParas } from "@/lib/cms";
 import { ConsultingHero } from "@/components/sections/consulting/ConsultingHero";
+import { ConsultingPlanB } from "@/components/sections/consulting/ConsultingPlanB";
 import { ConsultingPhilosophy } from "@/components/sections/consulting/ConsultingPhilosophy";
 import { ConsultingInvestment } from "@/components/sections/consulting/ConsultingInvestment";
 import { ConsultingRoleModels } from "@/components/sections/consulting/ConsultingRoleModels";
@@ -42,6 +43,7 @@ export async function ConsultingExtras() {
   return (
     <>
       <ConsultingHero data={hero} />
+      <ConsultingPlanB />
       <ConsultingPhilosophy data={philosophy} />
       <ConsultingInvestment data={investment} />
       <ConsultingRoleModels data={roleModels} />

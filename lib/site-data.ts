@@ -57,23 +57,22 @@ export const nav = [
     label: "About",
     items: [
       { label: "About GCM", href: "/about" },
-      { label: "Director's Message", href: "/director-message" },
+      { label: "대표원장 인사말", href: "/director-message" },
       { label: "Coaches", href: "/coaches" },
       { label: "Why Junior Tennis", href: "/why-junior-tennis" },
     ],
   },
   {
-    label: "Programs",
+    label: "Tennis",
     items: [
-      { label: "Training System", href: "/training" },
       { label: "Elite Program", href: "/elite-program" },
       { label: "Winter Training", href: "/elite-program/winter-training" },
       { label: "Kids", href: "/kids" },
-      { label: "Tennis Social Club", href: "/recreational" },
+      { label: "성인반", href: "/recreational" },
     ],
   },
   {
-    label: "Pathways",
+    label: "Career Path",
     items: [
       { label: "Consulting", href: "/consulting" },
       { label: "Scholarship", href: "/scholarship" },
@@ -83,7 +82,7 @@ export const nav = [
     ],
   },
   {
-    label: "Stories",
+    label: "Our story",
     items: [
       { label: "Players", href: "/players" },
       { label: "GCM Story", href: "/gcm-story" },
@@ -98,8 +97,8 @@ export const nav = [
     label: "Community",
     items: [
       { label: "GCM Festival at Hannam", href: "/events/gcm-festival-at-hannam" },
-      { label: "Membership", href: "/membership" },
-      { label: "Supporters", href: "/supporters" },
+      { label: "Memberships", href: "/membership" },
+      { label: "GCM Supporters", href: "/supporters" },
     ],
   },
   {
@@ -158,19 +157,19 @@ export const siteGuide = [
   },
   {
     no: "06",
-    label: "Training",
-    href: "/training",
-    title: "트레이닝 시스템",
-    desc: "이탈리아 · 미국 · 상하이 등 국경을 넘는 네트워크 위에서, 기술 · 피지컬 · 멘탈을 통합한 6단계 발달 시스템.",
-    items: ["6단계 발달 시스템", "Total Care System", "프로 · 대학 두 갈래 진로"],
+    label: "Elite",
+    href: "/elite-program",
+    title: "엘리트 · 트레이닝 시스템",
+    desc: "실전에서 역산한 7가지 전문 트레이닝에, 6단계 발달 시스템과 Total Care · 프로/대학 진로 설계까지 통합했습니다.",
+    items: ["7가지 전문 트레이닝 블록", "6단계 발달 · Total Care", "프로 · 대학 두 갈래 진로"],
   },
   {
     no: "07",
-    label: "Tennis Social Club",
+    label: "성인반",
     href: "/recreational",
-    title: "성인 테니스 클래스 (취미반 · 전술반)",
-    desc: "즐기며 배우는 취미반과 현역 플레잉 코치의 고강도 전술반, 두 가지 커리큘럼.",
-    items: ["성인 취미반 (입문)", "성인 전술반 (고강도 트레이닝)", "아마추어 라이프스타일 · 커뮤니티"],
+    title: "성인 전술반",
+    desc: "기본기가 있는 성인을 위한 반. 현역 플레잉 코치와 하루 3시간 고강도 전술 트레이닝으로 전술을 체득합니다.",
+    items: ["3시간 고강도 전술 트레이닝", "현역 플레잉 코치 · 교류전", "아마추어 라이프스타일 · 커뮤니티"],
   },
   {
     no: "08",

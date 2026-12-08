@@ -1,8 +1,8 @@
 import { pageMetadata } from "@/lib/page-metadata";
 import { PageJsonLd } from "@/components/PageJsonLd";
 import { WinterCamp } from "@/components/sections/WinterCamp";
-import { WinterCampTeaser } from "@/components/sections/WinterCampTeaser";
 import { WorkbookRequestCard } from "@/components/WorkbookRequestCard";
+import { WorkbookLoginGate } from "@/components/WorkbookLoginGate";
 import { Section } from "@/components/ui";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
@@ -27,8 +27,9 @@ export async function generateMetadata(): Promise<import("next").Metadata> {
 export default async function WinterCampPage() {
   const locale = await getLocale();
 
-  // 회원 전용 게이트: 비회원에게는 티저만 노출하고 회원가입으로 유도한다.
-  // (이 콘텐츠로 인한 회원가입 전환을 측정하기 위함)
+  // 전체 프로그램 내용은 누구에게나 공개한다.
+  // 다만 선수 전용 워크북 다운로드는 로그인 회원에 한해 '요청'할 수 있고,
+  // 관리자 승인을 받아야 실제로 내려받을 수 있다. (비회원은 회원가입으로 유도)
   let isMember = false;
   if (isSupabaseConfigured()) {
     const supabase = await createClient();
@@ -47,18 +48,12 @@ export default async function WinterCampPage() {
         })}
         path="/elite-program/winter-training"
       />
-      {isMember ? (
-        <>
-          <WinterCamp />
-          <Section compact tone="muted">
-            <div className="mx-auto max-w-2xl">
-              <WorkbookRequestCard />
-            </div>
-          </Section>
-        </>
-      ) : (
-        <WinterCampTeaser />
-      )}
+      <WinterCamp />
+      <Section compact tone="muted">
+        <div className="mx-auto max-w-2xl">
+          {isMember ? <WorkbookRequestCard /> : <WorkbookLoginGate />}
+        </div>
+      </Section>
     </div>
   );
 }
