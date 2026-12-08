@@ -90,7 +90,7 @@ export async function ConsultingColleges() {
   return (
     <Section id="colleges" tone="muted">
       <SectionHeading
-        eyebrow="NCAA Pathway"
+        eyebrow="NCAA Roadmap"
         title={pick(locale, {
           ko: "Division별 진학 대학",
           en: "Target Universities by Division",

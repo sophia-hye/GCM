@@ -29,7 +29,7 @@ const playfair = localFont({
 const SITE_DESCRIPTION_KO =
   "엘리트 선수 육성 | ATP•WTA•ITF 프로/주니어 집중 훈련 | 테니스 대학리그 진출 (미국 NCAA 진학)";
 const SITE_DESCRIPTION_EN =
-  "Elite player development | ATP/WTA/ITF pro & junior intensive training | Pathway to U.S. college tennis (NCAA)";
+  "Elite player development | ATP/WTA/ITF pro & junior intensive training | Road to U.S. college tennis (NCAA)";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();

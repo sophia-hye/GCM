@@ -49,7 +49,7 @@ export const instagramAccounts = [
 
 /**
  * 상단 내비게이션 — 그룹 + 서브메뉴(드롭다운)
- * 방문자 의도 기준 6그룹: About(정체성) · Programs(단계별 훈련) · Pathways(진학·진로)
+ * 방문자 의도 기준 6그룹: About(정체성) · Programs(단계별 훈련) · Admissions(진학·진로)
  * · Stories(성과·이야기) · Community(참여) · Store. 라벨은 영문으로 통일한다.
  */
 export const nav = [
@@ -522,7 +522,7 @@ export const developmentSteps = [
   { n: "02", en: "Training Design", ko: "기술 · 피지컬 · 멘탈 계획" },
   { n: "03", en: "Match Application", ko: "경기 시나리오 적용" },
   { n: "04", en: "Performance Review", ko: "데이터 · 영상 피드백" },
-  { n: "05", en: "Pathway Planning", ko: "프로 / 대학 / 실업팀 방향 설정" },
+  { n: "05", en: "Roadmap Planning", ko: "프로 / 대학 / 실업팀 방향 설정" },
   { n: "06", en: "Next Level", ko: "다음 단계 진입" },
 ] as const;
 
@@ -555,7 +555,7 @@ export const tracks = {
   },
   b: {
     title: "Track B. 대학 테니스 선수",
-    badge: "Pathway",
+    badge: "Roadmap",
     body: "학업과 운동을 병행하며 대학 팀에서 선수 생활을 함께 이어갑니다.",
   },
   quote: "프로의 길도, 대학의 길도 — 선수의 곁에 늘 함께합니다.",

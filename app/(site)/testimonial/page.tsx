@@ -201,7 +201,7 @@ export default async function VoicesPage({
           <p className="mt-3 break-keep leading-relaxed text-muted">
             {pick(locale, {
               ko: "선수의 현재 위치와 목표에 맞는 코칭·진로를 편하게 문의하세요.",
-              en: "Reach out about coaching and pathways tailored to where your athlete is now.",
+              en: "Reach out about coaching and roadmaps tailored to where your athlete is now.",
               zh: "欢迎咨询契合选手当前水平与目标的教学与升学路径。",
               ja: "選手の現在地と目標に合ったコーチング・進路をお気軽にお問い合わせください。",
               it: "Contattaci per un coaching e un percorso su misura per il livello attuale del tuo atleta.",

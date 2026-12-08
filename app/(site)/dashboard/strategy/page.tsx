@@ -6,7 +6,7 @@ export default function StrategyPage() {
     "Growth Strategy — UTR 성장 로드맵",
     "기술 · 전술 발전 계획",
     "Total Care System — 5대 관리",
-    "Career Pathways — 프로 · 대학 트랙",
+    "Career Roadmap — 프로 · 대학 트랙",
   ];
 
   return (

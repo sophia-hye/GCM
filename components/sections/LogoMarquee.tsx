@@ -5,7 +5,7 @@ export function LogoMarquee() {
   return (
     <div className="border-y border-line bg-base py-10">
       <p className="mb-6 text-center text-xs font-semibold uppercase tracking-[0.25em] text-muted">
-        Partners & Pathways
+        Partners & Programs
       </p>
       <div className="relative overflow-hidden">
         <div className="flex w-max animate-marquee gap-12 pr-12">
