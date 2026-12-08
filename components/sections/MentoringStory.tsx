@@ -251,7 +251,8 @@ export async function MentoringStory() {
               es: "De una cancha de tenis en Gumi a un hospital en Washington D.C.: la historia de crecimiento de Oh Hee-jin, recorrida junto al mentoring de GCM.",
             })}
           />
-          <p className="mt-8 break-keep text-[15px] leading-relaxed text-muted">
+          <div className="mx-auto mt-8 max-w-3xl rounded-2xl border border-court/25 border-l-4 border-l-court bg-court/[0.07] px-6 py-5 shadow-sm sm:px-8 sm:py-6">
+            <p className="break-keep text-base font-semibold leading-relaxed text-ink sm:text-lg">
             {pick(locale, {
               ko: "“안녕하세요. 저는 지금 미국 워싱턴 D.C. 조지타운 대학병원에서 간호사로 일하는 오희진입니다. GCM 오성국 대표 원장님의 동생이기도 합니다.”",
               en: "“Hello. I'm Oh Hee-jin, now working as a nurse at Georgetown University Hospital in Washington, D.C. I'm also the younger sibling of GCM's executive director, Oh Seong-gook.”",
@@ -261,7 +262,8 @@ export async function MentoringStory() {
               fr: "“Bonjour. Je suis Oh Hee-jin, aujourd'hui infirmière au Georgetown University Hospital à Washington D.C. Je suis aussi la jeune sœur du directeur exécutif de GCM, Oh Seong-gook.”",
               es: "“Hola. Soy Oh Hee-jin, hoy enfermera en el Hospital Universitario de Georgetown, en Washington D.C. También soy la hermana menor del director ejecutivo de GCM, Oh Seong-gook.”",
             })}
-          </p>
+            </p>
+          </div>
         </div>
 
         <div className="mx-auto mt-12 max-w-5xl overflow-hidden rounded-3xl shadow-xl ring-1 ring-black/5">
