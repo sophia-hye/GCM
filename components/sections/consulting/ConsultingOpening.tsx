@@ -110,7 +110,7 @@ export async function ConsultingOpening() {
     },
     {
       ko: "수년간 아이들의 성장과 진로 과정을 함께해 온 코치가 실제 사례와 경험을 바탕으로 직접 가이드를 드립니다.",
-      en: "A coach who has walked alongside children's growth and pathways for years guides you personally, drawing on real cases and experience.",
+      en: "A coach who has walked alongside children's growth and progress for years guides you personally, drawing on real cases and experience.",
       zh: "多年陪伴孩子成长与升学之路的教练，将基于真实案例与经验亲自为您提供指导。",
       ja: "長年にわたり子どもたちの成長と進路に寄り添ってきたコーチが、実際の事例と経験をもとに直接ガイドします。",
       it: "Un allenatore che per anni ha accompagnato la crescita e i percorsi dei ragazzi ti guida personalmente, sulla base di casi reali ed esperienza.",

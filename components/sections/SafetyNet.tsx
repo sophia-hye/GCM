@@ -13,7 +13,7 @@ export async function SafetyNet() {
   return (
     <Section id="career" tone="muted">
       <SectionHeading
-        eyebrow="Career Pathways"
+        eyebrow="Career Roadmap"
         title={
           <>
             {ui.safetyTitle}:{" "}

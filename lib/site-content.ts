@@ -112,7 +112,7 @@ const enWhoWeAre = {
     {
       en: "Athletes",
       title: "Athlete-Centered",
-      body: "We balance individual growth with academics and design a long-term pathway for each athlete.",
+      body: "We balance individual growth with academics and design a long-term roadmap for each athlete.",
     },
   ],
   story: [
@@ -213,7 +213,7 @@ const enDevelopmentSteps = [
   { n: "02", en: "Training Design", ko: "Technique · physical · mental plan" },
   { n: "03", en: "Match Application", ko: "Apply match scenarios" },
   { n: "04", en: "Performance Review", ko: "Data · video feedback" },
-  { n: "05", en: "Pathway Planning", ko: "Pro / college / pro-team direction" },
+  { n: "05", en: "Roadmap Planning", ko: "Pro / college / pro-team direction" },
   { n: "06", en: "Next Level", ko: "Enter the next stage" },
 ];
 
@@ -232,7 +232,7 @@ const enTracks = {
   },
   b: {
     title: "Track B. College Tennis Player",
-    badge: "Pathway",
+    badge: "Roadmap",
     body: "Competing on a college team while balancing study and sport — continuing both admission and an athletic career.",
   },
   quote: "The pro path or the college path — we're always by the athlete's side.",
@@ -377,8 +377,8 @@ const enSiteGuide = [
     label: "Elite",
     href: "/elite-program",
     title: "Elite · Training System",
-    desc: "Seven specialist training blocks reverse-engineered from real matches, plus a 6-step development system, Total Care and pro/college pathway design.",
-    items: ["7 specialist training blocks", "6-step development · Total Care", "Pro · college dual pathway"],
+    desc: "Seven specialist training blocks reverse-engineered from real matches, plus a 6-step development system, Total Care and pro/college roadmap design.",
+    items: ["7 specialist training blocks", "6-step development · Total Care", "Pro · college dual track"],
   },
   {
     no: "07",
@@ -524,7 +524,7 @@ export const UI = {
     safetyTitle: "두 갈래의 길",
     safetyTitleAccent: "프로 그리고 대학",
     safetyLead: "탄탄한 트레이닝을 기점으로, 프로와 대학 두 갈래의 길로 선수를 이끕니다.",
-    pathwayLabel: "Player Pathway · 5단계 로드맵",
+    pathwayLabel: "선수 진로 로드맵 · 5단계",
     recreationalTitle: "키즈 클래스 & 성인 클래스",
     contactTitle: "문의하기",
     contactLead: "궁금한 점이 있으신가요? 편하신 방법으로 연락 주세요.",
@@ -556,7 +556,7 @@ export const UI = {
     safetyTitle: "Two Paths",
     safetyTitleAccent: "Pro & College",
     safetyLead: "From a solid training base, we lead athletes down two paths: pro and college.",
-    pathwayLabel: "Player Pathway · 5-Step Roadmap",
+    pathwayLabel: "Player Career Roadmap · 5 Steps",
     recreationalTitle: "Kids & Adult Classes",
     contactTitle: "Contact Us",
     contactLead: "Have a question? Reach out in whatever way is easiest for you.",

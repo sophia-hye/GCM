@@ -201,7 +201,7 @@ export async function EliteProgram() {
     },
     {
       ko: "개인별 성장 목표와 장기적인 진로 방향 설계",
-      en: "Personal growth goals and long-term pathway design",
+      en: "Personal growth goals and long-term roadmap design",
       zh: "个人成长目标与长期发展方向规划",
       ja: "個人別の成長目標と長期的な進路設計",
       it: "Obiettivi di crescita personali e progettazione del percorso a lungo termine",
@@ -473,7 +473,7 @@ export async function EliteProgram() {
           <p className="mt-4 break-keep leading-relaxed text-white/80">
             {pick(locale, {
               ko: "현재 위치 진단부터 전술 · 피지컬 · 진로까지, 선수에게 맞는 엘리트 트레이닝을 편하게 문의해 주세요.",
-              en: "From diagnosing where a player is now to tactics, physical, and pathway — reach out about elite training tailored to your athlete.",
+              en: "From diagnosing where a player is now to tactics, physical, and roadmap — reach out about elite training tailored to your athlete.",
               zh: "从诊断当前水平到战术、体能与升学路径，欢迎咨询为选手量身打造的精英训练。",
               ja: "現在地の診断から戦術・フィジカル・進路まで、選手に合ったエリートトレーニングをお気軽にお問い合わせください。",
               it: "Dalla valutazione del livello attuale a tattica, fisico e percorso: scrivici per un allenamento d'élite su misura per il tuo atleta.",

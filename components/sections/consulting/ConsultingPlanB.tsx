@@ -117,7 +117,7 @@ export async function ConsultingPlanB() {
     {
       label: {
         ko: "국내 실업팀 연계",
-        en: "Domestic pro-team pathway",
+        en: "Domestic pro-team track",
         zh: "国内职业队衔接",
         ja: "国内実業団への連携",
         it: "Percorso verso le squadre pro nazionali",

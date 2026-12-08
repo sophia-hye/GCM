@@ -41,7 +41,7 @@ const PARTNERSHIP: { label: I18nText; body: I18nText }[] = [
     },
     body: {
       ko: "해외 명문대 및 글로벌 대학 진학 시 유리한 전공 분야 탐색, 특별 입학 전형 정보 및 장학금 기회 안내",
-      en: "Guidance on advantageous fields of study for admission to prestigious universities abroad, along with special admission pathways and scholarship opportunities.",
+      en: "Guidance on advantageous fields of study for admission to prestigious universities abroad, along with special admission routes and scholarship opportunities.",
       zh: "探索海外名校及全球高校升学时的优势专业领域，提供特殊入学途径信息与奖学金机会。",
       ja: "海外名門大学やグローバル大学への進学に有利な専攻分野の探索、特別入学選考の情報・奨学金の機会をご案内。",
       it: "Orientamento sui settori di studio vantaggiosi per l'ammissione a università prestigiose all'estero, oltre a percorsi di ammissione speciali e opportunità di borse di studio.",
