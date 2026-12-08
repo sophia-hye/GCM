@@ -69,7 +69,7 @@ export const nav = [
       { label: "Elite Program", href: "/elite-program" },
       { label: "Winter Training", href: "/elite-program/winter-training" },
       { label: "Kids", href: "/kids" },
-      { label: "Tennis Social Club", href: "/recreational" },
+      { label: "성인반", href: "/recreational" },
     ],
   },
   {
@@ -166,11 +166,11 @@ export const siteGuide = [
   },
   {
     no: "07",
-    label: "Tennis Social Club",
+    label: "성인반",
     href: "/recreational",
-    title: "성인 테니스 클래스 (취미반 · 전술반)",
-    desc: "즐기며 배우는 취미반과 현역 플레잉 코치의 고강도 전술반, 두 가지 커리큘럼.",
-    items: ["성인 취미반 (입문)", "성인 전술반 (고강도 트레이닝)", "아마추어 라이프스타일 · 커뮤니티"],
+    title: "성인 전술반",
+    desc: "기본기가 있는 성인을 위한 반. 현역 플레잉 코치와 하루 3시간 고강도 전술 트레이닝으로 전술을 체득합니다.",
+    items: ["3시간 고강도 전술 트레이닝", "현역 플레잉 코치 · 교류전", "아마추어 라이프스타일 · 커뮤니티"],
   },
   {
     no: "08",
