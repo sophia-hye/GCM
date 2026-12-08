@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Archivo, Playfair_Display } from "next/font/google";
+import localFont from "next/font/local";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
 import { SITE_URL } from "@/lib/site-url";
@@ -9,17 +9,21 @@ import { getLocale } from "@/lib/i18n";
 import { OG_LOCALES, localePrefix, pick } from "@/lib/i18n-pick";
 import { languageAlternates } from "@/lib/page-metadata";
 
-const archivo = Archivo({
+// Self-hosted variable fonts (latin). Avoids build-time Google Fonts fetch,
+// which intermittently fails on Vercel (next/font/google module-not-found).
+const archivo = localFont({
   variable: "--font-archivo",
-  subsets: ["latin"],
-  weight: ["600", "700", "800", "900"],
+  display: "swap",
+  src: [{ path: "./fonts/archivo-latin.woff2", weight: "100 900", style: "normal" }],
 });
 
-const playfair = Playfair_Display({
+const playfair = localFont({
   variable: "--font-playfair",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  style: ["italic", "normal"],
+  display: "swap",
+  src: [
+    { path: "./fonts/playfair-latin.woff2", weight: "400 900", style: "normal" },
+    { path: "./fonts/playfair-italic-latin.woff2", weight: "400 900", style: "italic" },
+  ],
 });
 
 const SITE_DESCRIPTION_KO =
