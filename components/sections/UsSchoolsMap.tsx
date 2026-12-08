@@ -840,11 +840,27 @@ export function UsSchoolsMap({ schools }: { schools: LocalizedUSSchool[] }) {
                     </p>
                     <ul className="mt-3 space-y-3">
                       {profile.cities.map((c) => (
-                        <li key={c.name} className="rounded-2xl border border-line bg-base p-4">
-                          <p className="font-accent text-lg font-medium text-ink">{c.name}</p>
-                          <p className="mt-1 break-keep text-sm leading-relaxed text-ink/80">
-                            {c.blurb}
-                          </p>
+                        <li
+                          key={c.name}
+                          className="flex items-stretch gap-4 overflow-hidden rounded-2xl border border-line bg-base p-4"
+                        >
+                          {c.image ? (
+                            <div className="relative aspect-square w-20 shrink-0 overflow-hidden rounded-xl border border-line sm:w-24">
+                              <Image
+                                src={c.image}
+                                alt={c.name}
+                                fill
+                                sizes="96px"
+                                className="object-cover"
+                              />
+                            </div>
+                          ) : null}
+                          <div className="min-w-0 self-center">
+                            <p className="font-accent text-lg font-medium text-ink">{c.name}</p>
+                            <p className="mt-1 break-keep text-sm leading-relaxed text-ink/80">
+                              {c.blurb}
+                            </p>
+                          </div>
                         </li>
                       ))}
                     </ul>

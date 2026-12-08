@@ -15,7 +15,7 @@ export const FIRST_WAVE_STATES = new Set(["CA", "FL", "TX", "NY", "GA"]);
 export type GeoPoint = { lat: number; lng: number };
 export type LandmarkKind = "nature" | "city" | "culture" | "beach" | "sports" | "landmark";
 
-export type StateCity = GeoPoint & { name: I18nText; blurb: I18nText };
+export type StateCity = GeoPoint & { name: I18nText; blurb: I18nText; image?: string };
 export type StateLandmark = GeoPoint & { name: I18nText; kind: LandmarkKind };
 
 export type StateProfile = {
@@ -71,6 +71,7 @@ export const US_STATE_PROFILES: Record<string, StateProfile> = {
           ko: "엔터테인먼트의 수도. 해변과 산, 다양한 문화가 한 도시에 공존합니다.",
           en: "Entertainment capital where beaches, mountains and many cultures meet.",
         },
+        image: "/img/cities/la.webp",
       },
       {
         lat: 37.7749,
@@ -80,6 +81,7 @@ export const US_STATE_PROFILES: Record<string, StateProfile> = {
           ko: "실리콘밸리를 품은 혁신의 중심. 서늘하고 지적인 분위기.",
           en: "Home of Silicon Valley — cool, cerebral and innovation-driven.",
         },
+        image: "/img/cities/sf-bay.webp",
       },
     ],
     landmarks: [
@@ -129,6 +131,7 @@ export const US_STATE_PROFILES: Record<string, StateProfile> = {
           ko: "라틴 아메리카의 관문. 해변과 나이트라이프, 국제적인 에너지가 넘칩니다.",
           en: "Gateway to Latin America — beaches, nightlife and international energy.",
         },
+        image: "/img/cities/miami.webp",
       },
       {
         lat: 28.5383,
@@ -138,6 +141,7 @@ export const US_STATE_PROFILES: Record<string, StateProfile> = {
           ko: "테마파크의 도시이자 가족 친화적인 생활권. 합리적인 생활비.",
           en: "Theme-park city with family-friendly living and reasonable costs.",
         },
+        image: "/img/cities/orlando.webp",
       },
     ],
     landmarks: [
@@ -187,6 +191,7 @@ export const US_STATE_PROFILES: Record<string, StateProfile> = {
           ko: "라이브 뮤직의 수도이자 테크 허브. 젊고 창의적인 분위기.",
           en: "Live-music capital and tech hub with a young, creative feel.",
         },
+        image: "/img/cities/austin.webp",
       },
       {
         lat: 29.7604,
@@ -196,6 +201,7 @@ export const US_STATE_PROFILES: Record<string, StateProfile> = {
           ko: "에너지·의료·우주 산업의 중심. 다양하고 국제적인 대도시.",
           en: "Center of energy, medicine and space — a diverse, international metro.",
         },
+        image: "/img/cities/houston.webp",
       },
     ],
     landmarks: [
@@ -244,6 +250,7 @@ export const US_STATE_PROFILES: Record<string, StateProfile> = {
           ko: "세계의 수도. 모든 산업·문화·사람이 모이는 압도적인 에너지.",
           en: "Capital of the world — every industry, culture and person, at full intensity.",
         },
+        image: "/img/cities/nyc.webp",
       },
       {
         lat: 42.444,
@@ -253,6 +260,7 @@ export const US_STATE_PROFILES: Record<string, StateProfile> = {
           ko: "코넬대가 있는 호반의 대학 도시. 조용하고 학구적인 분위기.",
           en: "Lakeside college town home to Cornell — quiet and studious.",
         },
+        image: "/img/cities/ithaca.webp",
       },
     ],
     landmarks: [
@@ -302,6 +310,7 @@ export const US_STATE_PROFILES: Record<string, StateProfile> = {
           ko: "남동부 최대 도시이자 문화·산업 허브. 젊고 역동적입니다.",
           en: "The Southeast's largest city and cultural-industrial hub — young and dynamic.",
         },
+        image: "/img/cities/atlanta.webp",
       },
       {
         lat: 32.0809,
@@ -311,6 +320,7 @@ export const US_STATE_PROFILES: Record<string, StateProfile> = {
           ko: "역사적인 해안 도시. 느긋하고 예술적인 분위기.",
           en: "Historic coastal city with a slow, artistic mood.",
         },
+        image: "/img/cities/savannah.webp",
       },
     ],
     landmarks: [
@@ -375,7 +385,7 @@ export const SCHOOL_COORDS: Record<string, GeoPoint> = {
   "augusta-university": { lat: 33.471, lng: -81.989 },
 };
 
-export type LocalizedStateCity = GeoPoint & { name: string; blurb: string };
+export type LocalizedStateCity = GeoPoint & { name: string; blurb: string; image?: string };
 export type LocalizedStateLandmark = GeoPoint & { name: string; kind: LandmarkKind };
 export type LocalizedStateProfile = {
   state: string;
@@ -408,6 +418,7 @@ export function localizeStateProfile(
       lng: c.lng,
       name: pick(locale, c.name),
       blurb: pick(locale, c.blurb),
+      image: c.image,
     })),
     landmarks: p.landmarks.map((l) => ({
       lat: l.lat,
