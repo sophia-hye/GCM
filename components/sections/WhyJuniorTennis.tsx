@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Section, SectionHeading } from "@/components/ui";
+import { Section, SectionHeading, Button } from "@/components/ui";
 import { getLocale } from "@/lib/i18n";
 import { pick } from "@/lib/i18n-pick";
 
@@ -396,6 +396,42 @@ export async function WhyJuniorTennis() {
         <p className="mt-14 border-l-2 border-court pl-5 font-display text-lg font-semibold leading-relaxed text-ink">
           {CLOSING}
         </p>
+
+        <div className="mt-10 flex flex-wrap gap-3">
+          <Button href="/kids" variant="court">
+            {pick(locale, {
+              ko: "키즈 커리큘럼",
+              en: "Kids Curriculum",
+              zh: "儿童课程",
+              ja: "キッズ・カリキュラム",
+              it: "Curriculum Kids",
+              fr: "Programme Kids",
+              es: "Currículo Kids",
+            })}
+          </Button>
+          <Button href="/elite-program" variant="outline">
+            {pick(locale, {
+              ko: "엘리트 육성 커리큘럼",
+              en: "Elite Development Curriculum",
+              zh: "精英培养课程",
+              ja: "エリート育成カリキュラム",
+              it: "Curriculum di sviluppo d'élite",
+              fr: "Programme de développement élite",
+              es: "Currículo de desarrollo de élite",
+            })}
+          </Button>
+          <Button href="/consulting" variant="outline">
+            {pick(locale, {
+              ko: "테니스로 대학진학",
+              en: "College Admission Through Tennis",
+              zh: "以网球升入大学",
+              ja: "テニスで大学進学",
+              it: "All'università con il tennis",
+              fr: "À l'université grâce au tennis",
+              es: "A la universidad con el tenis",
+            })}
+          </Button>
+        </div>
 
         <div className="mt-16 border-t border-line pt-8">
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-court">

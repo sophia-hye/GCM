@@ -215,13 +215,31 @@ export async function TacticalTraining() {
 
   return (
     <>
-      {/* 인트로 — GCM 전술반 */}
+      {/* HERO — GCM 전술반 */}
+      <Section
+        tone="court"
+        bgImage="/img/tactical-training-hero.webp"
+        bgImageAlt={t({
+          ko: "석양빛 클레이 코트에서 다양한 연령대의 선수들이 활기차게 복식 경기를 즐기는 모습",
+          en: "Players of all ages enjoying an energetic doubles match on a clay court at golden hour",
+          zh: "黄昏时分，不同年龄的球员在红土球场上活力满满地进行双打比赛",
+          ja: "夕暮れのクレーコートで、様々な年代のプレーヤーが活気あふれるダブルスを楽しむ様子",
+          it: "Giocatori di tutte le età si godono un vivace doppio su un campo in terra rossa all'ora dorata",
+          fr: "Des joueurs de tous âges profitent d'un double dynamique sur un court en terre battue au coucher du soleil",
+          es: "Jugadores de todas las edades disfrutan de un dobles lleno de energía en una pista de tierra batida al atardecer",
+        })}
+      >
+        <div className="max-w-4xl">
+          <span className="mb-5 inline-flex items-center rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-white/90">
+            {t(UI.advancedLabel)}
+          </span>
+          <SectionHeading onCourt eyebrow="GCM 전술반" title={t(UI.title)} lead={t(UI.lead)} wideLead />
+        </div>
+      </Section>
+
+      {/* 인트로 본문 */}
       <Section tone="muted">
-        <span className="mb-5 inline-block rounded-full border border-court/30 bg-court/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-court-bright">
-          {t(UI.advancedLabel)}
-        </span>
-        <SectionHeading eyebrow="GCM 전술반" title={t(UI.title)} lead={t(UI.lead)} wideLead />
-        <div className="mt-10 max-w-3xl space-y-5">
+        <div className="max-w-3xl space-y-5">
           {INTRO.map((p, i) => (
             <p key={i} className="break-keep text-base leading-loose text-ink/85">
               {t(p)}

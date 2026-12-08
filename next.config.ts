@@ -37,10 +37,12 @@ const nextConfig: NextConfig = {
         destination: "/elite-program/winter-training",
         permanent: true,
       },
-      // 아마추어 페이지 폐지 → Recreational(키즈·성인 취미 허브)로 통합(구 URL 보존)
-      { source: "/amateurs", destination: "/recreational", permanent: true },
-      // Why Tennis 페이지 폐지 → 콘텐츠가 Recreational 하단으로 이동(구 URL 보존)
-      { source: "/why-tennis", destination: "/recreational", permanent: true },
+      // Recreational → Amateur로 URL 변경(메뉴명 일치, 구 URL SEO 보존)
+      { source: "/recreational", destination: "/amateur", permanent: true },
+      // 아마추어 페이지 폐지 → Amateur(키즈·성인 취미 허브)로 통합(구 URL 보존)
+      { source: "/amateurs", destination: "/amateur", permanent: true },
+      // Why Tennis 페이지 폐지 → 콘텐츠가 Amateur 하단으로 이동(구 URL 보존)
+      { source: "/why-tennis", destination: "/amateur", permanent: true },
       // Kids Curriculum 페이지 폐지 → Kids 페이지로 통합(구 URL 보존, 커리큘럼 섹션 앵커로)
       { source: "/kids-curriculum", destination: "/kids#curriculum", permanent: true },
       // 트레이닝 시스템 페이지 폐지 → 엘리트 프로그램으로 통합(커리큘럼·Total Care·진로 트랙 이전)

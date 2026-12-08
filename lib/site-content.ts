@@ -383,7 +383,7 @@ const enSiteGuide = [
   {
     no: "07",
     label: "Adult Class",
-    href: "/recreational",
+    href: "/amateur",
     title: "Adult Tactical Class",
     desc: "An adult class for those who already have the basics — high-intensity tactical training with active playing coaches.",
     items: ["3-hour high-intensity tactical training", "Active playing coaches · exchange matches", "Amateur lifestyle · community"],

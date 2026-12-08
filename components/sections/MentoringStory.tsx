@@ -4,7 +4,7 @@ import { getLocale } from "@/lib/i18n";
 import { pick, type I18nText } from "@/lib/i18n-pick";
 
 /**
- * 멘토링 스토리 — 오희진의 성장 서사를 "줄글"이 아니라 좌우 교차 이미지 챕터로 시각화한다.
+ * 멘토 스토리 — 오희진의 성장 서사를 "줄글"이 아니라 좌우 교차 이미지 챕터로 시각화한다.
  * 실제 사진이 들어오기 전까지는 상징 지명 캡션이 담긴 플레이스홀더 프레임을 노출한다.
  * (실존 기관을 가짜 이미지로 꾸미지 않기 위해 임시 이미지는 생성하지 않는다. 사진 확보 시 chapter.image 에 public 경로만 채우면 된다.)
  */
@@ -242,13 +242,13 @@ export async function MentoringStory() {
               es: "Diseñar juntos el futuro de un jugador",
             })}
             lead={pick(locale, {
-              ko: "구미의 테니스 코트에서 시작해 워싱턴 D.C.의 병원에 이르기까지 — GCM 멘토링이 함께한 오희진 선수의 성장 이야기입니다.",
-              en: "From a tennis court in Gumi to a hospital in Washington D.C. — the growth story of Oh Hee-jin, walked together with GCM mentoring.",
-              zh: "从龟尾的网球场到华盛顿特区的医院——这是在GCM陪伴下，吴熙珍一路成长的故事。",
-              ja: "亀尾のテニスコートから、ワシントンD.C.の病院まで——GCMのメンタリングが共に歩んだオ・ヒジンの成長物語です。",
-              it: "Da un campo da tennis a Gumi a un ospedale di Washington D.C.: la storia di crescita di Oh Hee-jin, percorsa insieme al mentoring di GCM.",
-              fr: "D'un court de tennis à Gumi à un hôpital de Washington D.C. : l'histoire de la croissance d'Oh Hee-jin, parcourue avec le mentorat de GCM.",
-              es: "De una cancha de tenis en Gumi a un hospital en Washington D.C.: la historia de crecimiento de Oh Hee-jin, recorrida junto al mentoring de GCM.",
+              ko: "중1 때부터 아카데미 소속으로 테니스 훈련을 받으며 워싱턴 D.C.에서 영주권을 받기까지 — GCM 멘토링이 함께한 오희진 선수의 성장 이야기입니다.",
+              en: "From training in tennis as an academy member since her first year of middle school to earning permanent residency in Washington, D.C. — the growth story of Oh Hee-jin, walked together with GCM mentoring.",
+              zh: "从初中一年级起便作为学院成员接受网球训练，直到在华盛顿特区获得永久居留权——这是在GCM陪伴下，吴熙珍一路成长的故事。",
+              ja: "中学1年からアカデミー所属としてテニスの訓練を受け、ワシントンD.C.で永住権を得るまで——GCMのメンタリングが共に歩んだオ・ヒジンの成長物語です。",
+              it: "Dall'allenarsi a tennis come membro dell'accademia fin dalla prima media fino a ottenere la residenza permanente a Washington D.C.: la storia di crescita di Oh Hee-jin, percorsa insieme al mentoring di GCM.",
+              fr: "De l'entraînement au tennis comme membre de l'académie dès la première année de collège jusqu'à l'obtention de la résidence permanente à Washington D.C. : l'histoire de la croissance d'Oh Hee-jin, parcourue avec le mentorat de GCM.",
+              es: "Desde entrenar tenis como miembro de la academia desde primero de secundaria hasta obtener la residencia permanente en Washington D.C.: la historia de crecimiento de Oh Hee-jin, recorrida junto al mentoring de GCM.",
             })}
           />
           <div className="mx-auto mt-8 max-w-3xl rounded-2xl border border-court/25 border-l-4 border-l-court bg-court/[0.07] px-6 py-5 shadow-sm sm:px-8 sm:py-6">

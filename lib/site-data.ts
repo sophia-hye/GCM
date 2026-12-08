@@ -68,7 +68,7 @@ export const nav = [
       { label: "Elite Program", href: "/elite-program" },
       { label: "Winter Training", href: "/elite-program/winter-training" },
       { label: "Kids", href: "/kids" },
-      { label: "성인반", href: "/recreational" },
+      { label: "Amateur", href: "/amateur" },
     ],
   },
   {
@@ -96,9 +96,9 @@ export const nav = [
   {
     label: "Community",
     items: [
+      { label: "GCM Supporters", href: "/supporters" },
       { label: "GCM Festival at Hannam", href: "/events/gcm-festival-at-hannam" },
       { label: "Memberships", href: "/membership" },
-      { label: "GCM Supporters", href: "/supporters" },
     ],
   },
   {
@@ -165,8 +165,8 @@ export const siteGuide = [
   },
   {
     no: "07",
-    label: "성인반",
-    href: "/recreational",
+    label: "Amateur",
+    href: "/amateur",
     title: "성인 전술반",
     desc: "기본기가 있는 성인을 위한 반. 현역 플레잉 코치와 하루 3시간 고강도 전술 트레이닝으로 전술을 체득합니다.",
     items: ["3시간 고강도 전술 트레이닝", "현역 플레잉 코치 · 교류전", "아마추어 라이프스타일 · 커뮤니티"],

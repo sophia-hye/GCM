@@ -17,15 +17,17 @@ export function ConsultingBanner() {
   return (
     <section className="pt-8 sm:pt-12">
       <Container>
-        <Image
-          src={BANNER_PATH}
-          alt="미국 대학 테니스 단식 결승을 마치고 관중석에서 나와 함께 환호하는 같은 팀 선수들"
-          width={1536}
-          height={1032}
-          priority
-          sizes="(max-width: 1024px) 100vw, 1024px"
-          className="h-auto w-full rounded-2xl border border-line"
-        />
+        <div className="mx-auto max-w-3xl overflow-hidden rounded-3xl shadow-xl ring-1 ring-black/5">
+          <Image
+            src={BANNER_PATH}
+            alt="미국 대학 테니스 단식 결승을 마치고 관중석에서 나와 함께 환호하는 같은 팀 선수들"
+            width={1536}
+            height={1032}
+            priority
+            sizes="(max-width: 768px) 100vw, 768px"
+            className="h-auto w-full"
+          />
+        </div>
       </Container>
     </section>
   );

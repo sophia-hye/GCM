@@ -2,7 +2,6 @@ import Image from "next/image";
 import { Section, SectionHeading, Button } from "@/components/ui";
 import { getLocale } from "@/lib/i18n";
 import { pick, type I18nText } from "@/lib/i18n-pick";
-import { site } from "@/lib/site-data";
 import { kidsCurriculum, kidsDrillCount } from "@/lib/kids-curriculum";
 
 export async function KidsCurriculum() {
@@ -248,7 +247,20 @@ export async function KidsCurriculum() {
 
       {/* WHY GLOBAL ACADEMIES */}
       <Section tone="muted">
-        <SectionHeading eyebrow="Built to a Global Standard" title={t(whyTitle)} center />
+        <SectionHeading
+          eyebrow="Built to a Global Standard"
+          title={t(whyTitle)}
+          center
+          lead={pick(locale, {
+            ko: "전 세계 코트가 주목한 이 설계를, 한국에 있다면 가장 가까이에서 누릴 수 있습니다.",
+            en: "The design courts worldwide have taken note of — and if you're in Korea, it's right at your doorstep.",
+            zh: "这套设计已被全球球场关注——而如果你在韩国，它就近在身边。",
+            ja: "世界のコートが注目したこの設計を、韓国にいるなら最も近くで受けられます。",
+            it: "Un progetto notato dai campi di tutto il mondo — e se sei in Corea, ce l'hai proprio accanto.",
+            fr: "Une conception remarquée par des courts du monde entier — et si vous êtes en Corée, elle est juste à côté de vous.",
+            es: "Un diseño que han notado canchas de todo el mundo — y si estás en Corea, lo tienes al lado.",
+          })}
+        />
         <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3">
           {whyPoints.map((p, i) => (
             <div key={i} className="rounded-2xl border border-line bg-base p-7">
@@ -266,40 +278,40 @@ export async function KidsCurriculum() {
         </div>
       </Section>
 
-      {/* GLOBAL PARTNERSHIP CTA */}
+      {/* CHOSEN BEYOND BORDERS — 전 세계 선수가 먼저 찾는 이유 + 한국 접근성 */}
       <Section tone="court">
         <div className="mx-auto max-w-2xl text-center">
           <p className="font-display text-xs font-bold uppercase tracking-[0.25em] text-white/70">
-            Global Partnership
+            Beyond Borders
           </p>
           <h2 className="mt-4 break-keep font-display text-3xl font-bold leading-tight sm:text-4xl">
             {pick(locale, {
-              ko: "북미 · 유럽 · 아시아 — GCM과 직영으로 함께하세요",
-              en: "North America · Europe · Asia — Partner Directly with GCM",
-              zh: "北美 · 欧洲 · 亚洲 —— 与 GCM 直营合作",
-              ja: "北米 · 欧州 · アジア — GCM と直営でともに",
-              it: "Nord America · Europa · Asia — Collabora direttamente con GCM",
-              fr: "Amérique du Nord · Europe · Asie — Collaborez directement avec GCM",
-              es: "Norteamérica · Europa · Asia — Colabora directamente con GCM",
+              ko: "북미 · 유럽 · 아시아의 선수들이 먼저 찾는 이유",
+              en: "Why Players from North America, Europe, and Asia Reach Out First",
+              zh: "北美 · 欧洲 · 亚洲的选手为何主动找来",
+              ja: "北米 · 欧州 · アジアの選手が先に訪ねてくる理由",
+              it: "Perché gli atleti di Nord America, Europa e Asia ci cercano per primi",
+              fr: "Pourquoi les joueurs d'Amérique du Nord, d'Europe et d'Asie nous contactent en premier",
+              es: "Por qué los jugadores de Norteamérica, Europa y Asia nos buscan primero",
             })}
           </h2>
           <p className="mt-4 break-keep leading-relaxed text-white/80">
             {pick(locale, {
-              ko: "GCM 키즈 커리큘럼을 자국 아카데미에 도입하고 싶은 전 세계 파트너를 환영합니다. 직영 운영과 커리큘럼 협력에 대해 편하게 문의해 주세요.",
-              en: "We welcome partners worldwide who want to bring the GCM Kids curriculum to their own academy. Reach out about direct operations and curriculum collaboration.",
-              zh: "欢迎希望将 GCM 儿童课程引入本国学院的全球伙伴。关于直营运营与课程合作，欢迎随时咨询。",
-              ja: "GCMキッズ・カリキュラムを自国のアカデミーに導入したい世界中のパートナーを歓迎します。直営運営やカリキュラム提携について、お気軽にお問い合わせください。",
-              it: "Diamo il benvenuto a partner di tutto il mondo che vogliono portare il curriculum Kids GCM nella propria accademia. Scriveteci per gestione diretta e collaborazione sul curriculum.",
-              fr: "Nous accueillons les partenaires du monde entier qui souhaitent intégrer le programme Kids GCM dans leur propre académie. Contactez-nous pour une exploitation directe et une collaboration sur le programme.",
-              es: "Damos la bienvenida a socios de todo el mundo que quieran llevar el currículo Kids GCM a su propia academia. Escríbenos sobre operación directa y colaboración en el currículo.",
+              ko: "다른 나라의 선수와 가족들이 “여기서 훈련받고 싶다”며 먼저 연락해 옵니다. 드릴 하나로 끝나는 곳이 아니라, 선수 곁에서 진학과 커리어까지 — 차별화된 로드맵으로 선수의 미래를 함께 설계하기 때문입니다. 그리고 한국에 있다면, 이 커리큘럼과 기회를 지금 바로 누릴 수 있습니다.",
+              en: "Players and families abroad reach out first, asking to train here. Not because we run drills, but because we stay beside each player all the way to admissions and career — designing their future with a roadmap that sets them apart. And if you're in Korea, this curriculum and opportunity are already within reach.",
+              zh: "来自其他国家的选手与家庭会主动联系，希望在这里训练。因为我们不止于训练项目，而是陪在选手身边，一路到升学与职业——以差异化的路线图共同规划他们的未来。而如果你在韩国，这套课程与机会，现在就触手可及。",
+              ja: "他国の選手や家族が「ここで訓練を受けたい」と自ら連絡してきます。ドリルで終わる場所ではなく、選手のそばで進学とキャリアまで——差別化されたロードマップで選手の未来を共に設計するからです。そして韓国にいるなら、このカリキュラムと機会を今すぐ受けられます。",
+              it: "Atleti e famiglie dall'estero ci contattano per primi, chiedendo di allenarsi qui. Non perché facciamo esercizi, ma perché restiamo accanto a ogni atleta fino all'ammissione e alla carriera, progettando il suo futuro con una roadmap distintiva. E se sei in Corea, questo curriculum e questa opportunità sono già a portata di mano.",
+              fr: "Des joueurs et des familles de l'étranger nous contactent en premier pour s'entraîner ici. Non pas parce que nous faisons des exercices, mais parce que nous restons aux côtés de chaque joueur jusqu'aux admissions et à la carrière, en concevant son avenir avec une feuille de route qui le distingue. Et si vous êtes en Corée, ce programme et cette opportunité sont déjà à votre portée.",
+              es: "Jugadores y familias del extranjero nos contactan primero para entrenar aquí. No porque hagamos ejercicios, sino porque acompañamos a cada jugador hasta la admisión y la carrera, diseñando su futuro con una hoja de ruta que lo distingue. Y si estás en Corea, este currículo y esta oportunidad ya están a tu alcance.",
             })}
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Button href="/contact" variant="lime">
-              {pick(locale, { ko: "파트너십 문의하기", en: "Inquire About Partnership", zh: "咨询合作", ja: "パートナーシップを問い合わせ", it: "Richiedi una partnership", fr: "Demander un partenariat", es: "Consultar sobre alianzas" })}
+            <Button href="/contact" variant="white">
+              {pick(locale, { ko: "키즈 상담 신청", en: "Request a Kids Consultation", zh: "预约儿童咨询", ja: "キッズ相談を申し込む", it: "Richiedi una consulenza Kids", fr: "Demander un conseil Kids", es: "Solicitar asesoría Kids" })}
             </Button>
-            <Button href={`mailto:${site.email}`} variant="outline-light">
-              {pick(locale, { ko: "이메일로 연락", en: "Email Us", zh: "邮件联系", ja: "メールで連絡", it: "Scrivici via email", fr: "Nous écrire", es: "Escríbenos" })}
+            <Button href="/global-career-track" variant="outline-light">
+              {pick(locale, { ko: "진학 · 커리어 로드맵 보기", en: "See the Career Roadmap", zh: "查看升学·职业路线图", ja: "進学 · キャリアのロードマップを見る", it: "Scopri la roadmap di carriera", fr: "Voir la feuille de route de carrière", es: "Ver la hoja de ruta de carrera" })}
             </Button>
           </div>
         </div>

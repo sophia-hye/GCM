@@ -19,8 +19,25 @@ export async function Faq() {
 
   const locale = await getLocale();
 
+  const faqLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((it) => ({
+      "@type": "Question",
+      name: it.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: it.answer.replace(/<[^>]*>/g, "").trim(),
+      },
+    })),
+  };
+
   return (
     <Section id="faq" tone="muted">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
+      />
       <SectionHeading
         eyebrow="FAQ"
         title={pick(locale, {

@@ -21,7 +21,7 @@ export function Container({
 type ButtonProps = {
   children: ReactNode;
   href: string;
-  variant?: "lime" | "court" | "outline" | "outline-light" | "link";
+  variant?: "lime" | "court" | "outline" | "outline-light" | "white" | "link";
   className?: string;
 };
 
@@ -56,6 +56,8 @@ export function Button({
       "bg-court text-white shadow-[0_12px_30px_-18px_rgba(156,58,32,0.75)] hover:shadow-[0_18px_38px_-18px_rgba(156,58,32,0.8)] hover:bg-court-deep",
     outline: "border border-line text-ink hover:border-court hover:text-court",
     "outline-light": "border border-white/40 text-white hover:bg-white/10",
+    // 어두운/court 배경 위 1차 CTA — 흰 pill 로 확실한 대비
+    white: "bg-white text-court shadow-[0_12px_30px_-18px_rgba(0,0,0,0.55)] hover:bg-white/90",
   };
   return (
     <Link href={href} {...ext} className={`${base} ${variants[variant]} ${className}`}>
