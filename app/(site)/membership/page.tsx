@@ -1,6 +1,7 @@
 import { Section, SectionHeading, Container, Button } from "@/components/ui";
 import { Reveal } from "@/components/ui/Reveal";
 import { PageJsonLd } from "@/components/PageJsonLd";
+import { pageMetadata } from "@/lib/page-metadata";
 import { getLocale } from "@/lib/i18n";
 import { pick, type Locale } from "@/lib/i18n-pick";
 
@@ -91,7 +92,7 @@ const BENEFITS: { title: Bi; desc: Bi }[] = [
 
 export async function generateMetadata(): Promise<import("next").Metadata> {
   const locale = await getLocale();
-  return {
+  return pageMetadata({
     title: pick(locale, {
       ko: "Membership — GCM 멤버 혜택 미리보기 | GCM 테니스 아카데미",
       en: "Membership — GCM Member Benefits Preview | GCM Tennis Academy",
@@ -110,7 +111,8 @@ export async function generateMetadata(): Promise<import("next").Metadata> {
       fr: "Adhésion GCM — accès prioritaire aux programmes membres, événements comme le GCM Festival, communauté et réseau des supporters, et avantages membres, en préparation. Soyez informé en premier de l'ouverture.",
       es: "Membresía GCM — acceso prioritario a programas para miembros, eventos como el GCM Festival, comunidad y red de supporters y beneficios para miembros, en preparación. Sé el primero en enterarte de la apertura.",
     }),
-  };
+    path: "/membership",
+  });
 }
 
 export default async function MembershipPage() {

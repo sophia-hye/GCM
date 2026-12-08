@@ -5,8 +5,9 @@ import { Link } from "@/components/i18n/Link";
 import { Section } from "@/components/ui";
 import { pageMetadata } from "@/lib/page-metadata";
 import { getLocale } from "@/lib/i18n";
-import { pick } from "@/lib/i18n-pick";
+import { pick, localePrefix } from "@/lib/i18n-pick";
 import { INSIGHT_SOURCES, findInsight } from "@/lib/insights";
+import { SITE_URL } from "@/lib/site-url";
 
 export function generateStaticParams() {
   return INSIGHT_SOURCES.map((s) => ({ slug: s.slug }));
@@ -58,8 +59,40 @@ export default async function InsightDetailPage({
     .map((p) => p.trim())
     .filter(Boolean);
 
+  const ORG = {
+    "@type": "Organization",
+    name: "GCM 테니스 아카데미",
+    url: SITE_URL,
+    logo: { "@type": "ImageObject", url: `${SITE_URL}/icon.png` },
+  };
+  const pageUrl = `${SITE_URL}${localePrefix(locale)}/insights/${item.slug}`;
+  const articleLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: item.title,
+    description: pick(locale, item.teaser),
+    articleSection: pick(locale, item.category),
+    inLanguage: locale,
+    image: `${SITE_URL}${item.image}`,
+    author: ORG,
+    publisher: ORG,
+    mainEntityOfPage: pageUrl,
+    url: pageUrl,
+    isBasedOn: {
+      "@type": "CreativeWork",
+      name: item.title,
+      url: item.href,
+      publisher: { "@type": "Organization", name: item.org },
+    },
+    citation: item.href,
+  };
+
   return (
     <div className="pt-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }}
+      />
       <Section id={`insight-${item.slug}`}>
         <div className="mx-auto max-w-3xl">
           <Link
