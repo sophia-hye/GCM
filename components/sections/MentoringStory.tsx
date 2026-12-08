@@ -114,22 +114,22 @@ const CHAPTERS: Chapter[] = [
       es: "Washington D.C. · JTCC Academy",
     },
     title: {
-      ko: "코치로서 다양한 분야의 전문성을 갖춘 테니스 레슨생을 통해 새로운 세상과 잠재된 가능성에 새로운 시선으로",
-      en: "As a coach, students expert across many fields opened my eyes to a new world and latent possibility",
-      zh: "作为教练，透过各领域专精的网球学员，以全新视角看见新的世界与潜藏的可能",
-      ja: "コーチとして、さまざまな分野の専門性を持つテニスの教え子を通して、新しい世界と秘めた可能性を新たな視点で",
-      it: "Come coach, allievi esperti in molti campi mi hanno aperto gli occhi su un mondo nuovo e su possibilità latenti",
-      fr: "Comme coach, des élèves experts dans de nombreux domaines m'ont ouvert les yeux sur un monde nouveau et des possibilités latentes",
-      es: "Como entrenadora, alumnos expertos en diversos campos me abrieron los ojos a un mundo nuevo y a posibilidades latentes",
+      ko: "각 분야 전문가 테니스 레슨생",
+      en: "Tennis students who were experts in their own fields",
+      zh: "各领域专家的网球学员",
+      ja: "各分野の専門家だったテニスの教え子",
+      it: "Allievi di tennis, esperti ciascuno nel proprio campo",
+      fr: "Des élèves de tennis, experts dans leur propre domaine",
+      es: "Alumnos de tenis, expertos cada uno en su campo",
     },
     body: {
-      ko: "열정을 가지고 노력하면 새로운 길이 열리고, 미국 생활이 저에게 완전히 다른 차원의 기회가 될 수 있다는 것 — 코치로 일한 미국에서 저는 이것을 몸소 체감했습니다. 텍사스 오스틴의 테니스 아카데미에서 코치로 일하던 시절, 제 레슨 코트에는 CEO와 교수, 유학생, 박사과정 학생까지 각 분야에서 자기 길을 개척한 분들이 찾아왔습니다. 그들을 가르치고 또 그들의 이야기를 들으며, 저는 더 넓은 세상과 제 안에 잠재된 가능성을 새로운 시선으로 보게 되었습니다. 이후 워싱턴 D.C.로 옮겨, 프란시스 티아포가 어린 시절 훈련했던 JTCC 아카데미에서 코치로 일하며 대학원 진학을 준비했습니다. 코트에서 시작된 한 걸음이, 제 삶 전체의 방향을 바꾼 기회로 이어졌습니다.",
-      en: "Passion and effort can open new paths, and life in America can be an entirely different dimension of opportunity — in the years I spent coaching in the U.S., I felt this for myself. While working as a coach at a tennis academy in Austin, Texas, my lesson court drew CEOs, professors, international students and doctoral candidates, people who had each carved out their own path in their field. Teaching them and listening to their stories, I came to see a wider world, and the possibilities latent within me, with fresh eyes. I then moved to Washington D.C., coaching at the JTCC academy where Frances Tiafoe trained as a boy, while preparing for graduate school. A single step that began on a tennis court became an opportunity that changed the whole direction of my life.",
-      zh: "怀着热情去努力，新的路便会打开；而在美国的生活，对我而言可能是一个完全不同层次的机遇——在美国执教的这些年，我亲身体会到了这一点。在德州奥斯汀的一所网球学院担任教练时，来到我球课上的有CEO、教授、留学生，乃至博士生——他们都在各自的领域里开辟了自己的道路。在教他们、也听他们讲述的过程中，我开始以全新的目光看待更广阔的世界，以及自己内在潜藏的可能。随后我迁往华盛顿特区，在弗朗西斯·蒂亚福儿时训练过的JTCC学院执教，同时准备读研。始于网球场的一步，最终成为改变我整个人生方向的机遇。",
-      ja: "情熱を持って努力すれば新しい道が開け、アメリカでの生活が私にとってまったく別次元の機会になり得る——コーチとして過ごしたアメリカで、私はそれを身をもって実感しました。テキサス州オースティンのテニスアカデミーでコーチをしていた頃、私のレッスンコートにはCEOや教授、留学生、博士課程の学生まで、それぞれの分野で自分の道を切り拓いた人たちが通ってきました。彼らを教え、その話に耳を傾けるなかで、私はより広い世界と、自分のなかに眠る可能性を新しい視点で見るようになりました。その後ワシントンD.C.へ移り、フランシス・ティアフォーが幼い頃に練習したJTCCアカデミーでコーチをしながら大学院進学を準備しました。コートで踏み出した一歩が、人生全体の方向を変える機会へとつながったのです。",
-      it: "Con passione e impegno si possono aprire nuove strade, e la vita in America può diventare una dimensione di opportunità del tutto diversa: negli anni trascorsi ad allenare negli Stati Uniti l'ho sentito in prima persona. Mentre lavoravo come coach in un'accademia di tennis ad Austin, in Texas, sul mio campo di lezione arrivavano amministratori delegati, professori, studenti internazionali e dottorandi, persone che si erano ciascuna aperta la propria strada nel loro campo. Insegnando loro e ascoltando le loro storie, iniziai a vedere con occhi nuovi un mondo più ampio e le possibilità latenti dentro di me. Mi trasferii poi a Washington D.C., allenando nell'accademia JTCC dove Frances Tiafoe si allenava da ragazzo, mentre mi preparavo per la scuola di specializzazione. Un solo passo iniziato su un campo da tennis è diventato un'opportunità che ha cambiato l'intera direzione della mia vita.",
-      fr: "Avec de la passion et des efforts, de nouvelles voies peuvent s'ouvrir, et la vie en Amérique peut devenir une tout autre dimension d'opportunités : pendant les années où j'ai entraîné aux États-Unis, je l'ai ressenti moi-même. Alors que je travaillais comme coach dans une académie de tennis à Austin, au Texas, mon court de cours attirait des PDG, des professeurs, des étudiants étrangers et des doctorants — des personnes qui s'étaient chacune tracé leur propre chemin dans leur domaine. En les enseignant et en écoutant leurs histoires, j'ai commencé à voir, d'un œil neuf, un monde plus vaste et les possibilités latentes en moi. Je me suis ensuite installée à Washington D.C., entraînant à l'académie JTCC où Frances Tiafoe s'entraînait enfant, tout en préparant mes études supérieures. Un seul pas, amorcé sur un court de tennis, est devenu une opportunité qui a changé toute la direction de ma vie.",
-      es: "Con pasión y esfuerzo pueden abrirse nuevos caminos, y la vida en América puede convertirse en una dimensión de oportunidades completamente distinta: durante los años en que entrené en Estados Unidos, lo sentí en carne propia. Mientras trabajaba como entrenadora en una academia de tenis en Austin, Texas, a mi cancha de clases llegaban directores ejecutivos, profesores, estudiantes internacionales y doctorandos, personas que se habían abierto cada una su propio camino en su campo. Al enseñarles y escuchar sus historias, empecé a ver con ojos nuevos un mundo más amplio y las posibilidades latentes dentro de mí. Luego me mudé a Washington D.C., entrenando en la academia JTCC donde Frances Tiafoe entrenó de niño, mientras me preparaba para el posgrado. Un solo paso que comenzó en una cancha de tenis se convirtió en una oportunidad que cambió por completo el rumbo de mi vida.",
+      ko: "텍사스 오스틴의 테니스 아카데미에서 코치로 일했습니다. 제 레슨 코트에는 CEO와 교수, 유학생, 박사과정 학생까지 각 분야에서 자기 길을 개척한 분들이 찾아왔습니다. 그들을 가르치고 또 그들의 이야기를 들으며, 더 넓은 세상과 제 안에 잠재된 가능성을 새로운 시선으로 보게 되었습니다. 이후 워싱턴 D.C.로 옮겨, 프란시스 티아포가 어린 시절 훈련했던 JTCC 아카데미에서 코치로 일하며 새로운 전공 학위를 준비했습니다. 열정을 가지고 노력하면 새로운 길이 열리고, 미국 생활이 저에게 완전히 다른 차원의 기회가 될 수 있다는 것을 온전히 체감했습니다.",
+      en: "I worked as a coach at a tennis academy in Austin, Texas. My lesson court drew CEOs, professors, international students and even doctoral candidates — people who had each carved out their own path in their field. Teaching them and listening to their stories, I came to see a wider world, and the possibilities latent within me, with fresh eyes. I then moved to Washington D.C., coaching at the JTCC academy where Frances Tiafoe trained as a boy, while preparing a new degree of my own. Passion and effort open new paths, and I felt fully for myself that life in America could become an entirely different dimension of opportunity.",
+      zh: "我曾在德州奥斯汀的一所网球学院担任教练。来到我球课上的有CEO、教授、留学生，乃至博士生——他们都在各自的领域里开辟了自己的道路。在教他们、也听他们讲述的过程中，我开始以全新的目光看待更广阔的世界，以及自己内在潜藏的可能。随后我迁往华盛顿特区，在弗朗西斯·蒂亚福儿时训练过的JTCC学院执教，同时准备一个新的专业学位。怀着热情去努力，新的路便会打开——我也亲身而充分地体会到，美国的生活对我而言可以是一个完全不同层次的机遇。",
+      ja: "テキサス州オースティンのテニスアカデミーでコーチをしていました。私のレッスンコートには、CEOや教授、留学生、博士課程の学生まで、それぞれの分野で自分の道を切り拓いた人たちが通ってきました。彼らを教え、その話に耳を傾けるなかで、より広い世界と、自分のなかに眠る可能性を新しい視点で見るようになりました。その後ワシントンD.C.へ移り、フランシス・ティアフォーが幼い頃に練習したJTCCアカデミーでコーチをしながら、新しい専攻の学位を準備しました。情熱を持って努力すれば新しい道が開け、アメリカでの生活が私にとってまったく別次元の機会になり得るということを、身をもって存分に体感しました。",
+      it: "Ho lavorato come coach in un'accademia di tennis ad Austin, in Texas. Sul mio campo di lezione arrivavano amministratori delegati, professori, studenti internazionali e perfino dottorandi: persone che si erano ciascuna aperta la propria strada nel loro campo. Insegnando loro e ascoltando le loro storie, iniziai a vedere con occhi nuovi un mondo più ampio e le possibilità latenti dentro di me. Mi trasferii poi a Washington D.C., allenando nell'accademia JTCC dove Frances Tiafoe si allenava da ragazzo, mentre preparavo un nuovo titolo di studio. Con passione e impegno si aprono nuove strade, e ho sentito pienamente, in prima persona, che la vita in America poteva diventare una dimensione di opportunità del tutto diversa.",
+      fr: "J'ai travaillé comme coach dans une académie de tennis à Austin, au Texas. Mon court de cours attirait des PDG, des professeurs, des étudiants étrangers et même des doctorants — des personnes qui s'étaient chacune tracé leur propre chemin dans leur domaine. En les enseignant et en écoutant leurs histoires, j'ai commencé à voir d'un œil neuf un monde plus vaste et les possibilités latentes en moi. Je me suis ensuite installée à Washington D.C., entraînant à l'académie JTCC où Frances Tiafoe s'entraînait enfant, tout en préparant un nouveau diplôme. Avec de la passion et des efforts, de nouvelles voies s'ouvrent, et j'ai pleinement ressenti, par moi-même, que la vie en Amérique pouvait devenir une tout autre dimension d'opportunités.",
+      es: "Trabajé como entrenadora en una academia de tenis en Austin, Texas. A mi cancha de clases llegaban directores ejecutivos, profesores, estudiantes internacionales e incluso doctorandos: personas que se habían abierto cada una su propio camino en su campo. Al enseñarles y escuchar sus historias, empecé a ver con ojos nuevos un mundo más amplio y las posibilidades latentes dentro de mí. Luego me mudé a Washington D.C., entrenando en la academia JTCC donde Frances Tiafoe entrenó de niño, mientras preparaba un nuevo título. Con pasión y esfuerzo se abren nuevos caminos, y sentí plenamente, en carne propia, que la vida en América podía convertirse en una dimensión de oportunidades completamente distinta.",
     },
     imageAlt: {
       ko: "워싱턴 D.C.의 테니스 아카데미에서 코치로 활동",
@@ -406,16 +406,27 @@ export async function MentoringStory() {
               })}
             </p>
           </div>
-          <div className="mt-8">
-            <Button href="/coaches#coach-director" variant="court">
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button href="/about#about" variant="court">
               {pick(locale, {
-                ko: "오성국 대표 약력 보러가기",
-                en: "See Director Oh Seong-gook's bio",
-                zh: "查看吴成国代表的简历",
-                ja: "オ・ソングク代表の経歴を見る",
-                it: "Vedi il profilo del direttore Oh Seong-gook",
-                fr: "Voir le parcours du directeur Oh Seong-gook",
-                es: "Ver la trayectoria del director Oh Seong-gook",
+                ko: "설립 배경 보러가기",
+                en: "See our founding background",
+                zh: "查看创立背景",
+                ja: "設立の背景を見る",
+                it: "Scopri le nostre origini",
+                fr: "Découvrir nos origines",
+                es: "Ver nuestros orígenes",
+              })}
+            </Button>
+            <Button href="/consulting" variant="outline">
+              {pick(locale, {
+                ko: "컨설팅 상담 신청",
+                en: "Request a consulting session",
+                zh: "申请咨询",
+                ja: "コンサル相談を申し込む",
+                it: "Richiedi una consulenza",
+                fr: "Demander une consultation",
+                es: "Solicitar una asesoría",
               })}
             </Button>
           </div>
