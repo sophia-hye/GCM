@@ -53,7 +53,7 @@ export const INSIGHT_SOURCES: InsightSource[] = [
       es: "El informe más reciente del Foro Económico Mundial, publicado en diciembre de 2026 a partir de una encuesta a más de 1.500 empleadores. Prevé unos 89 millones de nuevos empleos netos en el mundo para 2032, mientras que alrededor de uno de cada siete trabajadores corre el riesgo de quedarse atrás en la transición. La clave: entre 2027 y 2032, cerca del 40% de las competencias fundamentales de los trabajadores tendrá que actualizarse de forma significativa. Mientras incluso puestos técnicos como desarrollador web y tester de software tienden a reducirse, las capacidades 'humanas' que la edición anterior señalaba como centrales —pensamiento analítico, resiliencia y flexibilidad, liderazgo, pensamiento creativo— ganan, al contrario, en importancia.\n\nGCM lo considera un insight porque la previsión oficial dice que la ventaja decisiva del futuro no es la cantidad de conocimiento, sino la capacidad de adaptarse al cambio y de volver a aprender. La pista de tenis es justamente donde esa capacidad se entrena cada día: leer cada punto y decidir, recuperarse y volver a concentrarse justo después de un punto perdido, sincronizarse con el entrenador y la pareja. GCM integra estos patrones en el entrenamiento desde los años infantiles, para que, aun cuando ciertos trabajos desaparezcan, el niño crezca como una 'persona adaptable' a la que nada hace tambalear con facilidad.",
     },
     href: "https://www.weforum.org/publications/the-future-of-jobs-report-2027/3-skills-outlook",
-    image: "/img/insights/wef-future-of-jobs-2025.webp",
+    image: "/img/insights/wef-future-of-jobs-2025-v2.webp",
   },
   {
     slug: "ncaa-gallup-outcomes",
@@ -87,7 +87,7 @@ export const INSIGHT_SOURCES: InsightSource[] = [
       es: "Un estudio que comparó a unos 4.889 exestudiantes-atletas de la NCAA con unos 69.000 no atletas. Los estudiantes-atletas resultaban más altos en la obtención de un título de posgrado (39% vs 32%) y en tener un buen empleo asegurado al graduarse (33% vs 30%), y mostraban mejores resultados en sentido de propósito, relaciones sociales, comunidad y bienestar físico. Es un documento que muestra que la experiencia deportiva puede prolongarse en la vida tras la graduación.\n\nEs un insight porque pone cifras a la idea de que el deporte marca su diferencia no en el diploma, sino en la vida posterior. El propósito, las relaciones y la resiliencia no aparecen en ninguna hoja de resultados y, sin embargo, son los activos que dan forma a la vida una década después. Por eso GCM pone en el centro de su educación la mentoría, una comunidad de atletas y un diseño de trayectoria que llega más allá de la graduación, midiendo el éxito según la larga vida de un niño y no según el resultado que tiene delante.",
     },
     href: "https://ncaaorg.s3.amazonaws.com/research/other/2020/2020RES_GallupNCAAOutcomes.pdf",
-    image: "/img/insights/ncaa-gallup-outcomes.webp",
+    image: "/img/insights/ncaa-gallup-outcomes-v2.webp",
   },
   {
     slug: "ncaa-career-readiness-2025",
@@ -121,7 +121,7 @@ export const INSIGHT_SOURCES: InsightSource[] = [
       es: "Los datos más recientes de la NCAA, publicados en 2026, que reúnen el estudio GOALS (5.ª edición, 493 centros, más de 20.000 atletas) y el estudio SNAP centrado en la Division I (158 centros, más de 5.600 atletas). Más del 90% de los participantes en GOALS dijo que el deporte tuvo un efecto positivo o muy positivo en la diligencia, la responsabilidad y el trabajo en equipo, y más del 80% afirmó haber desarrollado con el deporte el establecimiento de objetivos, el liderazgo, la gestión del tiempo, la adaptabilidad y la capacidad de rendir bajo presión. En SNAP, cerca de dos tercios veían con optimismo sus perspectivas profesionales, pero casi el 20% de los estudiantes avanzados nunca había usado los servicios de orientación profesional de su centro.\n\nLo que llama la atención de GCM es doble: que sean los propios atletas quienes atribuyen al deporte su responsabilidad, liderazgo y adaptabilidad — y que las buenas cualidades no se convierten por sí solas en una carrera: se abren para quienes se preparan y usan de verdad la ayuda disponible. Por eso GCM integra deliberadamente en el entrenamiento el establecimiento de objetivos, la gestión del tiempo y el rendir bajo presión, y luego diseña la asesoría que conecta esas cualidades con oportunidades reales de admisión y carrera, para que las capacidades que el niño desarrolla no se detengan en una hoja de resultados.",
     },
     href: "https://www.ncaa.org/news/2026/6/4/media-center-student-athletes-report-strong-confidence-in-career-readiness-future-opportunities.aspx",
-    image: "/img/insights/ncaa-career-readiness-2025.webp",
+    image: "/img/insights/ncaa-career-readiness-2025-v2.webp",
   },
   {
     slug: "utr-rating",
@@ -155,7 +155,7 @@ export const INSIGHT_SOURCES: InsightSource[] = [
       es: "UTR (Universal Tennis Rating) es un sistema de evaluación internacional que compara a los jugadores de todo el mundo en un único índice. Combina la diferencia de UTR con el rival, el porcentaje de juegos ganados, el formato del partido, la fiabilidad de la valoración del rival y una ponderación según el paso del tiempo, reflejando aproximadamente los últimos 30 partidos (de los últimos 12 meses). Al contrario de lo que se cree comúnmente, enfrentarse simplemente a jugadores de nivel superior no hace subir el UTR de forma automática. Si se logra un rendimiento mejor de lo esperado, la valoración puede subir con independencia de la victoria o la derrota. Además, el UTR no es el único criterio para la admisión a la universidad ni para las becas en Estados Unidos.\n\nEs un insight porque corrige una idea extendida: que bastaría con enfrentarse a rivales más fuertes para subir de nivel. El UTR no lee la victoria o la derrota, sino el rendimiento respecto a lo esperado; lo que importa no es quién sea el rival, sino sacar el propio juego en cada partido. Por eso GCM no persigue rivales ni intenta inflar un número en una hoja: lee como datos el rendimiento real en el partido y la trayectoria de progreso, y los incorpora al entrenamiento y a la asesoría de admisión, construyendo la capacidad detrás del número en lugar de perseguir el número en sí.",
     },
     href: "https://www.utrsports.net/pages/how-utr-works",
-    image: "/img/insights/utr-rating.webp",
+    image: "/img/insights/utr-rating-v2.webp",
   },
   {
     slug: "ncaa-international-eligibility",
@@ -189,7 +189,7 @@ export const INSIGHT_SOURCES: InsightSource[] = [
       es: "Para participar en el deporte universitario estadounidense (Division I y II), los estudiantes-atletas internacionales deben registrarse en el NCAA Eligibility Center y superar la certificación tanto académica como de amateurismo. Presentan las notas de las asignaturas fundamentales, necesitan puntuaciones de inglés reconocidas para la admisión y, en la revisión de amateurismo, se comprueba todo lo que amenace el estatus de amateur, como premios en metálico o un contrato profesional. Es decir, además del rendimiento deportivo hay que preparar juntas las notas, el inglés y la elegibilidad: la admisión a una universidad estadounidense no se decide solo por el nivel de tenis.\n\nEs un insight porque, en términos oficiales, deja claro que la opción de una universidad estadounidense no es un camino de 'basta con jugar bien al tenis'. Las notas, el inglés y la certificación de elegibilidad deben prepararse juntas, y esa preparación depende en el fondo de los hábitos construidos desde pequeño. GCM combina el entrenamiento en pista con el inglés, los estudios y una mentalidad internacional precisamente para mantener realmente abiertas las opciones futuras del niño.",
     },
     href: "https://www.ncaa.org/eligibility-center/initial-eligibility-requirements/international-student-athletes/",
-    image: "/img/insights/ncaa-international-eligibility.webp",
+    image: "/img/insights/ncaa-international-eligibility-v2.webp",
   },
   {
     slug: "ncaa-scholarships",
@@ -223,7 +223,7 @@ export const INSIGHT_SOURCES: InsightSource[] = [
       es: "El tenis universitario estadounidense puede ser una vía hacia el coste de los estudios, pero su estructura cambió notablemente con el acuerdo House de 2025 y continúa en 2026-27. Los centros de Division I que se adhirieron eliminan los topes de becas por deporte y, en su lugar, financian a los atletas libremente dentro de un 'límite de plantilla' (roster): en tenis, 10 jugadores tanto en hombres como en mujeres, y en este marco los walk-ons (atletas sin beca) también cuentan en esa plantilla. No todos los centros se adhirieron; los que no lo hicieron mantienen los topes antiguos (4,5 equivalencias para hombres, 8 por cabeza para mujeres), y las Division II y III no están sujetas a los límites de plantilla.\n\nEs un insight porque muestra la estructura y los límites reales, y no la vaga esperanza de que 'jugar al tenis da una beca'. Una plantilla reducida a 10 significa una competencia más dura por cada plaza, lo que favorece al estudiante que ha construido juntos, durante varios años, UTR, notas, inglés y elegibilidad. Por eso GCM diseña el juego, los estudios, el inglés y la elegibilidad para la admisión como un solo recorrido desde una edad temprana: para ampliar de antemano las opciones del niño, de modo que se sostengan aun cuando cambian las reglas.",
     },
     href: "https://www.ncaa.org/student-athletes/scholarships-and-financial-aid/",
-    image: "/img/insights/ncaa-scholarships.webp",
+    image: "/img/insights/ncaa-scholarships-v2.webp",
   },
   {
     slug: "youth-sports-mental-health-2026",
@@ -257,7 +257,7 @@ export const INSIGHT_SOURCES: InsightSource[] = [
       es: "Una revisión sistemática de 2026 que actualiza el modelo conceptual 'Mental Health through Sport' reunió la evidencia de que practicar deporte se asocia con una mayor autoestima y satisfacción con la vida y con una menor depresión y ansiedad. El efecto fue más claro en entornos de equipo y de grupo que en el ejercicio en solitario. Sin embargo, el beneficio no surge de forma automática por el mero hecho de 'hacer deporte': depende de la calidad del entorno —estilo de entrenamiento, clima, relaciones— y, bajo una presión intensa, el sobreentrenamiento o un entorno de entrenamiento negativo, el beneficio puede desaparecer o incluso invertirse.\n\nEs un insight porque muestra que el beneficio psicológico del deporte depende menos de qué se hace que de cómo se hace. Incluso con el mismo tenis, el entorno en el que un niño aprende decide el resultado. GCM diseña no solo los resultados, sino también la mentoría, una comunidad de pares y un equilibrio entre entrenamiento y descanso, para que el tenis se convierta en el 'recipiente' en el que la mente del niño crece de verdad.",
     },
     href: "https://systematicreviewsjournal.biomedcentral.com/articles/10.1186/s13643-026-03104-1",
-    image: "/img/insights/youth-sports-mental-health-2026.webp",
+    image: "/img/insights/youth-sports-mental-health-2026-v2.webp",
   },
 ];
 
