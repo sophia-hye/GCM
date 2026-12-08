@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { pageMetadata } from "@/lib/page-metadata";
 import { PageJsonLd } from "@/components/PageJsonLd";
 import { Link } from "@/components/i18n/Link";
@@ -174,6 +175,108 @@ export default async function VoicesPage({
             </div>
           </div>
         )}
+      </Section>
+
+      {/* 후기와 다음 CTA 사이 — GCM 스토리로 유도하는 브랜드 밴드(성장 스토리보드 + 버튼) */}
+      <Section tone="court">
+        <SectionHeading
+          center
+          onCourt
+          eyebrow="GCM Story"
+          title={pick(locale, {
+            ko: "GCM이 함께한 성장 이야기",
+            en: "Growth stories GCM walked together",
+            zh: "GCM 一路相伴的成长故事",
+            ja: "GCMが共に歩んだ成長物語",
+            it: "Storie di crescita percorse insieme a GCM",
+            fr: "Des histoires de croissance vécues avec GCM",
+            es: "Historias de crecimiento recorridas junto a GCM",
+          })}
+          lead={pick(locale, {
+            ko: "후기 그 너머 — 한 아이가 선수로, 또 더 넓은 세계로 성장하기까지 GCM이 함께 걸어온 이야기를 만나보세요.",
+            en: "Beyond the reviews — meet the journeys GCM has walked with each child, from player to a wider world.",
+            zh: "评价之外——走近 GCM 陪伴每个孩子从选手走向更广阔世界的成长旅程。",
+            ja: "レビューのその先へ——一人の子どもが選手として、さらに広い世界へ成長するまでGCMが共に歩んだ道のりをご覧ください。",
+            it: "Oltre le recensioni: scopri i percorsi che GCM ha condiviso con ogni ragazzo, dal campo a un mondo più ampio.",
+            fr: "Au-delà des témoignages : découvrez les parcours que GCM a partagés avec chaque enfant, du court à un monde plus vaste.",
+            es: "Más allá de las reseñas: descubre los caminos que GCM ha recorrido con cada niño, del jugador a un mundo más amplio.",
+          })}
+        />
+
+        {/* 성장 스토리보드 — 실제 사진으로 구성한 필름 프레임 스트립 */}
+        <ul className="mx-auto mt-10 grid max-w-3xl grid-cols-2 gap-3 sm:grid-cols-4">
+          {[
+            {
+              src: "/img/kids-class.webp",
+              alt: { ko: "레슨 코트에서 훈련하는 어린 GCM 선수들", en: "Young GCM players training on a lesson court" },
+            },
+            {
+              src: "/img/why-junior-tennis-hero.webp",
+              alt: { ko: "코트 위에서 집중하는 주니어 선수", en: "A junior player focused on court" },
+            },
+            {
+              src: "/img/gcm-story/1.webp",
+              alt: { ko: "GCM이 걸어온 이야기", en: "The story GCM has walked" },
+            },
+            {
+              src: "/img/mentoring/hero.webp",
+              alt: { ko: "선수를 거쳐 성장한 오희진", en: "Oh Hee-jin, grown beyond her playing days" },
+            },
+          ].map((s) => (
+            <li
+              key={s.src}
+              className="relative aspect-[4/5] overflow-hidden rounded-xl ring-1 ring-white/25 shadow-lg"
+            >
+              <Image
+                src={s.src}
+                alt={pick(locale, s.alt)}
+                fill
+                sizes="(max-width: 640px) 45vw, 220px"
+                className="object-cover"
+              />
+              <div
+                aria-hidden
+                className="absolute inset-0 bg-gradient-to-t from-black/35 to-transparent"
+              />
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-10 flex flex-wrap justify-center gap-3">
+          <Button href="/gcm-story" variant="white">
+            {pick(locale, {
+              ko: "GCM 스토리",
+              en: "GCM Story",
+              zh: "GCM 故事",
+              ja: "GCM ストーリー",
+              it: "GCM Story",
+              fr: "GCM Story",
+              es: "GCM Story",
+            })}
+          </Button>
+          <Button href="/mentoring" variant="outline-light">
+            {pick(locale, {
+              ko: "오희진 선수 성장기",
+              en: "Oh Hee-jin's growth story",
+              zh: "吴熙珍成长记",
+              ja: "オ・ヒジン選手の成長記",
+              it: "La crescita di Oh Hee-jin",
+              fr: "Le parcours d'Oh Hee-jin",
+              es: "El crecimiento de Oh Hee-jin",
+            })}
+          </Button>
+          <Button href="/alumni" variant="outline-light">
+            {pick(locale, {
+              ko: "동문 네트워크",
+              en: "Alumni network",
+              zh: "校友网络",
+              ja: "同窓ネットワーク",
+              it: "Rete alumni",
+              fr: "Réseau des anciens",
+              es: "Red de exalumnos",
+            })}
+          </Button>
+        </div>
       </Section>
 
       <Section tone="muted">
