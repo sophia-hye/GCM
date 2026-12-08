@@ -54,6 +54,13 @@ const KIND_COLOR: Record<LandmarkKind, string> = {
   landmark: "#9a8c5c",
 };
 
+/** 지도 주 색상 — 전체는 연한 회색, 선택된 주만 진한 회색 (대학 핀의 주황이 유일한 포인트가 되도록) */
+const MAP_STATE = "#cdcabf";
+const MAP_STATE_SELECTED = "#5a554c";
+
+/** 줌 한계 — 전체 대비 최소 폭(최대 확대) */
+const MIN_VB_W = FULL_VB[2] * 0.12;
+
 type ActivePin =
   | { type: "school"; school: LocalizedUSSchool }
   | { type: "landmark"; name: string; kind: LandmarkKind }
@@ -158,6 +165,26 @@ export function UsSchoolsMap({ schools }: { schools: LocalizedUSSchool[] }) {
     setPin(null);
     animateTo(FULL_VB);
   }, [animateTo]);
+
+  // 수동 확대/축소 — 현재 보기 중심을 기준으로 viewBox를 스케일
+  const zoomBy = useCallback(
+    (factor: number) => {
+      setPin(null);
+      const [x, y, w, h] = vbRef.current;
+      const cx = x + w / 2;
+      const cy = y + h / 2;
+      let nw = w * factor;
+      // 완전히 축소하면 전체 지도로 복귀
+      if (nw >= FULL_VB[2]) {
+        animateTo(FULL_VB);
+        return;
+      }
+      nw = Math.max(MIN_VB_W, nw);
+      const nh = nw / FULL_RATIO;
+      animateTo([cx - nw / 2, cy - nh / 2, nw, nh]);
+    },
+    [animateTo],
+  );
 
   // 핀 화면 좌표 계산 (SVG user 좌표 -> 컨테이너 px)
   useLayoutEffect(() => {
@@ -429,17 +456,13 @@ export function UsSchoolsMap({ schools }: { schools: LocalizedUSSchool[] }) {
               })}
             >
               <defs>
-                <linearGradient id="gcmStateActive" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="var(--color-court)" />
-                  <stop offset="100%" stopColor="var(--color-court-deep)" />
-                </linearGradient>
                 <filter id="gcmStateGlow" x="-40%" y="-40%" width="180%" height="180%">
                   <feDropShadow
                     dx="0"
                     dy="0.6"
                     stdDeviation="1.6"
-                    floodColor="var(--color-court-deep)"
-                    floodOpacity="0.55"
+                    floodColor="#2b2823"
+                    floodOpacity="0.45"
                   />
                 </filter>
               </defs>
@@ -455,15 +478,15 @@ export function UsSchoolsMap({ schools }: { schools: LocalizedUSSchool[] }) {
                     }}
                     d={s.path}
                     vectorEffect="non-scaling-stroke"
-                    fill="url(#gcmStateActive)"
+                    fill={isSelected ? MAP_STATE_SELECTED : MAP_STATE}
                     filter={isSelected ? "url(#gcmStateGlow)" : undefined}
                     className={[
-                      "cursor-pointer outline-none transition-[opacity] duration-500 ease-out [stroke:var(--color-base)]",
+                      "cursor-pointer outline-none transition-[opacity,fill] duration-500 ease-out [stroke:var(--color-base)]",
                       isSelected
                         ? "opacity-100"
                         : dimmed
-                          ? "opacity-25 hover:opacity-60"
-                          : "opacity-90 hover:opacity-100",
+                          ? "opacity-45 hover:opacity-80"
+                          : "opacity-100 hover:brightness-95",
                     ].join(" ")}
                     style={{ strokeWidth: 0.9 }}
                     onClick={() => selectState(s.id)}
@@ -497,13 +520,14 @@ export function UsSchoolsMap({ schools }: { schools: LocalizedUSSchool[] }) {
                     y={c.cy}
                     textAnchor="middle"
                     dominantBaseline="central"
-                    className="pointer-events-none select-none fill-white font-semibold"
+                    className="pointer-events-none select-none font-semibold"
                     style={{
                       fontSize: fs,
+                      fill: isSelected ? "#fff" : "var(--color-ink)",
                       paintOrder: "stroke",
-                      stroke: "var(--color-court-deep)",
+                      stroke: isSelected ? "var(--color-ink)" : "var(--color-base)",
                       strokeWidth: fs * 0.08,
-                      opacity: dimmed ? 0.3 : 0.95,
+                      opacity: dimmed ? 0.35 : 0.9,
                       transition: "opacity 500ms ease-out",
                     }}
                   >
@@ -621,6 +645,27 @@ export function UsSchoolsMap({ schools }: { schools: LocalizedUSSchool[] }) {
                 </g>
               ) : null}
             </svg>
+
+            {/* 확대/축소 컨트롤 */}
+            <div className="absolute bottom-16 left-4 z-10 flex flex-col overflow-hidden rounded-xl border border-line bg-base/85 shadow-md backdrop-blur sm:bottom-20 sm:left-7">
+              <button
+                type="button"
+                onClick={() => zoomBy(0.65)}
+                aria-label={pick(locale, { ko: "확대", en: "Zoom in" })}
+                className="flex h-9 w-9 items-center justify-center text-lg font-semibold text-ink transition-colors hover:bg-court hover:text-white"
+              >
+                +
+              </button>
+              <span className="h-px w-full bg-line" />
+              <button
+                type="button"
+                onClick={() => zoomBy(1 / 0.65)}
+                aria-label={pick(locale, { ko: "축소", en: "Zoom out" })}
+                className="flex h-9 w-9 items-center justify-center text-lg font-semibold text-ink transition-colors hover:bg-court hover:text-white"
+              >
+                −
+              </button>
+            </div>
 
             {/* 온맵 카드 */}
             {pin && pinPx ? (
