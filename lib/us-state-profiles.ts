@@ -27,11 +27,19 @@ export type StateProfile = {
   tags: I18nText[];
   cities: StateCity[];
   landmarks: StateLandmark[];
+  /** 주 분위기 배너 이미지 (public 경로) */
+  image?: string;
+  imageAlt?: I18nText;
 };
 
 export const US_STATE_PROFILES: Record<string, StateProfile> = {
   CA: {
     state: "CA",
+    image: "/img/states/ca.webp",
+    imageAlt: {
+      ko: "석양빛 태평양 연안의 캘리포니아 해안 절벽과 야자수",
+      en: "California's Pacific coast cliffs and palm trees at golden hour",
+    },
     vibe: {
       ko: "혁신과 자유가 흐르는 태평양 연안, 도전을 가장 반기는 땅",
       en: "Innovation and freedom along the Pacific — a land that welcomes ambition.",
@@ -85,6 +93,11 @@ export const US_STATE_PROFILES: Record<string, StateProfile> = {
 
   FL: {
     state: "FL",
+    image: "/img/states/fl.webp",
+    imageAlt: {
+      ko: "야자수와 에메랄드빛 바다가 펼쳐진 플로리다의 열대 해변",
+      en: "A tropical Florida beach with palm trees and turquoise water",
+    },
     vibe: {
       ko: "일 년 내내 여름, 코트 위의 낙원",
       en: "Summer all year — a paradise built for the court.",
@@ -138,6 +151,11 @@ export const US_STATE_PROFILES: Record<string, StateProfile> = {
 
   TX: {
     state: "TX",
+    image: "/img/states/tx.webp",
+    imageAlt: {
+      ko: "석양빛 드넓은 하늘 아래 끝없이 펼쳐진 텍사스의 평원",
+      en: "Vast Texas plains stretching under a huge sky at golden hour",
+    },
     vibe: {
       ko: "크고 자부심 강한 땅, 실용과 환대가 공존하는 곳",
       en: "A big, proud state where practicality meets hospitality.",
@@ -190,6 +208,11 @@ export const US_STATE_PROFILES: Record<string, StateProfile> = {
 
   NY: {
     state: "NY",
+    image: "/img/states/ny.webp",
+    imageAlt: {
+      ko: "해질 녘 강 건너로 보이는 뉴욕의 고층 빌딩 스카이라인",
+      en: "New York's high-rise skyline across the water at dusk",
+    },
     vibe: {
       ko: "세계가 모이는 무대, 속도와 야망의 도시",
       en: "A stage for the whole world — a city of speed and ambition.",
@@ -243,6 +266,11 @@ export const US_STATE_PROFILES: Record<string, StateProfile> = {
 
   GA: {
     state: "GA",
+    image: "/img/states/ga.webp",
+    imageAlt: {
+      ko: "나무가 늘어선 남부의 거리와 멀리 보이는 도시 스카이라인",
+      en: "Tree-lined Southern streets with a city skyline in the distance",
+    },
     vibe: {
       ko: "남부의 따뜻한 환대와 빠르게 크는 도시의 활력",
       en: "Warm Southern hospitality meets fast-rising city energy.",
@@ -358,6 +386,8 @@ export type LocalizedStateProfile = {
   tags: string[];
   cities: LocalizedStateCity[];
   landmarks: LocalizedStateLandmark[];
+  image?: string;
+  imageAlt?: string;
 };
 
 /** 로케일에 맞춰 StateProfile 을 평탄화 (ko -> 한글, 그 외 -> en 폴백). */
@@ -385,5 +415,7 @@ export function localizeStateProfile(
       name: pick(locale, l.name),
       kind: l.kind,
     })),
+    image: p.image,
+    imageAlt: p.imageAlt ? pick(locale, p.imageAlt) : undefined,
   };
 }

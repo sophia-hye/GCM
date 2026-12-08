@@ -797,6 +797,18 @@ export function UsSchoolsMap({ schools }: { schools: LocalizedUSSchool[] }) {
               {view === "profile" ? (
                 profile ? (
                   <div className="mt-7">
+                    {profile.image ? (
+                      <div className="relative mb-6 aspect-[16/9] w-full overflow-hidden rounded-2xl border border-line">
+                        <Image
+                          src={profile.image}
+                          alt={profile.imageAlt ?? stateName(profile.state)}
+                          fill
+                          sizes="(max-width: 1024px) 100vw, 520px"
+                          className="object-cover"
+                        />
+                        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/35 to-transparent" />
+                      </div>
+                    ) : null}
                     <p className="font-accent text-xl italic leading-relaxed text-ink sm:text-2xl">
                       {profile.vibe}
                     </p>
