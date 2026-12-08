@@ -402,9 +402,9 @@ export function SupportersContent() {
           <p className="font-display text-xs font-bold uppercase tracking-[0.22em] text-court-bright drop-shadow">
             GCM 엘리트 육성 · 서포터즈 · 보육원 장학재단 연계
           </p>
-          <h2 className="mt-5 break-keep font-display text-2xl font-bold leading-tight text-white drop-shadow-sm sm:text-4xl">
-            유소년 선수들의 내일과 미래를 함께 만들어 갈
-            <br className="hidden sm:block" /> 가장 따뜻한 어른이 되어주세요
+          <h2 className="mt-5 break-keep font-display text-[1.05rem] font-bold leading-snug text-white drop-shadow-sm sm:text-3xl">
+            유소년 선수의 내일과 미래를 함께 만들어 가는
+            <br /> 가장 따뜻한 어른이 되어주세요
           </h2>
           <p className="mx-auto mt-6 max-w-2xl break-keep leading-relaxed text-white/90 drop-shadow-sm">
             오늘 우리가 건넨 진심 어린 응원은 훗날 세상을 더 크게 품는 훌륭한 차세대 &ldquo;진짜 어른&rdquo;으로
