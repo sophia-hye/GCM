@@ -133,6 +133,123 @@ export async function EliteProgram() {
     },
   ];
 
+  const philosophyHeadline: I18nText = {
+    ko: "자녀의 현재 실력만으로 미래의 가능성을 결정하지 않습니다.",
+    en: "A child's current level doesn't decide their future.",
+    zh: "我们不以孩子当下的实力，决定其未来的可能性。",
+    ja: "子どもの今の実力だけで、未来の可能性を決めつけません。",
+    it: "Il livello attuale di un figlio non decide il suo futuro.",
+    fr: "Le niveau actuel d'un enfant ne décide pas de son avenir.",
+    es: "El nivel actual de un hijo no decide su futuro.",
+  };
+
+  const philosophyIntro: I18nText = {
+    ko: "GCM Junior Elite Program은 단순히 테니스 실력을 향상시키는 훈련에 그치지 않습니다. 자녀의 성장 단계와 목표에 맞춰 경기력, 대회 경험, 학업, 영어, 국제 경험을 함께 살피고 다음 기회를 준비합니다.",
+    en: "The GCM Junior Elite Program is more than training that improves tennis. Matched to your child's stage of growth and goals, we look after performance, tournament experience, academics, English, and international exposure together — and prepare for the next opportunity.",
+    zh: "GCM Junior Elite Program 不只是提升网球实力的训练。我们依据孩子的成长阶段与目标，统筹竞技水平、赛事经验、学业、英语与国际经历，为下一个机会做准备。",
+    ja: "GCM Junior Elite Programは、単にテニスの実力を高める訓練にとどまりません。子どもの成長段階と目標に合わせて、競技力、大会経験、学業、英語、国際経験をともに見据え、次の機会に備えます。",
+    it: "Il GCM Junior Elite Program è più di un allenamento che migliora il tennis. In base alla fase di crescita e agli obiettivi di tuo figlio, curiamo insieme rendimento, esperienza nei tornei, studio, inglese ed esperienza internazionale, preparando l'opportunità successiva.",
+    fr: "Le GCM Junior Elite Program ne se limite pas à améliorer le tennis. Selon l'étape de croissance et les objectifs de votre enfant, nous veillons ensemble sur la performance, l'expérience en tournoi, les études, l'anglais et l'ouverture internationale, et préparons la prochaine occasion.",
+    es: "El GCM Junior Elite Program es más que un entrenamiento para mejorar el tenis. Según la etapa de crecimiento y los objetivos de su hijo, cuidamos juntos el rendimiento, la experiencia en torneos, los estudios, el inglés y la exposición internacional, y preparamos la próxima oportunidad.",
+  };
+
+  const philosophyChecklist: I18nText[] = [
+    {
+      ko: "체계적인 훈련과 경기력 발전",
+      en: "Systematic training and performance growth",
+      zh: "系统化训练与竞技水平提升",
+      ja: "体系的なトレーニングと競技力の向上",
+      it: "Allenamento sistematico e crescita del rendimento",
+      fr: "Entraînement systématique et progression de la performance",
+      es: "Entrenamiento sistemático y mejora del rendimiento",
+    },
+    {
+      ko: "UTR 및 공식 경기 기록 관리",
+      en: "UTR and official match-record management",
+      zh: "UTR 与官方比赛记录管理",
+      ja: "UTR・公式試合記録の管理",
+      it: "Gestione dell'UTR e dei risultati ufficiali",
+      fr: "Gestion de l'UTR et des résultats officiels",
+      es: "Gestión del UTR y los registros oficiales de partidos",
+    },
+    {
+      ko: "국내외 대회 경험과 국제 경쟁력 준비",
+      en: "Domestic and international tournament experience, building global competitiveness",
+      zh: "国内外赛事经验与国际竞争力储备",
+      ja: "国内外の大会経験と国際競争力の準備",
+      it: "Esperienza nei tornei nazionali e internazionali e competitività globale",
+      fr: "Expérience en tournois nationaux et internationaux et compétitivité mondiale",
+      es: "Experiencia en torneos nacionales e internacionales y competitividad global",
+    },
+    {
+      ko: "영어 및 해외 인터뷰 대비",
+      en: "English and overseas interview preparation",
+      zh: "英语及海外面试准备",
+      ja: "英語と海外インタビューへの備え",
+      it: "Inglese e preparazione ai colloqui all'estero",
+      fr: "Anglais et préparation aux entretiens à l'étranger",
+      es: "Inglés y preparación de entrevistas en el extranjero",
+    },
+    {
+      ko: "학업 관리와 미국 대학 진학 준비",
+      en: "Academic management and U.S. university admissions preparation",
+      zh: "学业管理与美国大学升学准备",
+      ja: "学業管理とアメリカ大学進学の準備",
+      it: "Gestione dello studio e preparazione all'ammissione nelle università statunitensi",
+      fr: "Suivi scolaire et préparation à l'admission dans les universités américaines",
+      es: "Gestión académica y preparación para la admisión a universidades de EE. UU.",
+    },
+    {
+      ko: "개인별 성장 목표와 장기적인 진로 방향 설계",
+      en: "Personal growth goals and long-term pathway design",
+      zh: "个人成长目标与长期发展方向规划",
+      ja: "個人別の成長目標と長期的な進路設計",
+      it: "Obiettivi di crescita personali e progettazione del percorso a lungo termine",
+      fr: "Objectifs de croissance personnels et conception d'un parcours à long terme",
+      es: "Objetivos de crecimiento personales y diseño de un itinerario a largo plazo",
+    },
+  ];
+
+  const philosophyPathways: I18nText[] = [
+    {
+      ko: "선수로 성장하고 싶은 자녀에게는 더 높은 무대에 도전할 기회를.",
+      en: "For the child who wants to grow as a player — a chance to challenge a higher stage.",
+      zh: "想成为选手的孩子，拥有挑战更高舞台的机会。",
+      ja: "選手として成長したい子には、より高い舞台に挑戦する機会を。",
+      it: "Al figlio che vuole crescere come atleta, l'occasione di sfidare un palcoscenico più alto.",
+      fr: "À l'enfant qui veut grandir comme joueur, l'occasion de viser une scène plus élevée.",
+      es: "Al hijo que quiere crecer como jugador, la oportunidad de aspirar a un escenario mayor.",
+    },
+    {
+      ko: "미국 대학 진학을 목표로 하는 자녀에게는 구체적인 준비 경로를.",
+      en: "For the child aiming for a U.S. university — a concrete path of preparation.",
+      zh: "以升入美国大学为目标的孩子，拥有具体的准备路径。",
+      ja: "アメリカの大学進学を目指す子には、具体的な準備の道筋を。",
+      it: "Al figlio che punta a un'università statunitense, un percorso di preparazione concreto.",
+      fr: "À l'enfant qui vise une université américaine, un parcours de préparation concret.",
+      es: "Al hijo que aspira a una universidad de EE. UU., una ruta de preparación concreta.",
+    },
+    {
+      ko: "테니스를 넘어 새로운 분야로 나아갈 자녀에게는 다양한 가능성을 탐색할 수 있는 경험을.",
+      en: "For the child who will move beyond tennis into a new field — experiences to explore many possibilities.",
+      zh: "将超越网球、走向新领域的孩子，拥有探索多元可能的经历。",
+      ja: "テニスを超えて新しい分野へ進む子には、多様な可能性を探れる経験を。",
+      it: "Al figlio che andrà oltre il tennis verso un nuovo campo, esperienze per esplorare molte possibilità.",
+      fr: "À l'enfant qui ira au-delà du tennis vers un nouveau domaine, des expériences pour explorer de multiples possibilités.",
+      es: "Al hijo que irá más allá del tenis hacia un nuevo campo, experiencias para explorar múltiples posibilidades.",
+    },
+  ];
+
+  const philosophyClosing: I18nText = {
+    ko: "GCM은 자녀의 현재뿐 아니라 다음 가능성까지 함께 고민합니다.",
+    en: "GCM considers not only your child's present, but the next possibility — together with you.",
+    zh: "GCM 不只关注孩子的当下，更与您一同思考下一种可能。",
+    ja: "GCMは子どもの今だけでなく、次の可能性までともに考えます。",
+    it: "GCM non considera solo il presente di tuo figlio, ma anche la possibilità successiva — insieme a te.",
+    fr: "GCM ne considère pas seulement le présent de votre enfant, mais aussi la possibilité suivante — avec vous.",
+    es: "GCM no solo considera el presente de su hijo, sino también la siguiente posibilidad — junto a usted.",
+  };
+
   return (
     <>
       {/* HERO */}
@@ -218,6 +335,45 @@ export async function EliteProgram() {
             </span>
           </div>
         </Link>
+      </Section>
+
+      {/* ELITE PROGRAM 철학 — 동계훈련 배너와 트레이닝 모듈 사이 */}
+      <Section tone="muted">
+        <div className="max-w-3xl">
+          <p className="font-display text-xs font-bold uppercase tracking-[0.25em] text-court-bright">
+            GCM Junior Elite Program
+          </p>
+          <h2 className="mt-4 break-keep font-display text-2xl font-bold leading-snug text-ink sm:text-3xl">
+            {t(philosophyHeadline)}
+          </h2>
+          <p className="mt-6 break-keep text-[15px] leading-relaxed text-muted sm:text-base">
+            {t(philosophyIntro)}
+          </p>
+        </div>
+
+        <ul className="mt-10 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+          {philosophyChecklist.map((c, i) => (
+            <li
+              key={i}
+              className="flex gap-2.5 break-keep text-[15px] leading-relaxed text-ink/90"
+            >
+              <span className="mt-0.5 shrink-0 font-bold text-court">✓</span>
+              <span>{t(c)}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-10 max-w-3xl space-y-3 border-l-2 border-court pl-5">
+          {philosophyPathways.map((p, i) => (
+            <p key={i} className="break-keep text-[15px] leading-relaxed text-ink sm:text-base">
+              {t(p)}
+            </p>
+          ))}
+        </div>
+
+        <p className="mt-8 max-w-3xl break-keep font-display text-lg font-bold leading-relaxed text-ink">
+          {t(philosophyClosing)}
+        </p>
       </Section>
 
       {/* 7 TRAINING MODULES */}
