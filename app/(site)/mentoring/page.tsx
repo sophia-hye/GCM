@@ -9,8 +9,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   return pageMetadata({
     title: pick(locale, {
-      ko: "멘토링 스토리 — 한 선수의 미래를 함께 설계하는 일 | GCM 테니스 아카데미",
-      en: "Mentoring Story — Designing a Player's Future Together | GCM Tennis Academy",
+      ko: "멘토 스토리 — 한 선수의 미래를 함께 설계하는 일 | GCM 테니스 아카데미",
+      en: "Mentor Story — Designing a Player's Future Together | GCM Tennis Academy",
       zh: "导师故事 — 与您一同设计一位球员的未来 | GCM 网球学院",
       ja: "メンタリングストーリー — 一人の選手の未来を共に設計する | GCM テニスアカデミー",
       it: "Storia di mentoring — Progettare insieme il futuro di un giocatore | GCM Tennis Academy",
@@ -36,8 +36,8 @@ export default async function MentoringPage() {
     <div className="pt-16">
       <PageJsonLd
         name={pick(locale, {
-          ko: "멘토링 스토리",
-          en: "Mentoring Story",
+          ko: "멘토 스토리",
+          en: "Mentor Story",
           zh: "导师故事",
           ja: "メンタリングストーリー",
           it: "Storia di mentoring",
