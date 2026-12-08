@@ -75,6 +75,40 @@ export async function GlobalCareerTrack() {
 
   return (
     <Section id="global-career-track" tone="muted">
+      <div className="relative mb-12 overflow-hidden rounded-2xl bg-court-gradient px-8 py-16 text-center text-white sm:py-24">
+        {/* 새벽 산 능선 너머를 바라보며 코트에 선 주니어 선수 — '한계를 넘어' 배경 */}
+        <Image
+          src="/img/beyond-limits.webp"
+          alt="새벽 산 능선 너머 일출을 바라보며 클레이 코트에 선 주니어 테니스 선수"
+          fill
+          priority
+          sizes="(max-width: 1024px) 100vw, 960px"
+          className="pointer-events-none select-none object-cover object-center"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/60 via-black/45 to-black/70"
+        />
+        <div className="relative">
+          <p className="font-display text-3xl font-extrabold leading-tight tracking-tight drop-shadow-sm sm:text-4xl">
+            BEYOND TENNIS.
+            <br />
+            BEYOND LIMITS.
+          </p>
+          <p className="mx-auto mt-5 max-w-xl break-keep text-base leading-relaxed text-white/90 drop-shadow-sm">
+            {pick(locale, {
+              ko: "테니스 그 이상의 가능성. 한계를 넘어선 한 선수의 미래.",
+              en: "Possibility beyond tennis. The future of an athlete beyond limits.",
+              zh: "超越网球的可能，突破极限的选手未来。",
+              ja: "テニスを超える可能性。限界を越えた一人の選手の未来。",
+              it: "Possibilità oltre il tennis. Il futuro di un atleta oltre i limiti.",
+              fr: "Des possibilités au-delà du tennis. L'avenir d'un athlète au-delà des limites.",
+              es: "Posibilidades más allá del tenis. El futuro de un atleta más allá de los límites.",
+            })}
+          </p>
+        </div>
+      </div>
+
       <SectionHeading
         eyebrow="Global Career Track"
         title={pick(locale, {
@@ -144,39 +178,6 @@ export async function GlobalCareerTrack() {
             es: "Explora el Global Career Track",
           })}
         </Button>
-      </div>
-
-      <div className="relative mt-12 overflow-hidden rounded-2xl bg-court-gradient px-8 py-16 text-center text-white sm:py-24">
-        {/* 새벽 산 능선 너머를 바라보며 코트에 선 주니어 선수 — '한계를 넘어' 배경 */}
-        <Image
-          src="/img/beyond-limits.webp"
-          alt="새벽 산 능선 너머 일출을 바라보며 클레이 코트에 선 주니어 테니스 선수"
-          fill
-          sizes="(max-width: 1024px) 100vw, 960px"
-          className="pointer-events-none select-none object-cover object-center"
-        />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/60 via-black/45 to-black/70"
-        />
-        <div className="relative">
-          <p className="font-display text-3xl font-extrabold leading-tight tracking-tight drop-shadow-sm sm:text-4xl">
-            BEYOND TENNIS.
-            <br />
-            BEYOND LIMITS.
-          </p>
-          <p className="mx-auto mt-5 max-w-xl break-keep text-base leading-relaxed text-white/90 drop-shadow-sm">
-            {pick(locale, {
-              ko: "테니스 그 이상의 가능성. 한계를 넘어선 한 선수의 미래.",
-              en: "Possibility beyond tennis. The future of an athlete beyond limits.",
-              zh: "超越网球的可能，突破极限的选手未来。",
-              ja: "テニスを超える可能性。限界を越えた一人の選手の未来。",
-              it: "Possibilità oltre il tennis. Il futuro di un atleta oltre i limiti.",
-              fr: "Des possibilités au-delà du tennis. L'avenir d'un athlète au-delà des limites.",
-              es: "Posibilidades más allá del tenis. El futuro de un atleta más allá de los límites.",
-            })}
-          </p>
-        </div>
       </div>
     </Section>
   );
