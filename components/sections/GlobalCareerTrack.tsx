@@ -1,7 +1,38 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 import { Section, SectionHeading, Button } from "@/components/ui";
 import { getLocale } from "@/lib/i18n";
 import { pick } from "@/lib/i18n-pick";
+
+/** 트랙 카드 아이콘 — court 배경 위 흰색 라인 아이콘 */
+const TRACK_ICONS: Record<string, ReactNode> = {
+  trophy: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6" aria-hidden>
+      <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+      <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+      <path d="M4 22h16" />
+      <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+      <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+      <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+    </svg>
+  ),
+  cap: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6" aria-hidden>
+      <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
+      <path d="M22 10v6" />
+      <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+    </svg>
+  ),
+  doc: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6" aria-hidden>
+      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+      <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+      <path d="M10 9H8" />
+      <path d="M16 13H8" />
+      <path d="M16 17H8" />
+    </svg>
+  ),
+};
 
 /**
  * GCM만의 경쟁력 — 교육철학을 'GLOBAL CAREER TRACK'으로 제시하고
@@ -10,65 +41,98 @@ import { pick } from "@/lib/i18n-pick";
 export async function GlobalCareerTrack() {
   const locale = await getLocale();
 
-  const paths = [
+  const tracks = [
     {
-      label: pick(locale, {
-        ko: "선수의 길",
-        en: "The player's path",
-        zh: "选手之路",
-        ja: "選手の道",
-        it: "La via dell'atleta",
-        fr: "La voie du joueur",
-        es: "El camino del jugador",
+      icon: "trophy",
+      num: "①",
+      title: pick(locale, {
+        ko: "프로 도전 루트",
+        en: "The pro route",
+        zh: "职业挑战路线",
+        ja: "プロ挑戦ルート",
+        it: "Percorso pro",
+        fr: "Voie professionnelle",
+        es: "Vía profesional",
       }),
       desc: pick(locale, {
-        ko: "더 높은 무대에 도전할 기회",
-        en: "A chance to challenge a higher stage",
-        zh: "挑战更高舞台的机会",
-        ja: "より高い舞台に挑戦する機会",
-        it: "L'occasione di sfidare un palcoscenico più alto",
-        fr: "L'occasion de viser une scène plus élevée",
-        es: "La oportunidad de aspirar a un escenario mayor",
+        ko: "국제 대회 랭킹 상승 후 프로 데뷔.",
+        en: "Climb the international rankings, then turn pro.",
+        zh: "提升国际赛事排名后转入职业。",
+        ja: "国際大会でのランキング上昇を経てプロデビュー。",
+        it: "Scala le classifiche internazionali e passa al professionismo.",
+        fr: "Grimper au classement international, puis passer pro.",
+        es: "Escalar el ranking internacional y debutar como profesional.",
+      }),
+      tagline: pick(locale, {
+        ko: "20살 시점 경쟁력 판단 후 대안 전환",
+        en: "Reassess at 20, with an alternative ready",
+        zh: "20岁时评估竞争力，备好替代方案",
+        ja: "20歳時点で競争力を見極め、代替案へ転換",
+        it: "Verifica a 20 anni, con un'alternativa pronta",
+        fr: "Bilan à 20 ans, avec une alternative prête",
+        es: "Evaluación a los 20 años, con una alternativa lista",
       }),
     },
     {
-      label: pick(locale, {
+      icon: "cap",
+      num: "②",
+      title: pick(locale, {
         ko: "미국 대학 진학",
-        en: "U.S. university admissions",
-        zh: "升入美国大学",
+        en: "U.S. university admission",
+        zh: "美国大学升学",
         ja: "アメリカの大学進学",
-        it: "Ammissione alle università statunitensi",
-        fr: "Admission dans les universités américaines",
-        es: "Admisión a universidades de EE. UU.",
+        it: "Ammissione all'università USA",
+        fr: "Admission en université américaine",
+        es: "Admisión a universidad de EE. UU.",
       }),
       desc: pick(locale, {
-        ko: "구체적인 준비 경로",
-        en: "A concrete path of preparation",
-        zh: "具体可行的准备路径",
-        ja: "具体的な準備の道筋",
-        it: "Un percorso di preparazione concreto",
-        fr: "Un parcours de préparation concret",
-        es: "Una ruta de preparación concreta",
+        ko: "NCAA·NJCAA 장학금 기반 학업 병행.",
+        en: "Study while competing on an NCAA·NJCAA scholarship.",
+        zh: "以 NCAA·NJCAA 奖学金为基础，学训并行。",
+        ja: "NCAA・NJCAA 奨学金をもとに学業と両立。",
+        it: "Studio e sport con una borsa NCAA·NJCAA.",
+        fr: "Études et sport avec une bourse NCAA·NJCAA.",
+        es: "Estudios y deporte con una beca NCAA·NJCAA.",
+      }),
+      tagline: pick(locale, {
+        ko: "전액 장학금·체계적 훈련·글로벌 인맥",
+        en: "Full scholarship · structured training · global network",
+        zh: "全额奖学金·系统训练·全球人脉",
+        ja: "全額奨学金・体系的な訓練・グローバル人脈",
+        it: "Borsa totale · allenamento strutturato · rete globale",
+        fr: "Bourse complète · entraînement structuré · réseau mondial",
+        es: "Beca completa · entrenamiento estructurado · red global",
       }),
     },
     {
-      label: pick(locale, {
-        ko: "새로운 전문 분야",
-        en: "A new professional field",
-        zh: "全新的专业领域",
-        ja: "新しい専門分野",
-        it: "Un nuovo campo professionale",
-        fr: "Un nouveau domaine professionnel",
-        es: "Un nuevo campo profesional",
+      icon: "doc",
+      num: "③",
+      title: pick(locale, {
+        ko: "단순 진학 루트",
+        en: "The academic route",
+        zh: "纯升学路线",
+        ja: "一般進学ルート",
+        it: "Percorso accademico",
+        fr: "Voie académique",
+        es: "Vía académica",
       }),
       desc: pick(locale, {
-        ko: "테니스 경험을 활용할 다양한 가능성",
-        en: "Many ways to draw on a tennis background",
-        zh: "善用网球经历的多元可能",
-        ja: "テニスの経験を活かす多様な可能性",
-        it: "Molti modi di valorizzare l'esperienza del tennis",
-        fr: "De multiples façons de valoriser l'expérience du tennis",
-        es: "Múltiples formas de aprovechar la experiencia del tenis",
+        ko: "활동·경험 포트폴리오로 입시 경쟁력 강화.",
+        en: "Strengthen admissions with an activity and experience portfolio.",
+        zh: "以活动与经历作品集增强升学竞争力。",
+        ja: "活動・経験のポートフォリオで入試力を強化。",
+        it: "Rafforza l'ammissione con un portfolio di attività ed esperienze.",
+        fr: "Renforcer l'admission avec un portfolio d'activités et d'expériences.",
+        es: "Fortalecer la admisión con un portafolio de actividades y experiencias.",
+      }),
+      tagline: pick(locale, {
+        ko: "선수가 아니어도 차별화된 합격 스토리",
+        en: "A standout admissions story — no pro career required",
+        zh: "即使不走职业，也有差异化的录取故事",
+        ja: "選手でなくても差別化された合格ストーリー",
+        it: "Una storia di ammissione distintiva, anche senza carriera agonistica",
+        fr: "Un dossier d'admission qui se distingue, même sans carrière pro",
+        es: "Una historia de admisión diferenciada, aunque no seas jugador",
       }),
     },
   ];
@@ -157,16 +221,28 @@ export async function GlobalCareerTrack() {
       </div>
 
       <div className="mt-10 grid gap-5 sm:grid-cols-3">
-        {paths.map((p, i) => (
-          <div key={p.label} className="rounded-2xl border border-line bg-base p-6">
-            <span className="font-display text-sm font-bold text-court">0{i + 1}</span>
-            <p className="mt-3 font-semibold text-ink">{p.label}</p>
-            <p className="mt-1.5 text-sm leading-relaxed text-muted">{p.desc}</p>
+        {tracks.map((t) => (
+          <div
+            key={t.num}
+            className="flex flex-col rounded-2xl border border-line bg-base p-6"
+          >
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-court text-white">
+              {TRACK_ICONS[t.icon]}
+            </div>
+            <p className="mt-4 font-display text-base font-bold text-ink">
+              <span className="text-court">{t.num}</span> {t.title}
+            </p>
+            <p className="mt-2 flex-1 break-keep text-sm leading-relaxed text-muted">
+              {t.desc}
+            </p>
+            <p className="mt-4 break-keep border-t border-line pt-3 text-sm font-bold text-court">
+              {t.tagline}
+            </p>
           </div>
         ))}
       </div>
 
-      <div className="mt-10">
+      <div className="mt-10 flex flex-wrap gap-3">
         <Button href="/global-career-track" variant="court">
           {pick(locale, {
             ko: "GLOBAL CAREER TRACK 자세히 보기",
@@ -176,6 +252,17 @@ export async function GlobalCareerTrack() {
             it: "Scopri il Global Career Track",
             fr: "Découvrir le Global Career Track",
             es: "Explora el Global Career Track",
+          })}
+        </Button>
+        <Button href="/mentoring" variant="outline">
+          {pick(locale, {
+            ko: "오희진 선수 성장기",
+            en: "Oh Hee-jin's growth story",
+            zh: "吴熙珍成长记",
+            ja: "オ・ヒジン選手の成長記",
+            it: "La crescita di Oh Hee-jin",
+            fr: "Le parcours d'Oh Hee-jin",
+            es: "El crecimiento de Oh Hee-jin",
           })}
         </Button>
       </div>
