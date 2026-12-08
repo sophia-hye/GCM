@@ -254,15 +254,15 @@ export async function GlobalCareerTrack() {
             es: "Explora el Global Career Track",
           })}
         </Button>
-        <Button href="/mentoring" variant="outline">
+        <Button href="/mentoring" variant="court">
           {pick(locale, {
-            ko: "오희진 선수 성장기",
-            en: "Oh Hee-jin's growth story",
-            zh: "吴熙珍成长记",
-            ja: "オ・ヒジン選手の成長記",
-            it: "La crescita di Oh Hee-jin",
-            fr: "Le parcours d'Oh Hee-jin",
-            es: "El crecimiento de Oh Hee-jin",
+            ko: "테니스를 통해 미국에서 제2의 인생이 시작된 GCM 오희진 멘토님 사례 보기",
+            en: "See how tennis began a second life in the U.S. — mentor Oh Hee-jin's story",
+            zh: "看网球如何在美国开启第二人生 — GCM 吴熙珍导师的故事",
+            ja: "テニスを通じてアメリカで第二の人生が始まった GCM オ・ヒジンメンターの事例を見る",
+            it: "Scopri come il tennis ha avviato una seconda vita negli USA: la storia del mentor Oh Hee-jin",
+            fr: "Découvrez comment le tennis a ouvert une seconde vie aux États-Unis : l'histoire du mentor Oh Hee-jin",
+            es: "Descubre cómo el tenis abrió una segunda vida en EE. UU.: la historia del mentor Oh Hee-jin",
           })}
         </Button>
       </div>
