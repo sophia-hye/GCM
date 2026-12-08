@@ -4,7 +4,7 @@ import { getConsultingExtra } from "@/lib/consulting-content";
 import { educationCoaches } from "@/lib/education-coaches";
 import { WTL_TEXT, LEADER_REASONS, LIFE_CHANGES } from "@/lib/why-tennis-content";
 import { KB_TEXT, KIDS_REASONS } from "@/lib/kids-content";
-import { TCV_TEXT, TCV_CORE, TCV_UNIQUE, TCV_TOPCLASS } from "@/lib/tennis-core-values";
+import { TCV_TEXT, TCV_UNIQUE, TCV_TOPCLASS } from "@/lib/tennis-core-values";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import type { Locale } from "@/lib/i18n-pick";
@@ -172,10 +172,12 @@ export const CMS_FIELDS: CmsField[] = [
   { key: "kids.evid.title", section: "Kids", label: "근거 섹션 — 제목", multiline: false, default: KB_TEXT.evidTitle.ko, defaultEn: KB_TEXT.evidTitle.en },
   { key: "kids.evid.lead", section: "Kids", label: "근거 섹션 — 리드", multiline: true, default: KB_TEXT.evidLead.ko, defaultEn: KB_TEXT.evidLead.en },
   ...KIDS_REASONS.flatMap((r, i) => [
-    { key: `kids.reason.${i}.title`, section: "Kids", label: `근거 ${i + 1} — 제목`, multiline: false, default: r.title.ko, defaultEn: r.title.en },
-    { key: `kids.reason.${i}.sub`, section: "Kids", label: `근거 ${i + 1} — 부제`, multiline: false, default: r.sub.ko, defaultEn: r.sub.en },
-    { key: `kids.reason.${i}.source`, section: "Kids", label: `근거 ${i + 1} — 출처`, multiline: false, default: r.source.ko, defaultEn: r.source.en },
-    { key: `kids.reason.${i}.body`, section: "Kids", label: `근거 ${i + 1} — 내용`, multiline: true, default: r.body.ko, defaultEn: r.body.en },
+    { key: `kids.reason.${i}.title`, section: "Kids", label: `항목 ${i + 1} — 제목`, multiline: false, default: r.title.ko, defaultEn: r.title.en },
+    { key: `kids.reason.${i}.sub`, section: "Kids", label: `항목 ${i + 1} — 부제`, multiline: false, default: r.sub.ko, defaultEn: r.sub.en },
+    ...(r.source
+      ? [{ key: `kids.reason.${i}.source`, section: "Kids", label: `항목 ${i + 1} — 출처`, multiline: false, default: r.source.ko, defaultEn: r.source.en }]
+      : []),
+    { key: `kids.reason.${i}.body`, section: "Kids", label: `항목 ${i + 1} — 내용`, multiline: true, default: r.body.ko, defaultEn: r.body.en },
   ]),
   { key: "kids.vip.title", section: "Kids", label: "VIP — 제목", multiline: false, default: KB_TEXT.vipTitle.ko, defaultEn: KB_TEXT.vipTitle.en },
   { key: "kids.vip.desc", section: "Kids", label: "VIP — 설명", multiline: true, default: KB_TEXT.vipDesc.ko, defaultEn: KB_TEXT.vipDesc.en },
@@ -186,13 +188,6 @@ export const CMS_FIELDS: CmsField[] = [
   { key: "tcv.soft.body", section: "Kids", label: "[하단] Soft Skills — 내용", multiline: true, default: TCV_TEXT.softBody.ko, defaultEn: TCV_TEXT.softBody.en },
   { key: "tcv.meta.label", section: "Kids", label: "[하단] Meta-Cognitive — 라벨", multiline: false, default: TCV_TEXT.metaLabel.ko, defaultEn: TCV_TEXT.metaLabel.en },
   { key: "tcv.meta.body", section: "Kids", label: "[하단] Meta-Cognitive — 내용", multiline: true, default: TCV_TEXT.metaBody.ko, defaultEn: TCV_TEXT.metaBody.en },
-  { key: "tcv.core.title", section: "Kids", label: "[하단] 4대 역량 — 제목", multiline: false, default: TCV_TEXT.coreTitle.ko, defaultEn: TCV_TEXT.coreTitle.en },
-  { key: "tcv.core.lead", section: "Kids", label: "[하단] 4대 역량 — 리드", multiline: true, default: TCV_TEXT.coreLead.ko, defaultEn: TCV_TEXT.coreLead.en },
-  ...TCV_CORE.flatMap((c, i) => [
-    { key: `tcv.core.${i}.title`, section: "Kids", label: `[하단] 역량 ${i + 1} — 제목`, multiline: false, default: c.title.ko, defaultEn: c.title.en },
-    { key: `tcv.core.${i}.body`, section: "Kids", label: `[하단] 역량 ${i + 1} — 설명`, multiline: true, default: c.body.ko, defaultEn: c.body.en },
-    { key: `tcv.core.${i}.take`, section: "Kids", label: `[하단] 역량 ${i + 1} — 시사점`, multiline: true, default: c.take.ko, defaultEn: c.take.en },
-  ]),
   { key: "tcv.unique.title", section: "Kids", label: "[하단] 독보성 — 제목", multiline: false, default: TCV_TEXT.uniqueTitle.ko, defaultEn: TCV_TEXT.uniqueTitle.en },
   { key: "tcv.unique.lead", section: "Kids", label: "[하단] 독보성 — 리드", multiline: true, default: TCV_TEXT.uniqueLead.ko, defaultEn: TCV_TEXT.uniqueLead.en },
   ...TCV_UNIQUE.flatMap((u, i) => [

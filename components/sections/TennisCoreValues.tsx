@@ -3,7 +3,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { getLocale } from "@/lib/i18n";
 import { pick } from "@/lib/i18n-pick";
 import { getContentMap, cmsText } from "@/lib/cms";
-import { TCV_TEXT, TCV_CORE, TCV_UNIQUE, TCV_TOPCLASS, type Bi } from "@/lib/tennis-core-values";
+import { TCV_TEXT, TCV_UNIQUE, TCV_TOPCLASS, type Bi } from "@/lib/tennis-core-values";
 
 export async function TennisCoreValues() {
   const locale = await getLocale();
@@ -105,31 +105,6 @@ export async function TennisCoreValues() {
           </Reveal>
         </Container>
       </section>
-
-      {/* 4대 핵심 역량 */}
-      <Section>
-        <SectionHeading
-          eyebrow="Core Competencies"
-          title={cx("tcv.core.title", TCV_TEXT.coreTitle)}
-          lead={cx("tcv.core.lead", TCV_TEXT.coreLead)}
-          wideLead
-        />
-        <div className="mt-14 grid gap-x-10 gap-y-12 md:grid-cols-2">
-          {TCV_CORE.map((c, i) => (
-            <Reveal key={c.n} className="border-t border-line pt-6">
-              <div className="flex items-center gap-3">
-                <span className="font-display text-sm font-semibold tabular-nums text-muted">{c.n}</span>
-                <span className="text-xs font-semibold uppercase tracking-[0.18em] text-court-bright">{c.label}</span>
-              </div>
-              <h3 className="mt-3 break-keep font-display text-2xl font-bold">{cx(`tcv.core.${i}.title`, c.title)}</h3>
-              <p className="mt-3 break-keep text-sm leading-relaxed text-muted">{cx(`tcv.core.${i}.body`, c.body)}</p>
-              <p className="mt-4 border-l-2 border-court pl-4 break-keep text-sm font-medium leading-relaxed text-ink/90">
-                {cx(`tcv.core.${i}.take`, c.take)}
-              </p>
-            </Reveal>
-          ))}
-        </div>
-      </Section>
 
       {/* 독보적 강점 */}
       <Section tone="muted">

@@ -96,9 +96,7 @@ export async function KidsBenefits() {
             <Reveal
               key={i}
               delay={i * 60}
-              className={`rounded-2xl border border-line bg-card/40 p-6 ${
-                i === KIDS_REASONS.length - 1 ? "md:col-span-2" : ""
-              }`}
+              className="rounded-2xl border border-line bg-card/40 p-6"
             >
               <div className="flex items-start gap-4">
                 <span className="font-display text-lg font-black tabular-nums text-court/40">
@@ -110,9 +108,11 @@ export async function KidsBenefits() {
                 </div>
               </div>
               <p className="mt-4 break-keep text-sm leading-relaxed text-ink/85">{cx(`kids.reason.${i}.body`, r.body)}</p>
-              <p className="mt-4 inline-block rounded-full border border-line px-3 py-1 text-xs text-muted">
-                {pick(locale, { ko: "근거", en: "Evidence", zh: "依据", ja: "根拠", it: "Evidenza", fr: "Preuve", es: "Evidencia" })} · {cx(`kids.reason.${i}.source`, r.source)}
-              </p>
+              {r.source ? (
+                <p className="mt-4 inline-block rounded-full border border-line px-3 py-1 text-xs text-muted">
+                  {cx(`kids.reason.${i}.source`, r.source)}
+                </p>
+              ) : null}
             </Reveal>
           ))}
         </div>
