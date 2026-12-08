@@ -6,6 +6,7 @@
 
 import { toLocale, type Locale } from "@/lib/i18n-pick";
 import { EXTRA_SCHOOLS } from "@/lib/us-schools-extra";
+import { SCHOOL_COORDS } from "@/lib/us-state-profiles";
 
 export type USSchool = {
   slug: string;
@@ -39,6 +40,9 @@ export type USSchool = {
 export type LocalizedUSSchool = Omit<USSchool, "summaryKo" | "summaryEn" | "nameKo"> & {
   name: string;
   summary: string;
+  /** 대표 대학 좌표(lib/us-state-profiles.ts SCHOOL_COORDS). 없으면 undefined */
+  lat?: number;
+  lng?: number;
 };
 
 /** 로케일에 맞춰 USSchool 필드를 평탄화. ko -> 한글, 그 외 -> en 폴백(ko 최종 폴백). */
@@ -47,6 +51,7 @@ export function localizeSchool(s: USSchool, loc: boolean | Locale): LocalizedUSS
   const name = locale === "ko" ? s.nameKo ?? s.name : s.name;
   const summary =
     locale === "ko" ? s.summaryKo || s.summaryEn : s.summaryEn || s.summaryKo || "";
+  const coord = SCHOOL_COORDS[s.slug];
   return {
     slug: s.slug,
     name,
@@ -60,6 +65,8 @@ export function localizeSchool(s: USSchool, loc: boolean | Locale): LocalizedUSS
     note: s.note,
     gcmAlumni: s.gcmAlumni,
     usNewsRank: s.usNewsRank,
+    lat: coord?.lat,
+    lng: coord?.lng,
   };
 }
 
