@@ -2,6 +2,7 @@ import { pageMetadata } from "@/lib/page-metadata";
 import { PageJsonLd } from "@/components/PageJsonLd";
 import { ConsultingBanner } from "@/components/sections/ConsultingBanner";
 import { ConsultingIntro } from "@/components/sections/ConsultingIntro";
+import { ConsultingColleges } from "@/components/sections/consulting/ConsultingColleges";
 import { ConsultingExtras } from "@/components/sections/consulting/ConsultingExtras";
 import { ConsultationForm } from "@/components/ConsultationForm";
 import { Section, SectionHeading } from "@/components/ui";
@@ -53,6 +54,7 @@ export default async function ConsultingPage() {
       />
       <ConsultingBanner />
       <ConsultingIntro />
+      <ConsultingColleges />
       <ConsultingExtras />
       <Section id="consultation">
         <SectionHeading
