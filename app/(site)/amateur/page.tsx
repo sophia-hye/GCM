@@ -27,7 +27,7 @@ export async function generateMetadata(): Promise<import("next").Metadata> {
       fr: "Une classe pour adultes ayant déjà les bases : assimilez la tactique grâce à 3 heures d'entraînement intensif par jour avec des coachs-joueurs en activité.",
       es: "Una clase para adultos que ya tienen la base: asimila la táctica con 3 horas al día de entrenamiento de alta intensidad con entrenadores-jugadores en activo.",
     }),
-    path: "/recreational",
+    path: "/amateur",
   });
 }
 
@@ -45,7 +45,7 @@ export default async function RecreationalPage() {
           fr: "Classe tactique adultes",
           es: "Clase táctica adultos",
         })}
-        path="/recreational"
+        path="/amateur"
       />
       <TacticalTraining />
       <AmateurLifestyle />
