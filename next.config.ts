@@ -43,6 +43,8 @@ const nextConfig: NextConfig = {
       { source: "/why-tennis", destination: "/recreational", permanent: true },
       // Kids Curriculum 페이지 폐지 → Kids 페이지로 통합(구 URL 보존, 커리큘럼 섹션 앵커로)
       { source: "/kids-curriculum", destination: "/kids#curriculum", permanent: true },
+      // 트레이닝 시스템 페이지 폐지 → 엘리트 프로그램으로 통합(커리큘럼·Total Care·진로 트랙 이전)
+      { source: "/training", destination: "/elite-program", permanent: true },
     ];
   },
 };

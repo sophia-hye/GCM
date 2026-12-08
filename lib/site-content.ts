@@ -374,11 +374,11 @@ const enSiteGuide = [
   },
   {
     no: "06",
-    label: "Training",
-    href: "/training",
-    title: "Training System",
-    desc: "On a cross-border network spanning Italy, the USA and Shanghai — a 6-step system integrating technique, physical and mental.",
-    items: ["6-step development system", "Total Care System", "Pro · college dual pathway"],
+    label: "Elite",
+    href: "/elite-program",
+    title: "Elite · Training System",
+    desc: "Seven specialist training blocks reverse-engineered from real matches, plus a 6-step development system, Total Care and pro/college pathway design.",
+    items: ["7 specialist training blocks", "6-step development · Total Care", "Pro · college dual pathway"],
   },
   {
     no: "07",

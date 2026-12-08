@@ -65,7 +65,6 @@ export const nav = [
   {
     label: "Tennis",
     items: [
-      { label: "Training System", href: "/training" },
       { label: "Elite Program", href: "/elite-program" },
       { label: "Winter Training", href: "/elite-program/winter-training" },
       { label: "Kids", href: "/kids" },
@@ -158,11 +157,11 @@ export const siteGuide = [
   },
   {
     no: "06",
-    label: "Training",
-    href: "/training",
-    title: "트레이닝 시스템",
-    desc: "이탈리아 · 미국 · 상하이 등 국경을 넘는 네트워크 위에서, 기술 · 피지컬 · 멘탈을 통합한 6단계 발달 시스템.",
-    items: ["6단계 발달 시스템", "Total Care System", "프로 · 대학 두 갈래 진로"],
+    label: "Elite",
+    href: "/elite-program",
+    title: "엘리트 · 트레이닝 시스템",
+    desc: "실전에서 역산한 7가지 전문 트레이닝에, 6단계 발달 시스템과 Total Care · 프로/대학 진로 설계까지 통합했습니다.",
+    items: ["7가지 전문 트레이닝 블록", "6단계 발달 · Total Care", "프로 · 대학 두 갈래 진로"],
   },
   {
     no: "07",

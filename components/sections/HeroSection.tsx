@@ -67,7 +67,7 @@ export function HeroSection({ koSlides }: { koSlides?: Slide[] }) {
             <Button href="/consulting" variant="lime">
               {ui.ctaConsult}
             </Button>
-            <Button href="/training" variant="outline-light">
+            <Button href="/elite-program" variant="outline-light">
               {ui.ctaPrograms}
             </Button>
           </div>

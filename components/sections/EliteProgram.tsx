@@ -3,6 +3,9 @@ import { Link } from "@/components/i18n/Link";
 import { getLocale } from "@/lib/i18n";
 import { pick, type I18nText } from "@/lib/i18n-pick";
 import { eliteModules } from "@/lib/elite-program";
+import { Curriculum } from "@/components/sections/Curriculum";
+import { TotalCare } from "@/components/sections/TotalCare";
+import { SafetyNet } from "@/components/sections/SafetyNet";
 
 export async function EliteProgram() {
   const locale = await getLocale();
@@ -288,6 +291,11 @@ export async function EliteProgram() {
           ))}
         </div>
       </Section>
+
+      {/* 트레이닝 시스템 통합 — 구 /training 페이지에서 이전한 섹션들 */}
+      <Curriculum />
+      <TotalCare />
+      <SafetyNet />
 
       {/* CTA */}
       <Section tone="court">

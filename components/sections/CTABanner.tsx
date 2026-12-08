@@ -22,7 +22,7 @@ export async function CTABanner() {
           <Button href="/consulting" variant="court">
             {ui.ctaConsult}
           </Button>
-          <Button href="/training" variant="link">
+          <Button href="/elite-program" variant="link">
             {ui.ctaPrograms}
           </Button>
         </div>
