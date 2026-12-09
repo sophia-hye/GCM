@@ -4,6 +4,8 @@ import { getLocale } from "@/lib/i18n";
 import { pick, type I18nText } from "@/lib/i18n-pick";
 
 const APPLY_URL = "https://forms.gle/p5kDNcKpsh4j7nV8A";
+/** COV TRAINING 세로(9:16) 유튜브 쇼츠 — 인트로 섹션 안에서 바로 재생. */
+const INTRO_VIDEO_ID = "Sn2v4T53Wl0";
 
 type Bi = I18nText;
 type Cat = { title: Bi; items: Bi[] };
@@ -207,6 +209,7 @@ const UI = {
   applyDesc: { ko: "기존 수강생 재등록 TO가 우선 반영되어 조기 마감될 수 있습니다. 지금 바로 그 깊이를 경험해 보세요.", en: "Returning members' spots are filled first, so openings may close early. Experience the depth for yourself now.", zh: "现有学员的续报名额优先，可能提前满员。现在就亲身体验这份深度吧。", ja: "既存受講生の再登録枠が優先されるため、早期に締め切る場合があります。今すぐその深さを体感してください。", it: "I posti per i rinnovi degli iscritti attuali hanno la priorità, quindi le iscrizioni potrebbero chiudersi presto. Vivi ora questa profondità in prima persona.", fr: "Les places de réinscription des membres actuels sont prioritaires ; les inscriptions peuvent donc fermer tôt. Vivez cette profondeur dès maintenant.", es: "Las plazas de reinscripción de los alumnos actuales tienen prioridad, por lo que la inscripción puede cerrarse pronto. Vive ahora esta profundidad en persona." },
   applyBtn: { ko: "전술반 신청하기", en: "Apply now", zh: "报名战术班", ja: "戦術クラスに申し込む", it: "Iscriviti ora", fr: "S'inscrire", es: "Inscribirse" },
   coachesBtn: { ko: "코치진 보기", en: "Meet the coaches", zh: "查看教练团队", ja: "コーチ陣を見る", it: "Scopri gli allenatori", fr: "Voir les entraîneurs", es: "Ver entrenadores" },
+  videoTitle: { ko: "GCM 전술반 트레이닝 영상", en: "GCM tactical training video", zh: "GCM 战术班训练视频", ja: "GCM 戦術クラスのトレーニング映像", it: "Video dell'allenamento tattico GCM", fr: "Vidéo d'entraînement tactique GCM", es: "Vídeo del entrenamiento táctico de GCM" },
 } satisfies Record<string, Bi>;
 
 export async function TacticalTraining() {
@@ -237,20 +240,32 @@ export async function TacticalTraining() {
         </div>
       </Section>
 
-      {/* 인트로 본문 */}
+      {/* 인트로 본문 + 트레이닝 영상 */}
       <Section tone="muted">
-        <div className="max-w-3xl space-y-5">
-          {INTRO.map((p, i) => (
-            <p key={i} className="break-keep text-base leading-loose text-ink/85">
-              {t(p)}
+        <div className="grid gap-10 lg:grid-cols-[1.6fr_1fr] lg:items-start">
+          <div className="max-w-3xl space-y-5">
+            {INTRO.map((p, i) => (
+              <p key={i} className="break-keep text-base leading-loose text-ink/85">
+                {t(p)}
+              </p>
+            ))}
+            <blockquote className="border-l-4 border-court pl-5 font-display text-lg font-semibold leading-relaxed text-ink">
+              {t(INTRO_QUOTE)}
+            </blockquote>
+            <p className="break-keep text-base font-semibold leading-loose text-ink">
+              {t(INTRO_CLOSE)}
             </p>
-          ))}
-          <blockquote className="border-l-4 border-court pl-5 font-display text-lg font-semibold leading-relaxed text-ink">
-            {t(INTRO_QUOTE)}
-          </blockquote>
-          <p className="break-keep text-base font-semibold leading-loose text-ink">
-            {t(INTRO_CLOSE)}
-          </p>
+          </div>
+          <div className="mx-auto aspect-[9/16] w-full max-w-[300px] overflow-hidden rounded-2xl border border-line bg-black lg:sticky lg:top-24 lg:mx-0">
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${INTRO_VIDEO_ID}?rel=0&playsinline=1`}
+              title={t(UI.videoTitle)}
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+              className="h-full w-full"
+            />
+          </div>
         </div>
       </Section>
 
