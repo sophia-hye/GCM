@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { pageMetadata } from "@/lib/page-metadata";
 import { PageJsonLd } from "@/components/PageJsonLd";
 import { Section, SectionHeading } from "@/components/ui";
@@ -144,7 +145,11 @@ export default async function EnglishCommunicationPage() {
       />
 
       {/* HERO */}
-      <Section tone="court">
+      <Section
+        tone="court"
+        bgImage="/img/winter-camp-hero.webp"
+        bgImageAlt={t({ ko: "해질녘 산 아래 테니스 코트", en: "A tennis court below the mountains at dusk" })}
+      >
         <div className="max-w-4xl">
           <SectionHeading onCourt eyebrow="English & Communication" title={t(HERO_TITLE)} lead={t(HERO_LEAD)} wideLead />
         </div>
@@ -152,7 +157,18 @@ export default async function EnglishCommunicationPage() {
 
       {/* INTRO */}
       <Section tone="muted">
-        <p className="max-w-3xl break-keep text-base leading-loose text-ink/85">{t(INTRO)}</p>
+        <div className="grid gap-10 lg:grid-cols-[1.5fr_1fr] lg:items-center">
+          <p className="break-keep text-base leading-loose text-ink/85">{t(INTRO)}</p>
+          <div className="overflow-hidden rounded-2xl border border-line shadow-sm">
+            <Image
+              src="/img/kids-curriculum-photo.webp"
+              alt={t({ ko: "함께 웃으며 호흡하는 GCM 선수들", en: "GCM players laughing and training together" })}
+              width={1080}
+              height={1350}
+              className="h-full w-full object-cover"
+            />
+          </div>
+        </div>
       </Section>
 
       {/* 01 — 시리즈 맞춤형 */}

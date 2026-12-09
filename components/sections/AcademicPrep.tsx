@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Section, SectionHeading, Button } from "@/components/ui";
 import { Reveal } from "@/components/ui/Reveal";
 import { getLocale } from "@/lib/i18n";
@@ -476,7 +477,11 @@ export async function AcademicPrep() {
   return (
     <>
       {/* HERO */}
-      <Section tone="court">
+      <Section
+        tone="court"
+        bgImage="/img/global-career-track-hero.webp"
+        bgImageAlt={t({ ko: "노을 지는 코트를 향해 걸어가는 선수", en: "A player walking toward a court at sunset" })}
+      >
         <div className="max-w-4xl">
           <span className="mb-5 inline-flex items-center rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-white/90">
             {t(HERO_BADGE)}
@@ -487,12 +492,23 @@ export async function AcademicPrep() {
 
       {/* INTRO */}
       <Section tone="muted">
-        <div className="max-w-3xl space-y-5">
-          {INTRO.map((p, i) => (
-            <p key={i} className="break-keep text-base leading-loose text-ink/85">
-              {t(p)}
-            </p>
-          ))}
+        <div className="grid gap-10 lg:grid-cols-[1.45fr_1fr] lg:items-center">
+          <div className="space-y-5">
+            {INTRO.map((p, i) => (
+              <p key={i} className="break-keep text-base leading-loose text-ink/85">
+                {t(p)}
+              </p>
+            ))}
+          </div>
+          <div className="overflow-hidden rounded-2xl border border-line shadow-sm">
+            <Image
+              src="/img/gcm-story/1.webp"
+              alt={t({ ko: "대회 코트 위의 GCM 선수", en: "A GCM player on the competition court" })}
+              width={880}
+              height={587}
+              className="h-full w-full object-cover"
+            />
+          </div>
         </div>
       </Section>
 
