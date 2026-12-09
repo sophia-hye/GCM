@@ -37,6 +37,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/global-career-track", priority: 0.8, changeFrequency: "monthly" },
     { path: "/consulting", priority: 0.8, changeFrequency: "monthly" },
     { path: "/academic-prep", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/english-communication", priority: 0.7, changeFrequency: "monthly" },
+    { path: "/student-athlete-balance", priority: 0.7, changeFrequency: "monthly" },
     { path: "/scholarship", priority: 0.8, changeFrequency: "monthly" },
     { path: "/supporters", priority: 0.7, changeFrequency: "monthly" },
     { path: "/events/gcm-festival-at-hannam", priority: 0.6, changeFrequency: "monthly" },
