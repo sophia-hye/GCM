@@ -15,8 +15,25 @@ import {
  */
 export async function GET(request: NextRequest) {
   const { origin, searchParams } = request.nextUrl;
-  const fail = (code: string) =>
-    NextResponse.redirect(`${origin}/login?error=${code}`);
+
+  // 모바일(앱) 플로우 여부 — start 라우트가 심은 쿠키(검증된 앱 스킴 딥링크).
+  const mobileRedirect = request.cookies.get("naver_oauth_mobile")?.value;
+
+  const fail = (code: string) => {
+    // 모바일이면 에러도 앱 딥링크로 돌려줘, 앱이 브라우저에 갇히지 않게 한다.
+    if (mobileRedirect) {
+      const deepLink = new URL(mobileRedirect);
+      deepLink.searchParams.set("error", code);
+      const res = new NextResponse(null, {
+        status: 302,
+        headers: { Location: deepLink.toString() },
+      });
+      res.cookies.delete("naver_oauth_state");
+      res.cookies.delete("naver_oauth_mobile");
+      return res;
+    }
+    return NextResponse.redirect(`${origin}/login?error=${code}`);
+  };
 
   if (!isNaverConfigured() || !isAdminConfigured()) {
     return fail("naver_not_configured");
@@ -64,7 +81,7 @@ export async function GET(request: NextRequest) {
     return fail("naver_user");
   }
 
-  // 4) 매직링크 OTP 로 세션 발급
+  // 4) 매직링크 OTP 발급
   const { data: linkData, error: linkErr } = await admin.auth.admin.generateLink({
     type: "magiclink",
     email,
@@ -72,6 +89,24 @@ export async function GET(request: NextRequest) {
   const otp = linkData?.properties?.email_otp;
   if (linkErr || !otp) return fail("naver_session");
 
+  // 4-m) 모바일(앱) 플로우: 웹 쿠키 세션 대신 앱 딥링크로 email+otp 를 돌려준다.
+  //      앱이 스스로 verifyOtp 로 자기 세션(SecureStore)을 만든다.
+  //      (비밀키/service_role 은 서버에만 머물고, otp 는 1회용·단기 유효.)
+  if (mobileRedirect) {
+    const deepLink = new URL(mobileRedirect);
+    deepLink.searchParams.set("email", email);
+    deepLink.searchParams.set("otp", otp);
+    // 커스텀 스킴은 NextResponse.redirect 의 URL 검증을 피하려 수동 302 로 보낸다.
+    const res = new NextResponse(null, {
+      status: 302,
+      headers: { Location: deepLink.toString() },
+    });
+    res.cookies.delete("naver_oauth_state");
+    res.cookies.delete("naver_oauth_mobile");
+    return res;
+  }
+
+  // 5) 웹 플로우: 서버에서 OTP 검증해 쿠키 세션 발급
   const supabase = await createClient();
   const { error: verifyErr } = await supabase.auth.verifyOtp({
     email,
