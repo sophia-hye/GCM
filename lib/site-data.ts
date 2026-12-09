@@ -75,6 +75,7 @@ export const nav = [
     label: "Career Path",
     items: [
       { label: "Consulting", href: "/consulting" },
+      { label: "GCM Academic Prep", href: "/academic-prep" },
       { label: "Scholarship", href: "/scholarship" },
       // TEMP: US College Map 페이지 임시 숨김 — 복구 시 아래 줄 주석 해제 + page.tsx의 notFound() 제거
       // { label: "US College Map", href: "/us-colleges" },
