@@ -130,51 +130,6 @@ export default async function VoicesPage({
             })}
           </p>
         ) : null}
-
-        {voices.length > 0 ? (
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
-            {voices.map((raw) => {
-              const v = localizeVoice(raw, locale);
-              return (
-                <div key={v.id} className="flex flex-col rounded-2xl border border-line bg-card/40 p-6">
-                  <span className="text-xs font-semibold uppercase tracking-[0.2em] text-court-bright">
-                    {relationLabel[v.relation] ?? v.relation}
-                  </span>
-                  {v.title ? <h3 className="mt-3 font-display text-lg font-bold">{v.title}</h3> : null}
-                  <p className="mt-3 flex-1 whitespace-pre-line text-sm leading-relaxed text-ink/90">
-                    {v.body}
-                  </p>
-                  <p className="mt-4 text-sm font-semibold text-muted">— {v.author_name}</p>
-                </div>
-              );
-            })}
-          </div>
-        ) : (
-          <div className="mt-12 rounded-2xl border border-dashed border-line px-6 py-16 text-center text-sm text-muted">
-            {pick(locale, {
-              ko: "아직 공개된 이야기가 없습니다. 첫 이야기를 남겨주세요.",
-              en: "No stories have been published yet. Be the first to share yours.",
-              zh: "目前还没有公开的故事。来分享第一个故事吧。",
-              ja: "まだ公開された声はありません。最初の体験を投稿してください。",
-              it: "Non è ancora stata pubblicata alcuna storia. Sii il primo a condividere la tua.",
-              fr: "Aucune histoire n'a encore été publiée. Soyez le premier à partager la vôtre.",
-              es: "Aún no se ha publicado ninguna historia. Sé el primero en compartir la tuya.",
-            })}
-            <div className="mt-4">
-              <Link href="/testimonial/new" className="font-semibold text-court hover:underline">
-                {pick(locale, {
-                  ko: "이야기 남기기 →",
-                  en: "Share Your Story →",
-                  zh: "分享你的故事 →",
-                  ja: "体験を投稿する →",
-                  it: "Condividi la tua storia →",
-                  fr: "Partagez votre histoire →",
-                  es: "Comparte tu historia →",
-                })}
-              </Link>
-            </div>
-          </div>
-        )}
       </Section>
 
       {/* 후기와 다음 CTA 사이 — GCM 스토리로 유도하는 브랜드 밴드(성장 스토리보드 + 버튼) */}
@@ -193,13 +148,13 @@ export default async function VoicesPage({
             es: "Historias de crecimiento recorridas junto a GCM",
           })}
           lead={pick(locale, {
-            ko: "후기 그 너머 — 한 아이가 선수로, 또 더 넓은 세계로 성장하기까지 GCM이 함께 걸어온 이야기를 만나보세요.",
-            en: "Beyond the reviews — meet the journeys GCM has walked with each child, from player to a wider world.",
-            zh: "评价之外——走近 GCM 陪伴每个孩子从选手走向更广阔世界的成长旅程。",
-            ja: "レビューのその先へ——一人の子どもが選手として、さらに広い世界へ成長するまでGCMが共に歩んだ道のりをご覧ください。",
-            it: "Oltre le recensioni: scopri i percorsi che GCM ha condiviso con ogni ragazzo, dal campo a un mondo più ampio.",
-            fr: "Au-delà des témoignages : découvrez les parcours que GCM a partagés avec chaque enfant, du court à un monde plus vaste.",
-            es: "Más allá de las reseñas: descubre los caminos que GCM ha recorrido con cada niño, del jugador a un mundo más amplio.",
+            ko: "한 아이가 선수로, 또 더 넓은 세계로 성장하기까지 GCM이 함께 걸어온 이야기입니다. 바로 아래에서 선수·학부모의 생생한 후기도 만나보세요.",
+            en: "The journeys GCM has walked with each child — from player to a wider world. Meet the players' and parents' own reviews just below, too.",
+            zh: "这是 GCM 陪伴每个孩子从选手走向更广阔世界的成长旅程。向下滑动，还能看到选手与家长的真实评价。",
+            ja: "一人の子どもが選手として、さらに広い世界へ成長するまでGCMが共に歩んだ道のりです。すぐ下で選手・保護者の生の声もご覧ください。",
+            it: "I percorsi che GCM ha condiviso con ogni ragazzo, dal campo a un mondo più ampio. Qui sotto trovi anche le recensioni di atleti e genitori.",
+            fr: "Les parcours que GCM a partagés avec chaque enfant, du court à un monde plus vaste. Juste en dessous, découvrez aussi les témoignages des joueurs et des parents.",
+            es: "Los caminos que GCM ha recorrido con cada niño, del jugador a un mundo más amplio. Justo debajo, descubre también las reseñas de jugadores y padres.",
           })}
         />
 
@@ -277,6 +232,54 @@ export default async function VoicesPage({
             })}
           </Button>
         </div>
+      </Section>
+
+      {/* 후기 목록 — 성장 스토리 밴드 뒤로 배치 */}
+      <Section>
+        {voices.length > 0 ? (
+          <div className="grid gap-6 md:grid-cols-2">
+            {voices.map((raw) => {
+              const v = localizeVoice(raw, locale);
+              return (
+                <div key={v.id} className="flex flex-col rounded-2xl border border-line bg-card/40 p-6">
+                  <span className="text-xs font-semibold uppercase tracking-[0.2em] text-court-bright">
+                    {relationLabel[v.relation] ?? v.relation}
+                  </span>
+                  {v.title ? <h3 className="mt-3 font-display text-lg font-bold">{v.title}</h3> : null}
+                  <p className="mt-3 flex-1 whitespace-pre-line text-sm leading-relaxed text-ink/90">
+                    {v.body}
+                  </p>
+                  <p className="mt-4 text-sm font-semibold text-muted">— {v.author_name}</p>
+                </div>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="rounded-2xl border border-dashed border-line px-6 py-16 text-center text-sm text-muted">
+            {pick(locale, {
+              ko: "아직 공개된 이야기가 없습니다. 첫 이야기를 남겨주세요.",
+              en: "No stories have been published yet. Be the first to share yours.",
+              zh: "目前还没有公开的故事。来分享第一个故事吧。",
+              ja: "まだ公開された声はありません。最初の体験を投稿してください。",
+              it: "Non è ancora stata pubblicata alcuna storia. Sii il primo a condividere la tua.",
+              fr: "Aucune histoire n'a encore été publiée. Soyez le premier à partager la vôtre.",
+              es: "Aún no se ha publicado ninguna historia. Sé el primero en compartir la tua.",
+            })}
+            <div className="mt-4">
+              <Link href="/testimonial/new" className="font-semibold text-court hover:underline">
+                {pick(locale, {
+                  ko: "이야기 남기기 →",
+                  en: "Share Your Story →",
+                  zh: "分享你的故事 →",
+                  ja: "体験を投稿する →",
+                  it: "Condividi la tua storia →",
+                  fr: "Partagez votre histoire →",
+                  es: "Comparte tu historia →",
+                })}
+              </Link>
+            </div>
+          </div>
+        )}
       </Section>
 
       <Section tone="muted">
