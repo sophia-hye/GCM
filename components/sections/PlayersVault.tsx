@@ -1,20 +1,28 @@
-import Image from "next/image";
 import { getLocale } from "@/lib/i18n";
 import { pick, type I18nText } from "@/lib/i18n-pick";
 
 type Bi = I18nText;
 
-/** 다크 Vault 뒤로 흐릿하게 깔리는 데코 타일(잠긴 기록 느낌). 모두 aria-hidden. */
-const BACKDROP: ({ k: "photo"; src: string } | { k: "bars"; lines: number[] })[] = [
-  { k: "photo", src: "/img/elite-hero.webp" },
+/**
+ * 다크 Vault 뒤로 흐릿하게 깔리는 데코 타일(잠긴 기록 느낌). 모두 aria-hidden.
+ * 실제 사진 대신 순수 CSS 타일만 사용해 다른 페이지 이미지와 중복되지 않는다.
+ */
+type Tile =
+  | { k: "bars"; lines: number[] }
+  | { k: "shot"; h: number }
+  | { k: "grid" };
+
+const BACKDROP: Tile[] = [
+  { k: "shot", h: 150 },
   { k: "bars", lines: [100, 86, 70] },
-  { k: "photo", src: "/img/winter-camp-hero.webp" },
+  { k: "grid" },
+  { k: "shot", h: 120 },
   { k: "bars", lines: [92, 100, 64, 80] },
-  { k: "photo", src: "/img/tactical-training-hero.webp" },
+  { k: "shot", h: 170 },
   { k: "bars", lines: [100, 74, 90] },
-  { k: "photo", src: "/img/kids-curriculum-photo.webp" },
+  { k: "grid" },
+  { k: "shot", h: 130 },
   { k: "bars", lines: [88, 100, 68, 94] },
-  { k: "photo", src: "/img/scholarship-team.jpg" },
 ];
 
 const CHIPS: Bi[] = [
@@ -108,9 +116,17 @@ export async function PlayersVault({
           className="pointer-events-none absolute inset-0 select-none columns-2 gap-3 p-4 opacity-[0.14] blur-[8px] sm:columns-3"
         >
           {BACKDROP.map((tile, i) =>
-            tile.k === "photo" ? (
-              <div key={i} className="mb-3 overflow-hidden rounded-lg">
-                <Image src={tile.src} alt="" width={360} height={260} className="h-auto w-full object-cover" />
+            tile.k === "shot" ? (
+              <div
+                key={i}
+                className="mb-3 rounded-lg bg-gradient-to-br from-court/45 via-[#d4663f]/25 to-[#1b1710]/40"
+                style={{ height: `${tile.h}px` }}
+              />
+            ) : tile.k === "grid" ? (
+              <div key={i} className="mb-3 grid grid-cols-5 gap-1.5 rounded-lg bg-white/10 p-4">
+                {Array.from({ length: 20 }).map((_, j) => (
+                  <span key={j} className="aspect-square rounded-sm bg-white/20" />
+                ))}
               </div>
             ) : (
               <div key={i} className="mb-3 space-y-2 rounded-lg bg-white/10 p-4">

@@ -479,8 +479,8 @@ export async function AcademicPrep() {
       {/* HERO */}
       <Section
         tone="court"
-        bgImage="/img/global-career-track-hero.webp"
-        bgImageAlt={t({ ko: "노을 지는 코트를 향해 걸어가는 선수", en: "A player walking toward a court at sunset" })}
+        bgImage="/img/academic-hero.webp"
+        bgImageAlt={t({ ko: "코트 끝에서 떠오르는 지평선을 바라보는 선수", en: "A player gazing toward the sunrise horizon from the edge of the court" })}
       >
         <div className="max-w-4xl">
           <span className="mb-5 inline-flex items-center rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-white/90">
@@ -502,10 +502,10 @@ export async function AcademicPrep() {
           </div>
           <div className="overflow-hidden rounded-2xl border border-line shadow-sm">
             <Image
-              src="/img/gcm-story/1.webp"
-              alt={t({ ko: "대회 코트 위의 GCM 선수", en: "A GCM player on the competition court" })}
-              width={880}
-              height={587}
+              src="/img/academic-intro.webp"
+              alt={t({ ko: "멘토와 함께 학습 계획을 살펴보는 선수", en: "A player reviewing a study plan with a mentor" })}
+              width={1600}
+              height={1066}
               className="h-full w-full object-cover"
             />
           </div>

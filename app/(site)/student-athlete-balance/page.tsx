@@ -178,8 +178,8 @@ export default async function StudentAthleteBalancePage() {
       {/* HERO */}
       <Section
         tone="court"
-        bgImage="/img/elite-hero.webp"
-        bgImageAlt={t({ ko: "황금빛 노을이 내린 클레이 코트", en: "A clay court bathed in golden-hour light" })}
+        bgImage="/img/sab-hero.webp"
+        bgImageAlt={t({ ko: "노을 진 클레이 코트로 들어서는 학생선수", en: "A student-athlete walking onto a clay court at sunset" })}
       >
         <div className="max-w-4xl">
           <SectionHeading onCourt eyebrow="Student-Athlete Balance" title={t(HERO_TITLE)} lead={t(HERO_LEAD)} wideLead />
@@ -230,10 +230,10 @@ export default async function StudentAthleteBalancePage() {
             <SectionHeading eyebrow="Career Track" title={t(UI.careerTitle)} lead={t(UI.careerLead)} />
             <div className="mt-8 overflow-hidden rounded-2xl border border-line shadow-sm">
               <Image
-                src="/img/why-junior-tennis-hero.webp"
-                alt={t({ ko: "경기에 집중하는 주니어 선수", en: "A junior player locked in on the match" })}
-                width={1568}
-                height={882}
+                src="/img/sab-career.webp"
+                alt={t({ ko: "코트 옆에서 태블릿으로 기록을 확인하는 주니어 선수", en: "A junior player reviewing records on a tablet courtside" })}
+                width={1600}
+                height={1066}
                 className="h-full w-full object-cover"
               />
             </div>

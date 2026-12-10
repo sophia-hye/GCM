@@ -147,8 +147,8 @@ export default async function EnglishCommunicationPage() {
       {/* HERO */}
       <Section
         tone="court"
-        bgImage="/img/winter-camp-hero.webp"
-        bgImageAlt={t({ ko: "해질녘 산 아래 테니스 코트", en: "A tennis court below the mountains at dusk" })}
+        bgImage="/img/english-hero.webp"
+        bgImageAlt={t({ ko: "해질녘 코트에서 대화하는 두 선수", en: "Two players talking on court at dusk" })}
       >
         <div className="max-w-4xl">
           <SectionHeading onCourt eyebrow="English & Communication" title={t(HERO_TITLE)} lead={t(HERO_LEAD)} wideLead />
@@ -161,8 +161,8 @@ export default async function EnglishCommunicationPage() {
           <p className="break-keep text-base leading-loose text-ink/85">{t(INTRO)}</p>
           <div className="overflow-hidden rounded-2xl border border-line shadow-sm">
             <Image
-              src="/img/kids-curriculum-photo.webp"
-              alt={t({ ko: "함께 웃으며 호흡하는 GCM 선수들", en: "GCM players laughing and training together" })}
+              src="/img/english-intro.webp"
+              alt={t({ ko: "훈련 뒤 함께 웃는 GCM 선수들", en: "GCM players laughing together after practice" })}
               width={1080}
               height={1350}
               className="h-full w-full object-cover"

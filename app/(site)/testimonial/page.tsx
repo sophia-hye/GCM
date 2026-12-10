@@ -207,20 +207,20 @@ export default async function VoicesPage({
         <ul className="mx-auto mt-10 grid max-w-3xl grid-cols-2 gap-3 sm:grid-cols-4">
           {[
             {
-              src: "/img/kids-class.webp",
+              src: "/img/testimonial/kids-lesson.webp",
               alt: { ko: "레슨 코트에서 훈련하는 어린 GCM 선수들", en: "Young GCM players training on a lesson court" },
             },
             {
-              src: "/img/why-junior-tennis-hero.webp",
+              src: "/img/testimonial/junior-focus.webp",
               alt: { ko: "코트 위에서 집중하는 주니어 선수", en: "A junior player focused on court" },
             },
             {
-              src: "/img/gcm-story/1.webp",
-              alt: { ko: "GCM이 걸어온 이야기", en: "The story GCM has walked" },
+              src: "/img/testimonial/journey.webp",
+              alt: { ko: "코트를 걸으며 성장해 온 GCM의 여정", en: "The journey GCM has walked across the court" },
             },
             {
-              src: "/img/mentoring/hero.webp",
-              alt: { ko: "선수를 거쳐 성장한 오희진", en: "Oh Hee-jin, grown beyond her playing days" },
+              src: "/img/testimonial/mentor.webp",
+              alt: { ko: "선수를 이끄는 GCM 멘토 코치", en: "A GCM mentor coach guiding a player" },
             },
           ].map((s) => (
             <li
