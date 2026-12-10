@@ -516,7 +516,7 @@ export async function AcademicPrep() {
 
       {/* 02 — 학력·진학 과정 */}
       <Section tone="muted">
-        <SectionHeading eyebrow="02 · US · UK · Canada · GED" title={t(UI.s2Title)} lead={t(UI.s2Lead)} wideLead />
+        <SectionHeading eyebrow="02 · US · UK · Canada" title={t(UI.s2Title)} lead={t(UI.s2Lead)} wideLead />
         <div className="mt-12 space-y-8">
           {S2_PROGRAMS.map((p, i) => (
             <Reveal key={p.no} delay={i * 60} className="rounded-2xl border border-line bg-base/60 p-6 sm:p-8">
