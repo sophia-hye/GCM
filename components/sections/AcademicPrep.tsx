@@ -571,8 +571,8 @@ export async function AcademicPrep() {
       {/* GCM의 약속 */}
       <section className="relative scroll-mt-20 overflow-hidden py-16 text-white sm:py-24">
         <Image
-          src="/img/beyond-limits.webp"
-          alt={t({ ko: "노을 지는 산을 마주한 코트 위의 선수", en: "A player on court facing the mountains at sunset" })}
+          src="/img/pinky-promise.webp"
+          alt={t({ ko: "코트 앞에서 새끼손가락을 걸고 약속하는 두 사람", en: "Two people linking pinky fingers in a promise by the court" })}
           fill
           sizes="100vw"
           className="pointer-events-none select-none object-cover object-center"
