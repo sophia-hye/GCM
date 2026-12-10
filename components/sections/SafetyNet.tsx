@@ -50,7 +50,7 @@ export async function SafetyNet() {
         </div>
       </div>
 
-      <p className="mt-16 font-accent text-2xl italic leading-snug text-court sm:text-3xl">
+      <p className="mt-16 break-keep font-display text-2xl font-semibold leading-snug text-court sm:text-3xl">
         {tracks.quote}
       </p>
 
