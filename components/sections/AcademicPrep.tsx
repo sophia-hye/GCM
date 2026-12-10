@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Section, SectionHeading, Button } from "@/components/ui";
+import { Section, SectionHeading, Button, Container } from "@/components/ui";
 import { Reveal } from "@/components/ui/Reveal";
 import { getLocale } from "@/lib/i18n";
 import { pick, type I18nText } from "@/lib/i18n-pick";
@@ -479,8 +479,8 @@ export async function AcademicPrep() {
       {/* HERO */}
       <Section
         tone="court"
-        bgImage="/img/global-career-track-hero.webp"
-        bgImageAlt={t({ ko: "노을 지는 코트를 향해 걸어가는 선수", en: "A player walking toward a court at sunset" })}
+        bgImage="/img/academic-hero.webp"
+        bgImageAlt={t({ ko: "코트 끝에서 떠오르는 지평선을 바라보는 선수", en: "A player gazing toward the sunrise horizon from the edge of the court" })}
       >
         <div className="max-w-4xl">
           <span className="mb-5 inline-flex items-center rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-white/90">
@@ -502,10 +502,10 @@ export async function AcademicPrep() {
           </div>
           <div className="overflow-hidden rounded-2xl border border-line shadow-sm">
             <Image
-              src="/img/gcm-story/1.webp"
-              alt={t({ ko: "대회 코트 위의 GCM 선수", en: "A GCM player on the competition court" })}
-              width={880}
-              height={587}
+              src="/img/academic-intro.webp"
+              alt={t({ ko: "멘토와 함께 학습 계획을 살펴보는 선수", en: "A player reviewing a study plan with a mentor" })}
+              width={1600}
+              height={1066}
               className="h-full w-full object-cover"
             />
           </div>
@@ -569,26 +569,41 @@ export async function AcademicPrep() {
       </Section>
 
       {/* GCM의 약속 */}
-      <Section tone="court" compact>
-        <div className="mx-auto max-w-3xl text-center">
-          <h2 className="break-keep font-display text-3xl font-bold sm:text-4xl">{t(UI.promiseTitle)}</h2>
-          <div className="mt-6 space-y-5">
-            {PROMISE.map((p, i) => (
-              <p key={i} className="break-keep text-base leading-loose text-white/85">
-                {t(p)}
-              </p>
-            ))}
+      <section className="relative scroll-mt-20 overflow-hidden py-16 text-white sm:py-24">
+        <Image
+          src="/img/pinky-promise.webp"
+          alt={t({ ko: "코트 앞에서 새끼손가락을 걸고 약속하는 두 사람", en: "Two people linking pinky fingers in a promise by the court" })}
+          fill
+          sizes="100vw"
+          className="pointer-events-none select-none object-cover object-center"
+        />
+        {/* 중앙 정렬 콘텐츠 가독성을 위한 어두운 오버레이 */}
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[#180d08]/60" />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/55"
+        />
+        <Container className="relative">
+          <div className="mx-auto max-w-3xl text-center">
+            <h2 className="break-keep font-display text-3xl font-bold sm:text-4xl">{t(UI.promiseTitle)}</h2>
+            <div className="mt-6 space-y-5">
+              {PROMISE.map((p, i) => (
+                <p key={i} className="break-keep text-base leading-loose text-white/90">
+                  {t(p)}
+                </p>
+              ))}
+            </div>
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <Button href="/contact" variant="lime">
+                {t(UI.ctaConsult)}
+              </Button>
+              <Button href="/global-career-track" variant="outline-light">
+                {t(UI.ctaTrack)}
+              </Button>
+            </div>
           </div>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Button href="/contact" variant="lime">
-              {t(UI.ctaConsult)}
-            </Button>
-            <Button href="/global-career-track" variant="outline-light">
-              {t(UI.ctaTrack)}
-            </Button>
-          </div>
-        </div>
-      </Section>
+        </Container>
+      </section>
     </>
   );
 }
