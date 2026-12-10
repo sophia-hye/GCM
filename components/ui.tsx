@@ -78,15 +78,18 @@ export function Eyebrow({
   children,
   onDark = false,
   rule = false,
+  plain = false,
 }: {
   children: ReactNode;
   onDark?: boolean;
   /** 앞에 에디토리얼 헤어라인을 둔다(좌측 정렬 헤딩 전용). */
   rule?: boolean;
+  /** 대문자 변환(uppercase)을 끄고 원문 대소문자를 그대로 둔다. */
+  plain?: boolean;
 }) {
-  const cls = `font-display text-xs font-bold uppercase tracking-[0.25em] ${
-    onDark ? "text-white/75" : "text-court-bright"
-  }`;
+  const cls = `font-display text-xs font-bold tracking-[0.25em] ${
+    plain ? "" : "uppercase "
+  }${onDark ? "text-white/75" : "text-court-bright"}`;
   if (rule) {
     return (
       <p className={`flex items-center gap-3 ${cls}`}>
@@ -109,6 +112,7 @@ export function SectionHeading({
   nowrap = false,
   wideLead = false,
   onCourt = false,
+  plainEyebrow = false,
 }: {
   eyebrow?: string;
   title: ReactNode;
@@ -120,11 +124,13 @@ export function SectionHeading({
   wideLead?: boolean;
   /** 어두운 court 배경 위에 놓일 때 eyebrow/lead 색을 밝게 전환 */
   onCourt?: boolean;
+  /** eyebrow 대문자 변환을 끄고 원문 대소문자를 유지 */
+  plainEyebrow?: boolean;
 }) {
   return (
     <div className={center ? "mx-auto text-center" : ""}>
       {eyebrow ? (
-        <Eyebrow onDark={onCourt} rule={!center}>
+        <Eyebrow onDark={onCourt} rule={!center} plain={plainEyebrow}>
           {eyebrow}
         </Eyebrow>
       ) : null}

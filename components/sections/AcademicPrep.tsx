@@ -486,7 +486,7 @@ export async function AcademicPrep() {
           <span className="mb-5 inline-flex items-center rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-white/90">
             {t(HERO_BADGE)}
           </span>
-          <SectionHeading onCourt eyebrow="GCM Academic Prep" title={t(HERO_TITLE)} lead={t(HERO_LEAD)} wideLead />
+          <SectionHeading onCourt plainEyebrow eyebrow="GCM Academic Prep" title={t(HERO_TITLE)} lead={t(HERO_LEAD)} wideLead />
         </div>
       </Section>
 
