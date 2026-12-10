@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { pageMetadata } from "@/lib/page-metadata";
 import { PageJsonLd } from "@/components/PageJsonLd";
 import { Section, SectionHeading } from "@/components/ui";
@@ -175,7 +176,11 @@ export default async function StudentAthleteBalancePage() {
       />
 
       {/* HERO */}
-      <Section tone="court">
+      <Section
+        tone="court"
+        bgImage="/img/elite-hero.webp"
+        bgImageAlt={t({ ko: "황금빛 노을이 내린 클레이 코트", en: "A clay court bathed in golden-hour light" })}
+      >
         <div className="max-w-4xl">
           <SectionHeading onCourt eyebrow="Student-Athlete Balance" title={t(HERO_TITLE)} lead={t(HERO_LEAD)} wideLead />
           <div className="mt-8 flex flex-wrap gap-2.5">
@@ -221,7 +226,18 @@ export default async function StudentAthleteBalancePage() {
       {/* Career Track */}
       <Section tone="muted">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:items-start">
-          <SectionHeading eyebrow="Career Track" title={t(UI.careerTitle)} lead={t(UI.careerLead)} />
+          <div>
+            <SectionHeading eyebrow="Career Track" title={t(UI.careerTitle)} lead={t(UI.careerLead)} />
+            <div className="mt-8 overflow-hidden rounded-2xl border border-line shadow-sm">
+              <Image
+                src="/img/why-junior-tennis-hero.webp"
+                alt={t({ ko: "경기에 집중하는 주니어 선수", en: "A junior player locked in on the match" })}
+                width={1568}
+                height={882}
+                className="h-full w-full object-cover"
+              />
+            </div>
+          </div>
           <div className="divide-y divide-line">
             {CAREER_ITEMS.map((it, i) => (
               <div key={i} className="py-5 first:pt-0">
