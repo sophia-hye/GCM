@@ -492,23 +492,12 @@ export async function AcademicPrep() {
 
       {/* INTRO */}
       <Section tone="muted">
-        <div className="grid gap-10 lg:grid-cols-[1.45fr_1fr] lg:items-center">
-          <div className="space-y-5">
-            {INTRO.map((p, i) => (
-              <p key={i} className="break-keep text-base leading-loose text-ink/85">
-                {t(p)}
-              </p>
-            ))}
-          </div>
-          <div className="overflow-hidden rounded-2xl border border-line shadow-sm">
-            <Image
-              src="/img/academic-intro.webp"
-              alt={t({ ko: "멘토와 함께 학습 계획을 살펴보는 선수", en: "A player reviewing a study plan with a mentor" })}
-              width={1600}
-              height={1066}
-              className="h-full w-full object-cover"
-            />
-          </div>
+        <div className="mx-auto max-w-3xl space-y-5">
+          {INTRO.map((p, i) => (
+            <p key={i} className="break-keep text-base leading-loose text-ink/85">
+              {t(p)}
+            </p>
+          ))}
         </div>
       </Section>
 
