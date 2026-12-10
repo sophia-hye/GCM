@@ -75,9 +75,9 @@ export const nav = [
     label: "Career Path",
     items: [
       { label: "Consulting", href: "/consulting" },
-      { label: "ACADEMIC PREP", href: "/academic-prep" },
-      { label: "ENGLISH & COMMUNICATION", href: "/english-communication" },
-      { label: "STUDENT-ATHLETE BALANCE", href: "/student-athlete-balance" },
+      { label: "Academic Prep", href: "/academic-prep" },
+      { label: "English & Communication", href: "/english-communication" },
+      { label: "Student-Athlete Balance", href: "/student-athlete-balance" },
       { label: "Scholarship", href: "/scholarship" },
       // TEMP: US College Map 페이지 임시 숨김 — 복구 시 아래 줄 주석 해제 + page.tsx의 notFound() 제거
       // { label: "US College Map", href: "/us-colleges" },

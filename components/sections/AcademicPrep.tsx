@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Section, SectionHeading, Button } from "@/components/ui";
+import { Section, SectionHeading, Button, Container } from "@/components/ui";
 import { Reveal } from "@/components/ui/Reveal";
 import { getLocale } from "@/lib/i18n";
 import { pick, type I18nText } from "@/lib/i18n-pick";
@@ -569,26 +569,41 @@ export async function AcademicPrep() {
       </Section>
 
       {/* GCM의 약속 */}
-      <Section tone="court" compact>
-        <div className="mx-auto max-w-3xl text-center">
-          <h2 className="break-keep font-display text-3xl font-bold sm:text-4xl">{t(UI.promiseTitle)}</h2>
-          <div className="mt-6 space-y-5">
-            {PROMISE.map((p, i) => (
-              <p key={i} className="break-keep text-base leading-loose text-white/85">
-                {t(p)}
-              </p>
-            ))}
+      <section className="relative scroll-mt-20 overflow-hidden py-16 text-white sm:py-24">
+        <Image
+          src="/img/beyond-limits.webp"
+          alt={t({ ko: "노을 지는 산을 마주한 코트 위의 선수", en: "A player on court facing the mountains at sunset" })}
+          fill
+          sizes="100vw"
+          className="pointer-events-none select-none object-cover object-center"
+        />
+        {/* 중앙 정렬 콘텐츠 가독성을 위한 어두운 오버레이 */}
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[#180d08]/60" />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/55"
+        />
+        <Container className="relative">
+          <div className="mx-auto max-w-3xl text-center">
+            <h2 className="break-keep font-display text-3xl font-bold sm:text-4xl">{t(UI.promiseTitle)}</h2>
+            <div className="mt-6 space-y-5">
+              {PROMISE.map((p, i) => (
+                <p key={i} className="break-keep text-base leading-loose text-white/90">
+                  {t(p)}
+                </p>
+              ))}
+            </div>
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <Button href="/contact" variant="lime">
+                {t(UI.ctaConsult)}
+              </Button>
+              <Button href="/global-career-track" variant="outline-light">
+                {t(UI.ctaTrack)}
+              </Button>
+            </div>
           </div>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Button href="/contact" variant="lime">
-              {t(UI.ctaConsult)}
-            </Button>
-            <Button href="/global-career-track" variant="outline-light">
-              {t(UI.ctaTrack)}
-            </Button>
-          </div>
-        </div>
-      </Section>
+        </Container>
+      </section>
     </>
   );
 }
