@@ -245,35 +245,35 @@ export default async function VoicesPage({
         <div className="mt-10 flex flex-wrap justify-center gap-3">
           <Button href="/gcm-story" variant="white">
             {pick(locale, {
-              ko: "GCM 스토리",
-              en: "GCM Story",
-              zh: "GCM 故事",
-              ja: "GCM ストーリー",
-              it: "GCM Story",
-              fr: "GCM Story",
-              es: "GCM Story",
+              ko: "GCM 코치님 전국체전 응원기",
+              en: "Cheering our GCM coach at the National Games",
+              zh: "为GCM教练全国体育大会加油记",
+              ja: "GCMコーチの全国体典応援記",
+              it: "Il nostro coach GCM ai Giochi Nazionali",
+              fr: "Notre coach GCM aux Jeux nationaux",
+              es: "Apoyando a nuestro coach de GCM en los Juegos Nacionales",
             })}
           </Button>
           <Button href="/mentoring" variant="outline-light">
             {pick(locale, {
-              ko: "오희진 선수 성장기",
-              en: "Oh Hee-jin's growth story",
-              zh: "吴熙珍成长记",
-              ja: "オ・ヒジン選手の成長記",
-              it: "La crescita di Oh Hee-jin",
-              fr: "Le parcours d'Oh Hee-jin",
-              es: "El crecimiento de Oh Hee-jin",
+              ko: "테니스로 미국 대학-취업-이민 성공기",
+              en: "Tennis to U.S. college, career, and immigration",
+              zh: "以网球实现美国大学·就业·移民的成功故事",
+              ja: "テニスで米国大学・就職・移民の成功ストーリー",
+              it: "Dal tennis a università, lavoro e immigrazione negli USA",
+              fr: "Du tennis à l'université, l'emploi et l'immigration aux États-Unis",
+              es: "Del tenis a la universidad, el empleo y la inmigración en EE. UU.",
             })}
           </Button>
           <Button href="/alumni" variant="outline-light">
             {pick(locale, {
-              ko: "동문 네트워크",
-              en: "Alumni network",
-              zh: "校友网络",
-              ja: "同窓ネットワーク",
-              it: "Rete alumni",
-              fr: "Réseau des anciens",
-              es: "Red de exalumnos",
+              ko: "스탠포드 100% 장학생 테니스 선수",
+              en: "A Stanford full-scholarship tennis player",
+              zh: "斯坦福100%奖学金网球选手",
+              ja: "スタンフォード100%奨学生テニス選手",
+              it: "Borsista al 100% a Stanford nel tennis",
+              fr: "Bourse à 100 % à Stanford grâce au tennis",
+              es: "Beca del 100 % en Stanford gracias al tenis",
             })}
           </Button>
         </div>
