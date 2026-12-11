@@ -8,6 +8,7 @@ import { Container } from "@/components/ui";
 
 const menu = [
   { label: "콘솔", href: "/admin" },
+  { label: "앱 소개", href: "/admin/app" },
   { label: "회원 관리", href: "/admin/members" },
   { label: "예약 관리", href: "/admin/bookings" },
   { label: "매치피드백", href: "/admin/analyses" },
