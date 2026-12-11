@@ -35,12 +35,18 @@ function Gate({
   children,
   count,
   applyHref,
+  applyLabel,
+  applyNote,
 }: {
-  children: React.ReactNode;
+  children?: React.ReactNode;
   /** 신청 현황(펀딩 바). undefined면 표시하지 않음(백엔드 미설정 등) */
   count?: number;
-  /** 가입 신청 버튼 링크. 비로그인은 로그인으로 유도 */
+  /** 서포터즈 신청 버튼 링크. 로그인 상태에 따라 가입 신청/로그인으로 분기 */
   applyHref?: string;
+  /** 서포터즈 신청 버튼 문구(로그인 상태에 따라 분기) */
+  applyLabel?: string;
+  /** 버튼 아래 보조 안내 문구 */
+  applyNote?: string;
 }) {
   return (
     <div className="pt-16">
@@ -75,19 +81,21 @@ function Gate({
             GCM 공식 서포터즈 안내는 <b className="text-white">로그인 후 관리자 승인</b>을 받은
             서포터즈에게만 공개됩니다.
           </p>
-          <div className="mt-8">{children}</div>
+          {children ? <div className="mt-8">{children}</div> : null}
 
           {typeof count === "number" ? (
             <div className="mt-12 space-y-6">
               <SupportersFunding count={count} light />
-              {applyHref ? (
+              {applyHref && applyLabel ? (
                 <div>
                   <Button href={applyHref} variant="lime">
-                    GCM 서포터즈 가입 신청하기
+                    {applyLabel}
                   </Button>
-                  <p className="mt-3 text-xs text-white/60">
-                    가입 신청은 로그인 후 작성하실 수 있습니다. 신청 현황은 누구나 확인할 수 있어요.
-                  </p>
+                  {applyNote ? (
+                    <p className="mx-auto mt-3 max-w-md break-keep text-xs text-white/60">
+                      {applyNote}
+                    </p>
+                  ) : null}
                 </div>
               ) : null}
             </div>
@@ -114,24 +122,24 @@ export default async function SupportersPage() {
     data: { user },
   } = await supabase.auth.getUser();
 
-  // 가입 신청은 로그인 필요 — 비로그인은 로그인 후 신청 폼으로 복귀
-  const applyHref = user ? "/supporters/apply" : "/login?next=/supporters/apply";
+  // 서포터즈 가입 신청 버튼 — 로그인 상태에 따라 하나로 통일
+  // 비로그인: 로그인 후 서포터즈 페이지로 복귀 / 로그인: 바로 신청 폼으로
+  const loggedIn = Boolean(user);
+  const applyHref = loggedIn ? "/supporters/apply" : "/login?next=/supporters";
+  const applyLabel = loggedIn ? "GCM 서포터즈 가입 신청하기" : "로그인하고 서포터즈 신청하기";
+  const applyNote = loggedIn
+    ? "신청 현황은 누구나 확인할 수 있어요."
+    : "로그인 후 가입 신청서를 작성하실 수 있어요. 처음이시면 로그인 페이지에서 회원가입도 가능합니다.";
 
-  // 1) 비로그인 → 로그인 유도
+  // 1) 비로그인 → 로그인 유도(단일 버튼)
   if (!user) {
     return (
-      <Gate count={applicationCount} applyHref={applyHref}>
-        <Button href="/login" variant="lime">
-          로그인하고 서포터즈 신청하기
-        </Button>
-        <p className="mt-4 text-sm text-white/70">
-          처음이신가요? 로그인 페이지에서{" "}
-          <a href="/login" className="font-semibold text-white underline underline-offset-4">
-            회원가입
-          </a>
-          도 하실 수 있어요.
-        </p>
-      </Gate>
+      <Gate
+        count={applicationCount}
+        applyHref={applyHref}
+        applyLabel={applyLabel}
+        applyNote={applyNote}
+      />
     );
   }
 
@@ -164,7 +172,12 @@ export default async function SupportersPage() {
   // 3) 승인 대기 중
   if (access.status === "pending") {
     return (
-      <Gate count={applicationCount} applyHref={applyHref}>
+      <Gate
+        count={applicationCount}
+        applyHref={applyHref}
+        applyLabel={applyLabel}
+        applyNote={applyNote}
+      >
         <div className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white">
           <span className="h-2 w-2 animate-pulse rounded-full bg-white" aria-hidden />
           승인 대기 중 — 관리자 승인 후 열람할 수 있습니다
@@ -178,7 +191,12 @@ export default async function SupportersPage() {
 
   // 4) 미신청 / 반려 → 열람 신청
   return (
-    <Gate count={applicationCount} applyHref={applyHref}>
+    <Gate
+      count={applicationCount}
+      applyHref={applyHref}
+      applyLabel={applyLabel}
+      applyNote={applyNote}
+    >
       {access.status === "rejected" ? (
         <p className="mb-4 break-keep text-sm text-white/80">
           이전 신청이 반려되었습니다. 다시 신청하실 수 있습니다.
