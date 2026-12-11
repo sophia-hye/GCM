@@ -8,6 +8,8 @@ import { getSupporterAccess } from "@/lib/supporters";
 import { SupportersContent } from "@/components/sections/SupportersContent";
 import { SupporterWatermark } from "@/components/SupporterWatermark";
 import { RequestSupporterButton } from "@/components/RequestSupporterButton";
+import { SupportersFunding } from "@/components/SupportersFunding";
+import { getSupporterApplicationCount } from "@/lib/supporters-apply";
 import { getLocale } from "@/lib/i18n";
 import { pick } from "@/lib/i18n-pick";
 
@@ -29,7 +31,17 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /** 로그인/승인 전 공개 안내(티저) 래퍼 */
-function Gate({ children }: { children: React.ReactNode }) {
+function Gate({
+  children,
+  count,
+  applyHref,
+}: {
+  children: React.ReactNode;
+  /** 신청 현황(펀딩 바). undefined면 표시하지 않음(백엔드 미설정 등) */
+  count?: number;
+  /** 가입 신청 버튼 링크. 비로그인은 로그인으로 유도 */
+  applyHref?: string;
+}) {
   return (
     <div className="pt-16">
       <section className="relative overflow-hidden bg-court-gradient">
@@ -64,6 +76,22 @@ function Gate({ children }: { children: React.ReactNode }) {
             서포터즈에게만 공개됩니다.
           </p>
           <div className="mt-8">{children}</div>
+
+          {typeof count === "number" ? (
+            <div className="mt-12 space-y-6">
+              <SupportersFunding count={count} light />
+              {applyHref ? (
+                <div>
+                  <Button href={applyHref} variant="lime">
+                    GCM 서포터즈 가입 신청하기
+                  </Button>
+                  <p className="mt-3 text-xs text-white/60">
+                    가입 신청은 로그인 후 작성하실 수 있습니다. 신청 현황은 누구나 확인할 수 있어요.
+                  </p>
+                </div>
+              ) : null}
+            </div>
+          ) : null}
         </div>
       </section>
     </div>
@@ -81,14 +109,18 @@ export default async function SupportersPage() {
   }
 
   const supabase = await createClient();
+  const applicationCount = await getSupporterApplicationCount(supabase);
   const {
     data: { user },
   } = await supabase.auth.getUser();
 
+  // 가입 신청은 로그인 필요 — 비로그인은 로그인 후 신청 폼으로 복귀
+  const applyHref = user ? "/supporters/apply" : "/login?next=/supporters/apply";
+
   // 1) 비로그인 → 로그인 유도
   if (!user) {
     return (
-      <Gate>
+      <Gate count={applicationCount} applyHref={applyHref}>
         <Button href="/login" variant="lime">
           로그인하고 서포터즈 신청하기
         </Button>
@@ -121,6 +153,9 @@ export default async function SupportersPage() {
             </p>
           </div>
         </div>
+        <div className="mx-auto max-w-5xl px-5 pt-10 sm:px-8">
+          <SupportersFunding count={applicationCount} />
+        </div>
         <SupportersContent />
       </div>
     );
@@ -129,7 +164,7 @@ export default async function SupportersPage() {
   // 3) 승인 대기 중
   if (access.status === "pending") {
     return (
-      <Gate>
+      <Gate count={applicationCount} applyHref={applyHref}>
         <div className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white">
           <span className="h-2 w-2 animate-pulse rounded-full bg-white" aria-hidden />
           승인 대기 중 — 관리자 승인 후 열람할 수 있습니다
@@ -143,7 +178,7 @@ export default async function SupportersPage() {
 
   // 4) 미신청 / 반려 → 열람 신청
   return (
-    <Gate>
+    <Gate count={applicationCount} applyHref={applyHref}>
       {access.status === "rejected" ? (
         <p className="mb-4 break-keep text-sm text-white/80">
           이전 신청이 반려되었습니다. 다시 신청하실 수 있습니다.

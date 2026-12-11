@@ -1,0 +1,79 @@
+// GCM 서포터즈 온라인 가입 신청 — 상수/펀딩 계산/카운트 조회.
+// 신청 폼은 로그인 필요, 신청 현황(펀딩 바)은 공개.
+
+import type { SupabaseClient } from "@supabase/supabase-js";
+
+/** 월 정기 회비(원) */
+export const SUPPORTER_MONTHLY_FEE = 30_000;
+
+/**
+ * 신청 현황(펀딩) '목표 금액' — 월 기준.
+ * 회비 30,000원 기준이라 100명 = 월 300만원 = 100%.
+ * 목표치를 바꾸려면 이 값만 수정하면 됩니다.
+ */
+export const SUPPORTER_GOAL_AMOUNT = 3_000_000;
+
+/** 활동 시작일(안내 문구용) */
+export const SUPPORTER_START_DATE = "2027년 2월 1일";
+
+/** GCM과의 관계 — 객관식 */
+export const RELATION_OPTIONS = [
+  "GCM 아카데미 회원",
+  "선수 학부모",
+  "테니스 동호인",
+  "테니스 관계자",
+  "기타",
+] as const;
+
+/** 관심 있는 활동 분야 — 복수 선택 */
+export const INTEREST_OPTIONS = [
+  "GCM 소속 선수 응원 및 후원",
+  "선수 훈련 환경 개선",
+  "국내외 대회 참가 및 투어 지원",
+  "서포터즈 행사 및 친목 활동",
+  "GCM 굿즈 및 단체 활동",
+  "기타",
+] as const;
+
+export type SupporterFunding = {
+  /** 신청 인원 */
+  count: number;
+  /** 현재 모인 월 금액(= 인원 × 회비) */
+  amount: number;
+  /** 목표 월 금액 */
+  goal: number;
+  /** 달성률(정수 %, 100 초과 가능) */
+  percent: number;
+  /** 목표 도달/초과 여부 */
+  exceeded: boolean;
+};
+
+/** 신청 인원으로 펀딩 지표를 계산한다. */
+export function computeFunding(count: number): SupporterFunding {
+  const safeCount = Number.isFinite(count) && count > 0 ? Math.floor(count) : 0;
+  const amount = safeCount * SUPPORTER_MONTHLY_FEE;
+  const goal = SUPPORTER_GOAL_AMOUNT;
+  const percent = goal > 0 ? Math.round((amount / goal) * 100) : 0;
+  return { count: safeCount, amount, goal, percent, exceeded: amount >= goal };
+}
+
+/** 금액 포맷(원). */
+export function formatWon(n: number): string {
+  return "₩" + Math.round(n).toLocaleString("ko-KR");
+}
+
+/**
+ * 공개 신청 인원 조회 — PII를 노출하지 않는 SECURITY DEFINER RPC 사용.
+ * 실패 시 0을 반환해 UI가 깨지지 않게 한다.
+ */
+export async function getSupporterApplicationCount(
+  supabase: SupabaseClient,
+): Promise<number> {
+  try {
+    const { data, error } = await supabase.rpc("gcm_supporter_application_count");
+    if (error || data == null) return 0;
+    return Number(data) || 0;
+  } catch {
+    return 0;
+  }
+}
