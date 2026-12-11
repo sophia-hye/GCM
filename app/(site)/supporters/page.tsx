@@ -161,10 +161,15 @@ export default async function SupportersPage() {
             </p>
           </div>
         </div>
-        <div className="mx-auto max-w-5xl px-5 pt-10 sm:px-8">
-          <SupportersFunding count={applicationCount} />
-        </div>
-        <SupportersContent />
+        <SupportersContent
+          afterHero={
+            <div className="bg-base">
+              <div className="mx-auto max-w-5xl px-5 py-12 sm:px-8">
+                <SupportersFunding count={applicationCount} />
+              </div>
+            </div>
+          }
+        />
       </div>
     );
   }

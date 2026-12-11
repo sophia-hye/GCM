@@ -5,7 +5,7 @@ import { Section, SectionHeading } from "@/components/ui";
  * GCM 공식 서포터즈 안내 본문 — 승인된 서포터즈(또는 관리자)에게만 렌더된다.
  * (게이팅은 /supporters 페이지에서 서버사이드로 처리)
  */
-export function SupportersContent() {
+export function SupportersContent({ afterHero }: { afterHero?: React.ReactNode } = {}) {
   return (
     <>
       {/* 1. Hero */}
@@ -28,6 +28,9 @@ export function SupportersContent() {
           </p>
         </div>
       </Section>
+
+      {/* 히어로 직후 슬롯 — 신청 현황(목표 달성) 바 */}
+      {afterHero}
 
       {/* 2. 응원이 필요한 이유 */}
       <Section>
