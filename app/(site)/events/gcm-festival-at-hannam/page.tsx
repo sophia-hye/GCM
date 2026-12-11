@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { notFound } from "next/navigation";
 import { Link } from "@/components/i18n/Link";
 import { pageMetadata } from "@/lib/page-metadata";
 import { Section, SectionHeading, Container } from "@/components/ui";
@@ -35,6 +36,8 @@ export async function generateMetadata(): Promise<import("next").Metadata> {
 }
 
 export default async function GcmFestivalPage() {
+  // TEMP: 페이지 임시 숨김 — 복구 시 이 notFound() 한 줄 제거 + site-data.ts의 nav 항목 주석 해제
+  notFound();
   const locale = await getLocale();
 
   const supabase = await createClient();

@@ -65,6 +65,8 @@ export default async function EventDetailPage({
   const { slug } = await params;
   const ev = await getEvent(slug);
   if (!ev) notFound();
+  // TEMP: 페이지 임시 숨김 — 복구 시 이 if (notFound) 한 줄 제거 + site-data.ts의 nav 항목 주석 해제
+  if (true as boolean) notFound();
 
   const locale = await getLocale();
   const meta = [formatEventDate(ev.event_date), ev.location].filter(Boolean).join(" · ");

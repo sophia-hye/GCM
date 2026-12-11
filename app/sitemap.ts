@@ -41,7 +41,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/student-athlete-balance", priority: 0.7, changeFrequency: "monthly" },
     { path: "/scholarship", priority: 0.8, changeFrequency: "monthly" },
     { path: "/supporters", priority: 0.7, changeFrequency: "monthly" },
-    { path: "/events/gcm-festival-at-hannam", priority: 0.6, changeFrequency: "monthly" },
+    // TEMP: GCM Festival at Hannam 페이지 임시 숨김 — 복구 시 주석 해제
+    // { path: "/events/gcm-festival-at-hannam", priority: 0.6, changeFrequency: "monthly" },
     { path: "/membership", priority: 0.5, changeFrequency: "monthly" },
     { path: "/contact", priority: 0.6, changeFrequency: "yearly" },
     { path: "/privacy", priority: 0.3, changeFrequency: "yearly" },
