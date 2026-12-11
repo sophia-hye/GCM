@@ -101,7 +101,8 @@ export const nav = [
     label: "Community",
     items: [
       { label: "GCM Supporters", href: "/supporters" },
-      { label: "GCM Festival at Hannam", href: "/events/gcm-festival-at-hannam" },
+      // TEMP: GCM Festival at Hannam 페이지 임시 숨김 — 복구 시 아래 줄 주석 해제 + page.tsx/[slug]/page.tsx의 notFound() 제거 + sitemap.ts 항목 주석 해제
+      // { label: "GCM Festival at Hannam", href: "/events/gcm-festival-at-hannam" },
       { label: "Memberships", href: "/membership" },
     ],
   },
