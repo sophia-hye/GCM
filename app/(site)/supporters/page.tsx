@@ -164,20 +164,15 @@ export default async function SupportersPage() {
         <SupportersContent
           afterHero={
             <div className="bg-base">
-              <div className="mx-auto flex max-w-5xl flex-col items-center gap-6 px-5 py-12 sm:px-8">
+              <div className="mx-auto max-w-5xl px-5 py-12 sm:px-8">
                 <SupportersFunding count={applicationCount} />
-                <div className="text-center">
-                  <Button href={applyHref} variant="court">
-                    {applyLabel}
-                  </Button>
-                  {applyNote ? (
-                    <p className="mx-auto mt-3 max-w-md break-keep text-xs text-muted">
-                      {applyNote}
-                    </p>
-                  ) : null}
-                </div>
               </div>
             </div>
+          }
+          ctaButton={
+            <Button href={applyHref} variant="lime">
+              {applyLabel}
+            </Button>
           }
         />
       </div>

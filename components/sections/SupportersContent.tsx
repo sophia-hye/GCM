@@ -5,7 +5,14 @@ import { Section, SectionHeading } from "@/components/ui";
  * GCM 공식 서포터즈 안내 본문 — 승인된 서포터즈(또는 관리자)에게만 렌더된다.
  * (게이팅은 /supporters 페이지에서 서버사이드로 처리)
  */
-export function SupportersContent({ afterHero }: { afterHero?: React.ReactNode } = {}) {
+export function SupportersContent({
+  afterHero,
+  ctaButton,
+}: {
+  afterHero?: React.ReactNode;
+  /** 마지막 CTA 섹션에 넣을 버튼 */
+  ctaButton?: React.ReactNode;
+} = {}) {
   return (
     <>
       {/* 1. Hero */}
@@ -413,6 +420,7 @@ export function SupportersContent({ afterHero }: { afterHero?: React.ReactNode }
             오늘 우리가 건넨 진심 어린 응원은 훗날 세상을 더 크게 품는 훌륭한 차세대 &ldquo;진짜 어른&rdquo;으로
             돌아옵니다.
           </p>
+          {ctaButton ? <div className="mt-8">{ctaButton}</div> : null}
           <p className="mt-6 text-sm font-semibold text-white/80 drop-shadow-sm">
             공식 파트너 제안 가능 · 현재 윌슨(Wilson) 단독 협의중
           </p>
