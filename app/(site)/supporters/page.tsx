@@ -9,7 +9,7 @@ import { SupportersContent } from "@/components/sections/SupportersContent";
 import { SupporterWatermark } from "@/components/SupporterWatermark";
 import { RequestSupporterButton } from "@/components/RequestSupporterButton";
 import { SupportersFunding } from "@/components/SupportersFunding";
-import { getSupporterApplicationCount } from "@/lib/supporters-apply";
+import { getSupporterApplicationCount, SUPPORTER_CAPACITY } from "@/lib/supporters-apply";
 import { getLocale } from "@/lib/i18n";
 import { pick } from "@/lib/i18n-pick";
 
@@ -82,7 +82,8 @@ function Gate({
             서포터즈에게만 공개됩니다.
           </p>
           <p className="mx-auto mt-3 max-w-xl break-keep text-sm leading-relaxed text-white/70 drop-shadow-sm">
-            한정된 정원 안에서 추천을 바탕으로 함께할 분을 모시는 소규모 공동체입니다.
+            추천과 검증을 거친 분들만 함께하는, 정원 {SUPPORTER_CAPACITY}명 한정 소수 정예
+            서포터즈입니다.
           </p>
           {children ? <div className="mt-8">{children}</div> : null}
 

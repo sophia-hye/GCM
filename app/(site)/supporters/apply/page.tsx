@@ -8,6 +8,7 @@ import { SupporterApplyForm } from "@/components/SupporterApplyForm";
 import {
   SUPPORTER_MONTHLY_FEE,
   SUPPORTER_START_DATE,
+  SUPPORTER_CAPACITY,
   formatWon,
 } from "@/lib/supporters-apply";
 
@@ -47,8 +48,8 @@ function IntroCard() {
           선수들의 꿈과 도전을 응원하고, 더 나은 성장 환경을 함께 만들어가는 GCM 서포터즈입니다.
         </p>
         <p className="mt-3 break-keep rounded-lg border border-court/20 bg-court/[0.04] px-4 py-3 text-xs leading-relaxed text-court">
-          GCM 서포터즈는 한정된 정원 안에서 추천을 바탕으로 함께할 분을 모십니다. 신청해 주시면
-          확인 후 개별적으로 안내드리겠습니다.
+          GCM 서포터즈는 추천과 검증을 거친 분들만 함께하는 <b>정원 {SUPPORTER_CAPACITY}명 한정</b>{" "}
+          소수 정예 멤버십입니다. 신청해 주시면 확인 후 개별적으로 안내드리겠습니다.
         </p>
         <ul className="mt-4 space-y-1.5 text-sm text-ink/85">
           <li>
