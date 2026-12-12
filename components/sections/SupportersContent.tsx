@@ -361,7 +361,15 @@ export function SupportersContent({
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-court-bright">
                   Official Partner · 단독 협의중
                 </p>
-                <p className="mt-3 font-display text-3xl font-extrabold text-ink">Wilson</p>
+                <div className="mx-auto mt-4 flex items-center justify-center rounded-2xl bg-white px-6 py-7">
+                  <Image
+                    src="/img/partners/wilson.webp"
+                    alt="Wilson"
+                    width={240}
+                    height={109}
+                    className="h-12 w-auto object-contain"
+                  />
+                </div>
               </div>
               <div className="mt-4 grid grid-cols-3 gap-3">
                 {["파트너 02", "파트너 03", "파트너 04"].map((p) => (
