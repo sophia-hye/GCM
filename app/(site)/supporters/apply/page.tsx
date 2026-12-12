@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { pageMetadata } from "@/lib/page-metadata";
-import { Container, Button } from "@/components/ui";
+import { Container } from "@/components/ui";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { SupporterApplyForm } from "@/components/SupporterApplyForm";
@@ -24,11 +25,23 @@ export async function generateMetadata(): Promise<Metadata> {
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="pt-16">
+    <div className="supporters-vip min-h-screen pt-16">
       <Container className="py-14 sm:py-20">
         <div className="mx-auto max-w-2xl">{children}</div>
       </Container>
     </div>
+  );
+}
+
+/** 골드 초대장 CTA */
+function VipButton({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <Link
+      href={href}
+      className="inline-flex items-center justify-center gap-2 rounded-full bg-[#c9a877] px-8 py-3.5 text-sm font-semibold text-[#1a1610] shadow-[0_8px_30px_-8px_rgba(201,168,119,0.5)] transition-colors hover:bg-[#d8bd8c]"
+    >
+      {children}
+    </Link>
   );
 }
 
@@ -106,9 +119,7 @@ export default async function SupporterApplyPage({
             <p className="font-display font-bold text-court">GCM SUPPORTERS</p>
           </div>
           <div className="mt-7">
-            <Button href="/supporters" variant="court">
-              서포터즈 페이지로
-            </Button>
+            <VipButton href="/supporters">서포터즈 페이지로</VipButton>
           </div>
         </div>
       </Shell>
@@ -144,9 +155,7 @@ export default async function SupporterApplyPage({
             드리겠습니다. 함께해 주셔서 감사합니다.
           </p>
           <div className="mt-7">
-            <Button href="/supporters" variant="court">
-              서포터즈 페이지로
-            </Button>
+            <VipButton href="/supporters">서포터즈 페이지로</VipButton>
           </div>
         </div>
       </Shell>

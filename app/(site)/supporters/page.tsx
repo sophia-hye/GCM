@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { pageMetadata } from "@/lib/page-metadata";
-import { Button } from "@/components/ui";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { getSupporterAccess } from "@/lib/supporters";
@@ -49,54 +49,58 @@ function Gate({
   applyNote?: string;
 }) {
   return (
-    <div className="pt-16">
-      <section className="relative overflow-hidden bg-court-gradient">
-        {/* 풀블리드 배경 이미지: 골든아워 클레이 코트에서 뛰는 주니어와 지켜보는 어른들 */}
+    <div className="supporters-vip pt-16">
+      <section className="relative overflow-hidden bg-[#0d0c0a]">
+        {/* 배경 이미지: 분위기용으로 깊게 가라앉힘(기밀문서 톤) */}
         <Image
           src="/img/supporters-hero.webp"
-          alt="골든아워 클레이 코트에서 뛰는 주니어 선수를 벤치에서 지켜보는 따뜻한 어른들"
+          alt=""
           fill
           priority
           sizes="100vw"
-          className="pointer-events-none select-none object-cover object-center"
-        />
-        {/* 가독성 스크림: 중앙 흰 텍스트가 밝은 하늘 위에서도 또렷하도록 상·하단을 어둡게 */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/75 via-black/45 to-black/80"
+          className="pointer-events-none select-none object-cover object-center opacity-25 grayscale"
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 bg-court/15 mix-blend-multiply"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0d0c0a]/85 via-[#0d0c0a]/70 to-[#0d0c0a]"
+        />
+        {/* 미세 그리드 — 암호/도큐먼트 질감 */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 opacity-[0.06]"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, #c9a877 1px, transparent 1px), linear-gradient(to bottom, #c9a877 1px, transparent 1px)",
+            backgroundSize: "46px 46px",
+          }}
         />
         <div className="relative mx-auto max-w-2xl px-5 py-28 text-center sm:px-8 sm:py-36">
-          <p className="font-display text-xs font-bold uppercase tracking-[0.25em] text-court-bright drop-shadow">
-            GCM Official Supporters
+          {/* 기밀 · 초대 전용 메타 */}
+          <div className="mx-auto flex items-center justify-center gap-2 font-mono text-[10px] uppercase tracking-[0.3em] text-[#c9a877]">
+            <LockGlyph />
+            <span>Members Only · 초대 전용</span>
+          </div>
+          <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.35em] text-white/40">
+            GCM Supporters · 전국 한정 {SUPPORTER_CAPACITY}석
           </p>
-          <h1 className="mt-5 break-keep font-display text-3xl font-bold leading-tight text-white drop-shadow-sm sm:text-4xl">
-            주니어 엘리트 선수를 응원하는
-            <br className="hidden sm:block" /> 따뜻한 어른들의 동행
+          <h1 className="mt-5 break-keep font-display text-3xl font-bold leading-tight text-white sm:text-[2.6rem]">
+            초대받은 이들만의 자리
           </h1>
-          <p className="mx-auto mt-5 max-w-xl break-keep leading-relaxed text-white/90 drop-shadow-sm">
-            GCM 공식 서포터즈 안내는 <b className="text-white">로그인 후 관리자 승인</b>을 받은
-            서포터즈에게만 공개됩니다.
-          </p>
-          <p className="mx-auto mt-3 max-w-xl break-keep text-sm leading-relaxed text-white/70 drop-shadow-sm">
-            추천과 검증을 거친 분들만 함께하는, 정원 {SUPPORTER_CAPACITY}명 한정 소수 정예
-            서포터즈입니다.
+          <p className="mx-auto mt-5 max-w-xl break-keep leading-relaxed text-white/65">
+            GCM 서포터즈는 추천과 검증을 거친 분들만 합류하는 전국 한정 {SUPPORTER_CAPACITY}인
+            멤버십입니다. 안내는 <b className="font-semibold text-white/90">로그인 후 승인</b>된
+            분에게만 공개됩니다.
           </p>
           {children ? <div className="mt-8">{children}</div> : null}
 
           {typeof count === "number" || (applyHref && applyLabel) ? (
             <div className="mt-12 space-y-6">
-              {typeof count === "number" ? <SupportersFunding count={count} light /> : null}
+              {typeof count === "number" ? <SupportersFunding count={count} /> : null}
               {applyHref && applyLabel ? (
                 <div>
-                  <Button href={applyHref} variant="lime">
-                    {applyLabel}
-                  </Button>
+                  <VipButton href={applyHref}>{applyLabel}</VipButton>
                   {applyNote ? (
-                    <p className="mx-auto mt-3 max-w-md break-keep text-xs text-white/60">
+                    <p className="mx-auto mt-3 max-w-md break-keep text-xs text-white/45">
                       {applyNote}
                     </p>
                   ) : null}
@@ -107,6 +111,35 @@ function Gate({
         </div>
       </section>
     </div>
+  );
+}
+
+/** 골드 초대장 CTA — 게이트/본문 공통 */
+function VipButton({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <Link
+      href={href}
+      className="inline-flex items-center justify-center gap-2 rounded-full bg-[#c9a877] px-8 py-3.5 text-sm font-semibold text-[#1a1610] shadow-[0_8px_30px_-8px_rgba(201,168,119,0.5)] transition-colors hover:bg-[#d8bd8c]"
+    >
+      {children}
+    </Link>
+  );
+}
+
+/** 자물쇠 글리프 — 기밀/보안 느낌 */
+function LockGlyph() {
+  return (
+    <svg
+      width="11"
+      height="11"
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden
+      className="text-[#c9a877]"
+    >
+      <rect x="4" y="10.5" width="16" height="10.5" rx="2" fill="currentColor" opacity="0.9" />
+      <path d="M8 10.5V7a4 4 0 0 1 8 0v3.5" stroke="currentColor" strokeWidth="2" />
+    </svg>
   );
 }
 
@@ -159,7 +192,7 @@ export default async function SupportersPage() {
   if (access.canView) {
     const label = user.email || `회원 ${user.id.slice(0, 8)}`;
     return (
-      <div className="relative pt-16">
+      <div className="supporters-vip relative pt-16">
         <SupporterWatermark label={label} />
         {/* 열람 고지 */}
         <div className="border-b border-line bg-court/[0.06]">
@@ -181,11 +214,7 @@ export default async function SupportersPage() {
               </div>
             ) : undefined
           }
-          ctaButton={
-            <Button href={applyHref} variant="lime">
-              {applyLabel}
-            </Button>
-          }
+          ctaButton={<VipButton href={applyHref}>{applyLabel}</VipButton>}
         />
       </div>
     );
