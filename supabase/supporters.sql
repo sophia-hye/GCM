@@ -24,3 +24,9 @@ create policy "gsr_update_own" on public.gcm_supporter_requests
   for update using (auth.uid() = user_id);
 create policy "gsr_admin_all" on public.gcm_supporter_requests
   for all using (public.is_gcm_admin());
+
+-- 서포터즈 '가입 신청서'(gcm_supporter_applications)는 DB에 직접 생성되어 있음.
+-- 아래는 추천 기반 모집 연출을 위한 '추천인(선택)' 컬럼 추가분(멱등).
+alter table public.gcm_supporter_applications
+  add column if not exists referrer text;
+comment on column public.gcm_supporter_applications.referrer is '추천인(선택 입력) — 추천 기반 모집 연출용';

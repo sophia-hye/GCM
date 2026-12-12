@@ -88,6 +88,19 @@ export function SupporterApplyForm({ defaultEmail = "" }: { defaultEmail?: strin
             <input type="text" name="relation_other" className={FIELD} placeholder="예) 지역 테니스 클럽 운영" />
           </div>
         ) : null}
+        <div className="mt-4">
+          <label className={LABEL}>추천인</label>
+          <input
+            type="text"
+            name="referrer"
+            className={FIELD}
+            placeholder="추천해 주신 분의 성함 (선택)"
+          />
+          <p className="mt-1.5 break-keep text-xs text-muted">
+            GCM 서포터즈는 추천 기반으로 함께할 분을 모십니다. 추천해 주신 분이 있다면
+            적어주세요. (없어도 신청하실 수 있어요.)
+          </p>
+        </div>
       </fieldset>
 
       {/* 2. 서포터즈 참여 */}
