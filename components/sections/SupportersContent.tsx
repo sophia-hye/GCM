@@ -407,6 +407,79 @@ export function SupportersContent({
         </div>
       </Section>
 
+      {/* 10.5 GCM 여정 + 당신의 자리 (타임라인 + 별자리 벽) */}
+      <Section>
+        <div className="mx-auto max-w-5xl">
+          <SectionHeading
+            eyebrow="GCM Journey"
+            title="GCM의 여정, 그리고 당신의 자리"
+            lead="GCM의 시작에서 앞으로의 성장까지 이어지는 시간의 흐름. 그 다음 장에 당신의 이름이 더해집니다."
+          />
+
+          {/* 타임라인 */}
+          <ol className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { k: "01", t: "GCM의 시작", d: "한 명의 선수를 향한 진심에서 출발한 동행." },
+              { k: "02", t: "선수들의 성장", d: "코트 위 자존감과 기량이 함께 자라는 시간." },
+              { k: "03", t: "새로운 도전", d: "국내외 무대로 넓혀가는 더 큰 꿈." },
+              { k: "04", t: "앞으로 이어질 발자취", d: "세대를 잇는 응원이 남기는 긴 여운." },
+            ].map((s, i) => (
+              <li key={s.k} className="relative">
+                {/* 연결선 (데스크탑) */}
+                {i < 3 ? (
+                  <span
+                    aria-hidden
+                    className="absolute left-2.5 top-2.5 hidden h-px w-[calc(100%+2.5rem)] bg-gradient-to-r from-[#c9a877]/40 to-[#c9a877]/5 lg:block"
+                  />
+                ) : null}
+                <span className="relative z-10 flex h-5 w-5 items-center justify-center">
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#c9a877] shadow-[0_0_12px_2px_rgba(201,168,119,0.5)]" />
+                </span>
+                <p className="mt-4 font-mono text-[11px] tracking-[0.3em] text-[#c9a877]/70">
+                  {s.k}
+                </p>
+                <h3 className="mt-1 break-keep font-display text-lg font-bold text-ink">{s.t}</h3>
+                <p className="mt-2 break-keep text-sm leading-relaxed text-muted">{s.d}</p>
+              </li>
+            ))}
+          </ol>
+
+          {/* 당신의 자리 — 조명 별자리 벽 */}
+          <div
+            className="mt-16 overflow-hidden rounded-3xl border border-[#c9a877]/20 p-8 shadow-[0_22px_70px_-24px_rgba(0,0,0,0.9)] sm:p-12"
+            style={{
+              background:
+                "radial-gradient(130% 120% at 50% 0%, #1b150d 0%, #0b0a08 55%, #060504 100%)",
+            }}
+          >
+            <p className="text-center font-mono text-[10px] uppercase tracking-[0.3em] text-[#c9a877]">
+              The Wall of Supporters
+            </p>
+            {/* 별자리 점들 + 당신의 빈 자리 */}
+            <div className="mx-auto mt-8 flex max-w-xl flex-wrap items-center justify-center gap-5">
+              {Array.from({ length: 23 }).map((_, i) => (
+                <span
+                  key={i}
+                  className="h-3 w-3 rounded-full bg-[#c9a877]/70 shadow-[0_0_10px_1px_rgba(201,168,119,0.35)]"
+                />
+              ))}
+              {/* 당신의 자리 — 비어 있는 골드 링(점멸) */}
+              <span className="relative flex h-6 w-6 items-center justify-center">
+                <span className="absolute h-6 w-6 animate-ping rounded-full border border-[#c9a877]/60" />
+                <span className="h-5 w-5 rounded-full border-2 border-dashed border-[#c9a877]" />
+              </span>
+            </div>
+            <p className="mt-9 text-center font-display text-xl font-bold text-white sm:text-2xl">
+              다음 자리는, 당신입니다
+            </p>
+            <p className="mx-auto mt-3 max-w-md break-keep text-center text-sm leading-relaxed text-white/55">
+              이 벽의 빈 자리 하나는 아직 이름이 새겨지지 않았습니다. 추천과 검증을 거친 다음 한 분 —
+              그 자리가 당신을 기다립니다.
+            </p>
+          </div>
+        </div>
+      </Section>
+
       {/* 11. 마무리 (CTA) */}
       <section className="relative overflow-hidden bg-court-gradient py-24 sm:py-36">
         {/* 석양 코트를 함께 걸어나가는 어른과 선수 — CTA 배경 */}
