@@ -7,10 +7,10 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 export const SUPPORTER_MONTHLY_FEE = 30_000;
 
 /**
- * 신청 현황 '목표 인원'. 신청자 수가 이 값에 도달하면 100%.
- * 목표치를 바꾸려면 이 값만 수정하면 됩니다. (금액은 현황에 노출하지 않음)
+ * 서포터즈 '정원'(한정 인원). 추천·검증을 거친 분들만 함께하는 소수 정예 멤버십.
+ * 정원을 바꾸려면 이 값만 수정하면 됩니다. (금액은 현황에 노출하지 않음)
  */
-export const SUPPORTER_GOAL_COUNT = 30;
+export const SUPPORTER_CAPACITY = 50;
 
 /** 활동 시작일(안내 문구용) */
 export const SUPPORTER_START_DATE = "2027년 2월 1일";
@@ -34,23 +34,27 @@ export const INTEREST_OPTIONS = [
   "기타",
 ] as const;
 
-export type SupporterFunding = {
-  /** 신청 인원 */
+export type SupporterRoster = {
+  /** 현재 합류 인원 */
   count: number;
-  /** 목표 인원 */
-  goal: number;
-  /** 달성률(정수 %, 100 초과 가능) */
+  /** 정원(한정 인원) */
+  capacity: number;
+  /** 잔여 석(0 미만 방지) */
+  remaining: number;
+  /** 정원 대비 채움 비율(0~100으로 클램프) */
   percent: number;
-  /** 목표 도달/초과 여부 */
-  exceeded: boolean;
+  /** 정원 마감 여부 */
+  full: boolean;
 };
 
-/** 신청 인원으로 현황 지표(인원형)를 계산한다. */
-export function computeFunding(count: number): SupporterFunding {
+/** 현재 인원으로 정원 현황(잔여석)을 계산한다. */
+export function computeRoster(count: number): SupporterRoster {
+  const capacity = SUPPORTER_CAPACITY;
   const safeCount = Number.isFinite(count) && count > 0 ? Math.floor(count) : 0;
-  const goal = SUPPORTER_GOAL_COUNT;
-  const percent = goal > 0 ? Math.round((safeCount / goal) * 100) : 0;
-  return { count: safeCount, goal, percent, exceeded: safeCount >= goal };
+  const remaining = Math.max(capacity - safeCount, 0);
+  const percent =
+    capacity > 0 ? Math.min(Math.round((safeCount / capacity) * 100), 100) : 0;
+  return { count: safeCount, capacity, remaining, percent, full: safeCount >= capacity };
 }
 
 /** 금액 포맷(원). */

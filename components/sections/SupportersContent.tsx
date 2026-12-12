@@ -209,7 +209,12 @@ export function SupportersContent({
       <Section>
         <div className="mx-auto max-w-5xl">
           <SectionHeading
-            title="성장을 직접 확인하는 ‘GCM 선수 뉴스레터’"
+            title={
+              <>
+                성장을 직접 확인하는
+                <br className="hidden sm:block" /> &lsquo;GCM 선수 뉴스레터&rsquo;
+              </>
+            }
             lead="내 응원이 아이들에게 어떤 변화를 만들었는지 정기 소식지로 생생하게 전해드립니다."
           />
           <div className="mt-12 grid gap-5 sm:grid-cols-3">
@@ -356,7 +361,15 @@ export function SupportersContent({
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-court-bright">
                   Official Partner · 단독 협의중
                 </p>
-                <p className="mt-3 font-display text-3xl font-extrabold text-ink">Wilson</p>
+                <div className="mx-auto mt-4 flex items-center justify-center rounded-2xl bg-white px-6 py-7">
+                  <Image
+                    src="/img/partners/wilson.webp"
+                    alt="Wilson"
+                    width={240}
+                    height={109}
+                    className="h-12 w-auto object-contain"
+                  />
+                </div>
               </div>
               <div className="mt-4 grid grid-cols-3 gap-3">
                 {["파트너 02", "파트너 03", "파트너 04"].map((p) => (

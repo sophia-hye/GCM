@@ -1,67 +1,75 @@
-import { computeFunding } from "@/lib/supporters-apply";
+import { computeRoster } from "@/lib/supporters-apply";
+
+const GOLD = "#c9a877";
 
 /**
- * 서포터즈 신청 현황 — 인원형 progress bar.
- * 신청자 수가 '목표 인원'을 채우는 달성률만 표시(금액 비노출), 초과 시 "250% 목표 달성" 식.
- * light=true 는 어두운 배경(Gate 히어로) 위에서 밝은 텍스트/트랙을 쓴다.
+ * 서포터즈 정원 현황 — 다크 프리미엄 '좌석 배치도' 카드.
+ * '목표/달성'이 아니라 '전국 한정 N석'의 초대형 멤버십 톤(금액 비노출, 기밀문서 무드).
+ * 어두운 히어로 위에서도, 크림색 회원 페이지 위에서도 자체 배경으로 프리미엄하게 뜬다.
+ * (light prop은 하위호환용으로 받되 사용하지 않음)
  */
-export function SupportersFunding({
-  count,
-  light = false,
-}: {
-  count: number;
-  light?: boolean;
-}) {
-  const f = computeFunding(count);
-  const fill = Math.min(Math.max(f.percent, 0), 100);
-
-  const labelMuted = light ? "text-white/70" : "text-muted";
-  const labelStrong = light ? "text-white" : "text-ink";
-  const accent = light ? "text-lime" : "text-court";
-  const track = light ? "bg-white/20" : "bg-court/15";
-  const fillColor = light ? "bg-lime" : "bg-court";
-  const cardBorder = light ? "border-white/20 bg-white/5" : "border-line bg-card/50";
+export function SupportersFunding({ count }: { count: number; light?: boolean }) {
+  const r = computeRoster(count);
 
   return (
-    <div
-      className={`mx-auto w-full max-w-md rounded-2xl border ${cardBorder} p-5 text-left backdrop-blur-sm`}
-    >
-      <div className="flex items-end justify-between gap-3">
+    <div className="mx-auto w-full max-w-md overflow-hidden rounded-2xl border border-[#c9a877]/25 bg-[#14110c] p-5 text-left shadow-[0_10px_45px_-15px_rgba(0,0,0,0.7)]">
+      <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.3em]">
+        <span className="text-[#c9a877]">Members Only</span>
+        <span className="text-white/30">REF · GCM-SUP-{r.capacity}</span>
+      </div>
+
+      <div className="mt-4 flex items-end justify-between gap-3">
         <div>
-          <p className={`text-[11px] font-semibold uppercase tracking-[0.2em] ${accent}`}>
-            신청 현황
+          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/45">
+            전국 한정 정원
           </p>
-          <p className={`mt-1.5 font-display text-3xl font-bold leading-none ${labelStrong}`}>
-            {f.percent}
-            <span className="text-xl">%</span>{" "}
-            <span className={`text-sm font-semibold ${accent}`}>
-              {f.exceeded ? "목표 달성 🎉" : "달성"}
+          <p className="mt-1.5 font-display text-4xl font-bold leading-none text-white">
+            {r.count.toLocaleString("ko-KR")}
+            <span className="text-xl text-white/35">
+              /{r.capacity.toLocaleString("ko-KR")}
             </span>
           </p>
         </div>
-        <div className={`text-right text-xs leading-relaxed ${labelMuted}`}>
-          현재 <b className={labelStrong}>{f.count.toLocaleString("ko-KR")}명</b> 참여
+        <div className="text-right">
+          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/40">
+            {r.full ? "마감" : "잔여"}
+          </p>
+          <p className="mt-1 font-display text-2xl font-bold" style={{ color: GOLD }}>
+            {r.full ? "0" : r.remaining.toLocaleString("ko-KR")}
+            <span className="text-sm">석</span>
+          </p>
         </div>
       </div>
 
+      {/* 좌석 배치도 — 정원만큼의 칸, 채워진 자리는 골드 */}
       <div
-        className={`mt-3 h-3 w-full overflow-hidden rounded-full ${track}`}
+        className="mt-4 grid gap-[3px]"
+        style={{
+          gridTemplateColumns: `repeat(${Math.min(r.capacity, 25)}, minmax(0, 1fr))`,
+        }}
         role="progressbar"
         aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={fill}
-        aria-label={`서포터즈 신청 현황 ${f.percent}% 달성`}
+        aria-valuemax={r.capacity}
+        aria-valuenow={r.count}
+        aria-label={`전국 한정 ${r.capacity}석 중 ${r.count}석 합류`}
       >
-        <div
-          className={`h-full rounded-full ${fillColor} transition-[width] duration-700 ease-out`}
-          style={{ width: `${fill}%` }}
-        />
+        {Array.from({ length: r.capacity }).map((_, i) => (
+          <span
+            key={i}
+            className="h-4 rounded-[2px]"
+            style={{
+              background:
+                i < r.count
+                  ? "linear-gradient(180deg,#e2c68c,#b8935a)"
+                  : "rgba(255,255,255,0.08)",
+            }}
+          />
+        ))}
       </div>
 
-      <div className={`mt-2 flex items-center justify-between text-[11px] ${labelMuted}`}>
-        <span>현재 {f.count.toLocaleString("ko-KR")}명</span>
-        <span>목표 {f.goal.toLocaleString("ko-KR")}명</span>
-      </div>
+      <p className="mt-4 break-keep text-[11px] leading-relaxed text-white/45">
+        추천과 검증을 거친 분들만 합류하는 소수 정예 멤버십입니다.
+      </p>
     </div>
   );
 }

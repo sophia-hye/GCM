@@ -24,7 +24,7 @@ export function RequestSupporterButton({
       <button
         type="submit"
         disabled={pending}
-        className="inline-flex items-center justify-center gap-2 rounded-full bg-court px-7 py-3.5 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-60"
+        className="inline-flex items-center justify-center gap-2 rounded-full bg-[#c9a877] px-7 py-3.5 text-sm font-semibold text-[#1a1610] transition-colors hover:bg-[#d8bd8c] disabled:opacity-60"
       >
         {pending ? pendingLabel : label}
       </button>

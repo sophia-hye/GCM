@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { pageMetadata } from "@/lib/page-metadata";
-import { Container, Button } from "@/components/ui";
+import { Container } from "@/components/ui";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { SupporterApplyForm } from "@/components/SupporterApplyForm";
 import {
   SUPPORTER_MONTHLY_FEE,
   SUPPORTER_START_DATE,
+  SUPPORTER_CAPACITY,
   formatWon,
 } from "@/lib/supporters-apply";
 
@@ -23,11 +25,23 @@ export async function generateMetadata(): Promise<Metadata> {
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="pt-16">
+    <div className="supporters-vip min-h-screen pt-16">
       <Container className="py-14 sm:py-20">
         <div className="mx-auto max-w-2xl">{children}</div>
       </Container>
     </div>
+  );
+}
+
+/** 골드 초대장 CTA */
+function VipButton({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <Link
+      href={href}
+      className="inline-flex items-center justify-center gap-2 rounded-full bg-[#c9a877] px-8 py-3.5 text-sm font-semibold text-[#1a1610] shadow-[0_8px_30px_-8px_rgba(201,168,119,0.5)] transition-colors hover:bg-[#d8bd8c]"
+    >
+      {children}
+    </Link>
   );
 }
 
@@ -47,8 +61,8 @@ function IntroCard() {
           선수들의 꿈과 도전을 응원하고, 더 나은 성장 환경을 함께 만들어가는 GCM 서포터즈입니다.
         </p>
         <p className="mt-3 break-keep rounded-lg border border-court/20 bg-court/[0.04] px-4 py-3 text-xs leading-relaxed text-court">
-          GCM 서포터즈는 한정된 정원 안에서 추천을 바탕으로 함께할 분을 모십니다. 신청해 주시면
-          확인 후 개별적으로 안내드리겠습니다.
+          GCM 서포터즈는 추천과 검증을 거친 분들만 함께하는 <b>정원 {SUPPORTER_CAPACITY}명 한정</b>{" "}
+          소수 정예 멤버십입니다. 신청해 주시면 확인 후 개별적으로 안내드리겠습니다.
         </p>
         <ul className="mt-4 space-y-1.5 text-sm text-ink/85">
           <li>
@@ -105,9 +119,7 @@ export default async function SupporterApplyPage({
             <p className="font-display font-bold text-court">GCM SUPPORTERS</p>
           </div>
           <div className="mt-7">
-            <Button href="/supporters" variant="court">
-              서포터즈 페이지로
-            </Button>
+            <VipButton href="/supporters">서포터즈 페이지로</VipButton>
           </div>
         </div>
       </Shell>
@@ -143,9 +155,7 @@ export default async function SupporterApplyPage({
             드리겠습니다. 함께해 주셔서 감사합니다.
           </p>
           <div className="mt-7">
-            <Button href="/supporters" variant="court">
-              서포터즈 페이지로
-            </Button>
+            <VipButton href="/supporters">서포터즈 페이지로</VipButton>
           </div>
         </div>
       </Shell>

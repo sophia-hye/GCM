@@ -14,7 +14,7 @@ import {
 } from "@/lib/supporters-apply";
 
 const FIELD =
-  "w-full rounded-lg border border-line bg-white px-3 py-2.5 text-sm text-ink outline-none focus:border-court-bright";
+  "w-full rounded-lg border border-[#c9a877]/25 bg-white/[0.04] px-3 py-2.5 text-sm text-[#f3ece0] outline-none placeholder:text-white/30 focus:border-[#c9a877]";
 const SECTION = "rounded-2xl border border-line bg-card/40 p-6";
 const SECTION_TITLE = "font-display text-lg font-bold text-ink";
 const LABEL = "mb-1.5 block text-xs font-semibold text-muted";
@@ -122,7 +122,7 @@ export function SupporterApplyForm({ defaultEmail = "" }: { defaultEmail?: strin
               {INTEREST_OPTIONS.map((it) => (
                 <label
                   key={it}
-                  className="flex cursor-pointer items-center gap-2 rounded-lg border border-line bg-white px-3 py-2.5 text-sm text-ink"
+                  className="flex cursor-pointer items-center gap-2 rounded-lg border border-line bg-white/[0.04] px-3 py-2.5 text-sm text-ink"
                 >
                   <input type="checkbox" name="interests" value={it} className="h-4 w-4 accent-court" />
                   {it}
@@ -145,7 +145,7 @@ export function SupporterApplyForm({ defaultEmail = "" }: { defaultEmail?: strin
             name="agree_start"
             label={`${SUPPORTER_START_DATE}부터 활동이 시작되는 것에 동의합니다.`}
           />
-          <div className="rounded-lg border border-line bg-white/60 p-4">
+          <div className="rounded-lg border border-line bg-white/[0.04] p-4">
             <p className="text-sm font-semibold text-ink">서포터즈 회비의 투명한 운영 원칙</p>
             <ul className="mt-2 space-y-1 text-xs leading-relaxed text-ink/80">
               <li>· 회원 중 회계 담당자를 선출합니다.</li>
@@ -163,7 +163,7 @@ export function SupporterApplyForm({ defaultEmail = "" }: { defaultEmail?: strin
       {/* 4. 개인정보 수집 및 이용 동의 */}
       <fieldset className={SECTION}>
         <legend className={SECTION_TITLE}>4. 개인정보 수집 및 이용 동의</legend>
-        <div className="mt-4 rounded-lg border border-line bg-white/60 p-4 text-xs leading-relaxed text-ink/80">
+        <div className="mt-4 rounded-lg border border-line bg-white/[0.04] p-4 text-xs leading-relaxed text-ink/80">
           <p>
             <b className="text-ink">수집 목적:</b> 서포터즈 가입 및 회원 관리
           </p>
@@ -188,7 +188,7 @@ export function SupporterApplyForm({ defaultEmail = "" }: { defaultEmail?: strin
       <button
         type="submit"
         disabled={pending}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-court px-7 py-3.5 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-60 sm:w-auto"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#c9a877] px-7 py-3.5 text-sm font-semibold text-[#1a1610] transition-colors hover:bg-[#d8bd8c] disabled:opacity-60 sm:w-auto"
       >
         {pending ? "제출 중..." : "가입 신청하기"}
       </button>
