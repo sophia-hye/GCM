@@ -114,6 +114,151 @@ export async function createGalleryPost(
   return { ok: true };
 }
 
+const GALLERY_BUCKET = "gallery";
+
+/** 공개 URL에서 Storage 경로(gallery 버킷 내부)만 추출 */
+function galleryPathFromUrl(url: string): string | null {
+  const marker = `/object/public/${GALLERY_BUCKET}/`;
+  const i = url.indexOf(marker);
+  if (i === -1) return null;
+  return decodeURIComponent(url.slice(i + marker.length).split("?")[0]);
+}
+
+/** 이미지 파일들을 gallery 버킷에 올리고 공개 URL 배열을 반환 */
+async function uploadGalleryFiles(
+  admin: ReturnType<typeof createAdminClient>,
+  folder: string,
+  files: File[],
+): Promise<{ urls: string[]; error?: string }> {
+  const urls: string[] = [];
+  for (const file of files) {
+    if (!file.type.startsWith("image/")) {
+      return { urls, error: "이미지 파일만 업로드할 수 있습니다." };
+    }
+    const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
+    const path = `${folder}/${crypto.randomUUID()}.${ext}`;
+    const buffer = Buffer.from(await file.arrayBuffer());
+    const { error: upErr } = await admin.storage
+      .from(GALLERY_BUCKET)
+      .upload(path, buffer, { contentType: file.type, upsert: false });
+    if (upErr) return { urls, error: `이미지 업로드 실패: ${upErr.message}` };
+    const { data: pub } = admin.storage.from(GALLERY_BUCKET).getPublicUrl(path);
+    urls.push(pub.publicUrl);
+  }
+  return { urls };
+}
+
+/** 더 이상 쓰지 않는 갤러리 이미지를 Storage 에서 정리 (실패해도 글 저장에는 영향 없음) */
+async function removeGalleryFiles(
+  admin: ReturnType<typeof createAdminClient>,
+  urls: string[],
+) {
+  const paths = urls.map(galleryPathFromUrl).filter((p): p is string => !!p);
+  if (paths.length > 0) {
+    await admin.storage.from(GALLERY_BUCKET).remove(paths);
+  }
+}
+
+/**
+ * 갤러리 글 수정 — 제목/내용 변경, 기존 사진 중 남길 것(keep) 선택, 새 사진 추가.
+ * 빠진 기존 사진은 Storage 에서도 삭제.
+ */
+export async function updateGalleryPost(
+  _prev: AdminState,
+  formData: FormData,
+): Promise<AdminState> {
+  if (!isAdminConfigured()) {
+    return { error: "service_role 키가 필요합니다. .env.local을 확인해 주세요." };
+  }
+  if (!(await requireAdmin())) {
+    return { error: "관리자 로그인이 필요합니다. 다시 로그인해 주세요." };
+  }
+
+  const id = String(formData.get("id") ?? "");
+  const title = String(formData.get("title") ?? "").trim();
+  const body = String(formData.get("body") ?? "").trim();
+  const keep = formData.getAll("keep").map(String);
+  const files = formData
+    .getAll("images")
+    .filter((f): f is File => f instanceof File && f.size > 0);
+
+  if (!id) return { error: "잘못된 요청입니다." };
+  if (!title) return { error: "제목을 입력해 주세요." };
+
+  const admin = createAdminClient();
+  const { data: current, error: readErr } = await admin
+    .from("gcm_gallery")
+    .select("images")
+    .eq("id", id)
+    .maybeSingle();
+  if (readErr || !current) return { error: "글을 찾을 수 없습니다. 새로고침 후 다시 시도해 주세요." };
+
+  const existing = (current.images ?? []) as string[];
+  // 기존 순서를 유지하면서, 원래 이 글에 있던 URL만 남김
+  const kept = existing.filter((u) => keep.includes(u));
+  if (kept.length + files.length === 0) {
+    return { error: "사진을 1장 이상 남기거나 새로 추가해 주세요." };
+  }
+
+  const folder = galleryPathFromUrl(existing[0] ?? "")?.split("/")[0] || crypto.randomUUID();
+  const { urls: added, error: upErr } = await uploadGalleryFiles(admin, folder, files);
+  if (upErr) {
+    await removeGalleryFiles(admin, added);
+    return { error: upErr };
+  }
+
+  const { error } = await admin
+    .from("gcm_gallery")
+    .update({ title, body: body || null, images: [...kept, ...added] })
+    .eq("id", id);
+  if (error) {
+    await removeGalleryFiles(admin, added);
+    return { error: "저장에 실패했습니다: " + error.message };
+  }
+
+  await removeGalleryFiles(
+    admin,
+    existing.filter((u) => !kept.includes(u)),
+  );
+
+  revalidatePath("/admin/gallery");
+  revalidatePath("/gallery");
+  return { ok: true };
+}
+
+/** 갤러리 글 공개/비공개 전환 */
+export async function setGalleryPublished(
+  id: string,
+  published: boolean,
+): Promise<AdminState> {
+  if (!(await requireAdmin())) return { error: "권한이 없습니다." };
+  if (!id) return { error: "잘못된 요청입니다." };
+  const admin = createAdminClient();
+  const { error } = await admin.from("gcm_gallery").update({ published }).eq("id", id);
+  if (error) return { error: "변경 실패: " + error.message };
+  revalidatePath("/admin/gallery");
+  revalidatePath("/gallery");
+  return { ok: true };
+}
+
+/** 갤러리 글 삭제 — 글과 함께 Storage 의 사진도 정리 */
+export async function deleteGalleryPost(id: string): Promise<AdminState> {
+  if (!(await requireAdmin())) return { error: "권한이 없습니다." };
+  if (!id) return { error: "잘못된 요청입니다." };
+  const admin = createAdminClient();
+  const { data: current } = await admin
+    .from("gcm_gallery")
+    .select("images")
+    .eq("id", id)
+    .maybeSingle();
+  const { error } = await admin.from("gcm_gallery").delete().eq("id", id);
+  if (error) return { error: "삭제 실패: " + error.message };
+  await removeGalleryFiles(admin, (current?.images ?? []) as string[]);
+  revalidatePath("/admin/gallery");
+  revalidatePath("/gallery");
+  return { ok: true };
+}
+
 /** 문의 상태 변경 (고객관리) */
 export async function updateInquiryStatus(formData: FormData): Promise<void> {
   if (!(await requireAdmin())) return;

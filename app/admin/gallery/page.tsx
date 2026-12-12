@@ -1,24 +1,17 @@
-import Image from "next/image";
 import { createClient } from "@/lib/supabase/server";
 import { GalleryAdminForm } from "./GalleryAdminForm";
+import { GalleryPostRow, type GalleryAdminRow } from "./GalleryPostRow";
 
 export const metadata = { title: "갤러리 관리 | GCM" };
-
-type GalleryRow = {
-  id: string;
-  title: string;
-  images: string[];
-  created_at: string;
-};
 
 export default async function AdminGalleryPage() {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("gcm_gallery")
-    .select("id, title, images, created_at")
+    .select("id, title, body, images, published, created_at")
     .order("created_at", { ascending: false });
 
-  const posts = (data ?? []) as GalleryRow[];
+  const posts = (data ?? []) as GalleryAdminRow[];
 
   return (
     <div>
@@ -46,29 +39,7 @@ export default async function AdminGalleryPage() {
           ) : (
             <ul className="mt-4 space-y-4">
               {posts.map((post) => (
-                <li
-                  key={post.id}
-                  className="flex items-center gap-4 rounded-xl border border-line bg-card p-4"
-                >
-                  <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-court-deep">
-                    {post.images[0] ? (
-                      <Image
-                        src={post.images[0]}
-                        alt={post.title}
-                        fill
-                        sizes="64px"
-                        className="object-cover"
-                      />
-                    ) : null}
-                  </div>
-                  <div className="min-w-0">
-                    <p className="truncate font-semibold">{post.title}</p>
-                    <p className="text-xs text-muted">
-                      이미지 {post.images.length}장 ·{" "}
-                      {new Date(post.created_at).toLocaleDateString("ko-KR")}
-                    </p>
-                  </div>
-                </li>
+                <GalleryPostRow key={post.id} post={post} />
               ))}
             </ul>
           )}
