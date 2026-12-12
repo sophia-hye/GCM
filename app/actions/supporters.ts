@@ -64,6 +64,7 @@ export async function submitSupporterApplication(
   const email = String(formData.get("email") ?? "").trim() || null;
   const relation = String(formData.get("relation") ?? "").trim() || null;
   const relationOther = String(formData.get("relation_other") ?? "").trim() || null;
+  const referrer = String(formData.get("referrer") ?? "").trim() || null;
   const reason = String(formData.get("reason") ?? "").trim() || null;
   const interests = formData
     .getAll("interests")
@@ -89,6 +90,7 @@ export async function submitSupporterApplication(
     email,
     relation,
     relation_other: relation === "기타" ? relationOther : null,
+    referrer,
     reason,
     interests,
     agree_fee: agreeFee,

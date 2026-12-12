@@ -1,8 +1,8 @@
-import { computeFunding, formatWon } from "@/lib/supporters-apply";
+import { computeFunding } from "@/lib/supporters-apply";
 
 /**
- * 서포터즈 신청 현황 — 펀딩형 progress bar(공개).
- * 인원 × 월회비로 '목표 금액'을 채우고, 초과 시 "250% 목표 달성" 식으로 표시한다.
+ * 서포터즈 신청 현황 — 인원형 progress bar.
+ * 신청자 수가 '목표 인원'을 채우는 달성률만 표시(금액 비노출), 초과 시 "250% 목표 달성" 식.
  * light=true 는 어두운 배경(Gate 히어로) 위에서 밝은 텍스트/트랙을 쓴다.
  */
 export function SupportersFunding({
@@ -41,7 +41,6 @@ export function SupportersFunding({
         </div>
         <div className={`text-right text-xs leading-relaxed ${labelMuted}`}>
           현재 <b className={labelStrong}>{f.count.toLocaleString("ko-KR")}명</b> 참여
-          <br />월 {formatWon(f.amount)}
         </div>
       </div>
 
@@ -60,8 +59,8 @@ export function SupportersFunding({
       </div>
 
       <div className={`mt-2 flex items-center justify-between text-[11px] ${labelMuted}`}>
-        <span>월 {formatWon(f.amount)}</span>
-        <span>목표 월 {formatWon(f.goal)}</span>
+        <span>현재 {f.count.toLocaleString("ko-KR")}명</span>
+        <span>목표 {f.goal.toLocaleString("ko-KR")}명</span>
       </div>
     </div>
   );

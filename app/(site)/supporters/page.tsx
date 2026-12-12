@@ -81,11 +81,14 @@ function Gate({
             GCM 공식 서포터즈 안내는 <b className="text-white">로그인 후 관리자 승인</b>을 받은
             서포터즈에게만 공개됩니다.
           </p>
+          <p className="mx-auto mt-3 max-w-xl break-keep text-sm leading-relaxed text-white/70 drop-shadow-sm">
+            한정된 정원 안에서 추천을 바탕으로 함께할 분을 모시는 소규모 공동체입니다.
+          </p>
           {children ? <div className="mt-8">{children}</div> : null}
 
-          {typeof count === "number" ? (
+          {typeof count === "number" || (applyHref && applyLabel) ? (
             <div className="mt-12 space-y-6">
-              <SupportersFunding count={count} light />
+              {typeof count === "number" ? <SupportersFunding count={count} light /> : null}
               {applyHref && applyLabel ? (
                 <div>
                   <Button href={applyHref} variant="lime">
@@ -117,7 +120,6 @@ export default async function SupportersPage() {
   }
 
   const supabase = await createClient();
-  const applicationCount = await getSupporterApplicationCount(supabase);
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -128,22 +130,29 @@ export default async function SupportersPage() {
   const applyHref = loggedIn ? "/supporters/apply" : "/login?next=/supporters";
   const applyLabel = loggedIn ? "GCM 서포터즈 가입 신청하기" : "로그인하고 서포터즈 신청하기";
   const applyNote = loggedIn
-    ? "신청 현황은 누구나 확인할 수 있어요."
+    ? "가입 신청 후 신청 현황을 확인하실 수 있어요."
     : "로그인 후 가입 신청서를 작성하실 수 있어요. 처음이시면 로그인 페이지에서 회원가입도 가능합니다.";
 
-  // 1) 비로그인 → 로그인 유도(단일 버튼)
+  // 1) 비로그인 → 로그인 유도(현황은 비공개)
   if (!user) {
     return (
-      <Gate
-        count={applicationCount}
-        applyHref={applyHref}
-        applyLabel={applyLabel}
-        applyNote={applyNote}
-      />
+      <Gate applyHref={applyHref} applyLabel={applyLabel} applyNote={applyNote} />
     );
   }
 
+  // 신청 현황(금액·인원)은 '가입 신청서를 낸 사람'과 관리자에게만 공개한다.
+  const { data: myApplication } = await supabase
+    .from("gcm_supporter_applications")
+    .select("id")
+    .eq("user_id", user.id)
+    .maybeSingle();
+  const hasApplied = Boolean(myApplication);
+
   const access = await getSupporterAccess(supabase, user.id);
+  const showFunding = hasApplied || access.isAdmin;
+  const fundingCount = showFunding
+    ? await getSupporterApplicationCount(supabase)
+    : undefined;
 
   // 2) 승인됨(또는 관리자) → 본문 + 워터마크
   if (access.canView) {
@@ -163,11 +172,13 @@ export default async function SupportersPage() {
         </div>
         <SupportersContent
           afterHero={
-            <div className="bg-base">
-              <div className="mx-auto max-w-5xl px-5 py-12 sm:px-8">
-                <SupportersFunding count={applicationCount} />
+            showFunding ? (
+              <div className="bg-base">
+                <div className="mx-auto max-w-5xl px-5 py-12 sm:px-8">
+                  <SupportersFunding count={fundingCount ?? 0} />
+                </div>
               </div>
-            </div>
+            ) : undefined
           }
           ctaButton={
             <Button href={applyHref} variant="lime">
@@ -183,7 +194,7 @@ export default async function SupportersPage() {
   if (access.status === "pending") {
     return (
       <Gate
-        count={applicationCount}
+        count={fundingCount}
         applyHref={applyHref}
         applyLabel={applyLabel}
         applyNote={applyNote}
@@ -202,7 +213,7 @@ export default async function SupportersPage() {
   // 4) 미신청 / 반려 → 열람 신청
   return (
     <Gate
-      count={applicationCount}
+      count={fundingCount}
       applyHref={applyHref}
       applyLabel={applyLabel}
       applyNote={applyNote}
