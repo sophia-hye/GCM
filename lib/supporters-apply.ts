@@ -3,15 +3,14 @@
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-/** 월 정기 회비(원) */
+/** 월 정기 회비(원) — 신청서/안내 문구용(현황 바에는 노출하지 않음) */
 export const SUPPORTER_MONTHLY_FEE = 30_000;
 
 /**
- * 신청 현황(펀딩) '목표 금액' — 월 기준.
- * 회비 30,000원 기준이라 100명 = 월 300만원 = 100%.
- * 목표치를 바꾸려면 이 값만 수정하면 됩니다.
+ * 신청 현황 '목표 인원'. 신청자 수가 이 값에 도달하면 100%.
+ * 목표치를 바꾸려면 이 값만 수정하면 됩니다. (금액은 현황에 노출하지 않음)
  */
-export const SUPPORTER_GOAL_AMOUNT = 3_000_000;
+export const SUPPORTER_GOAL_COUNT = 30;
 
 /** 활동 시작일(안내 문구용) */
 export const SUPPORTER_START_DATE = "2027년 2월 1일";
@@ -38,9 +37,7 @@ export const INTEREST_OPTIONS = [
 export type SupporterFunding = {
   /** 신청 인원 */
   count: number;
-  /** 현재 모인 월 금액(= 인원 × 회비) */
-  amount: number;
-  /** 목표 월 금액 */
+  /** 목표 인원 */
   goal: number;
   /** 달성률(정수 %, 100 초과 가능) */
   percent: number;
@@ -48,13 +45,12 @@ export type SupporterFunding = {
   exceeded: boolean;
 };
 
-/** 신청 인원으로 펀딩 지표를 계산한다. */
+/** 신청 인원으로 현황 지표(인원형)를 계산한다. */
 export function computeFunding(count: number): SupporterFunding {
   const safeCount = Number.isFinite(count) && count > 0 ? Math.floor(count) : 0;
-  const amount = safeCount * SUPPORTER_MONTHLY_FEE;
-  const goal = SUPPORTER_GOAL_AMOUNT;
-  const percent = goal > 0 ? Math.round((amount / goal) * 100) : 0;
-  return { count: safeCount, amount, goal, percent, exceeded: amount >= goal };
+  const goal = SUPPORTER_GOAL_COUNT;
+  const percent = goal > 0 ? Math.round((safeCount / goal) * 100) : 0;
+  return { count: safeCount, goal, percent, exceeded: safeCount >= goal };
 }
 
 /** 금액 포맷(원). */
