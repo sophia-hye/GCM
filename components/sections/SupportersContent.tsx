@@ -209,7 +209,12 @@ export function SupportersContent({
       <Section>
         <div className="mx-auto max-w-5xl">
           <SectionHeading
-            title="성장을 직접 확인하는 ‘GCM 선수 뉴스레터’"
+            title={
+              <>
+                성장을 직접 확인하는
+                <br className="hidden sm:block" /> &lsquo;GCM 선수 뉴스레터&rsquo;
+              </>
+            }
             lead="내 응원이 아이들에게 어떤 변화를 만들었는지 정기 소식지로 생생하게 전해드립니다."
           />
           <div className="mt-12 grid gap-5 sm:grid-cols-3">
