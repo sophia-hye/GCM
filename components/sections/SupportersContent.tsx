@@ -477,6 +477,25 @@ export function SupportersContent({
               그 자리가 당신을 기다립니다.
             </p>
           </div>
+
+          {/* Someday · GCM Legacy Walk — 디지털 벽 → 언젠가 실제 공간으로(은연중에, 약속이 아닌 비전) */}
+          <div className="mx-auto mt-10 max-w-2xl border-t border-[#c9a877]/15 pt-10 text-center">
+            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#c9a877]/70">
+              Someday · GCM Legacy Walk
+            </p>
+            <p
+              className="mt-5 break-keep font-display text-lg font-semibold leading-relaxed sm:text-xl"
+              style={{
+                color: "#efe6d4",
+                textShadow: "0 1px 0 rgba(0,0,0,0.65), 0 -1px 0 rgba(255,255,255,0.06)",
+              }}
+            >
+              언젠가 GCM의 코트 곁에, 함께해주신 분들의 이름을 새긴 길을 그려봅니다.
+            </p>
+            <p className="mx-auto mt-3 max-w-md break-keep text-sm leading-relaxed text-white/45">
+              지금 이 디지털 벽에 새겨지는 이름이, 그 첫 장입니다.
+            </p>
+          </div>
         </div>
       </Section>
 
