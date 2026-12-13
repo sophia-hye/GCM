@@ -63,10 +63,10 @@ export default async function GalleryPage() {
       <div className="mx-auto max-w-6xl px-5 pt-10 sm:px-8 sm:pt-14">
         <div className="overflow-hidden rounded-3xl border border-line shadow-sm ring-1 ring-black/5">
           <Image
-            src="/img/gallery-hero.webp"
-            alt="GCM 글래스 인도어 테니스 코트"
-            width={1339}
-            height={762}
+            src="/img/gallery-hero-courts.webp"
+            alt="GCM 테니스 아카데미 코트 전경"
+            width={1664}
+            height={945}
             priority
             sizes="(max-width: 1152px) 100vw, 1152px"
             className="h-auto w-full"
