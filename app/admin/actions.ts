@@ -6,6 +6,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { isAdminConfigured } from "@/lib/supabase/env";
 import { normalizePhone, toE164 } from "@/lib/phone";
 import { FAQ_MAX } from "@/lib/faq";
+import { flattenBlockImages, type GalleryBlock } from "@/lib/gallery";
 
 export type AdminState = { ok?: boolean; error?: string };
 
@@ -58,7 +59,44 @@ export async function createMember(
   return { ok: true };
 }
 
-/** 갤러리 글 작성 — 이미지를 Storage(gallery)에 업로드하고 gcm_gallery 에 저장 */
+/**
+ * 폼에서 구간(블록)들을 파싱해 사진 업로드까지 끝낸 GalleryBlock[] 로 돌려준다.
+ * 필드 규약(구간 i):
+ *  - blockCount: 전체 구간 수
+ *  - block-${i}-heading, block-${i}-text
+ *  - block-${i}-keep: 유지할 기존 사진 URL(여러 개, 수정 시)
+ *  - block-${i}-images: 새로 추가한 사진 파일(여러 개, 클라이언트에서 압축됨)
+ */
+async function parseGalleryBlocks(
+  admin: ReturnType<typeof createAdminClient>,
+  formData: FormData,
+  folder: string,
+): Promise<{ blocks: GalleryBlock[]; added: string[]; error?: string }> {
+  const count = Number(formData.get("blockCount") ?? 0);
+  const blocks: GalleryBlock[] = [];
+  const added: string[] = [];
+
+  for (let i = 0; i < count; i++) {
+    const heading = String(formData.get(`block-${i}-heading`) ?? "").trim();
+    const text = String(formData.get(`block-${i}-text`) ?? "").trim();
+    const keep = formData.getAll(`block-${i}-keep`).map(String);
+    const files = formData
+      .getAll(`block-${i}-images`)
+      .filter((f): f is File => f instanceof File && f.size > 0);
+
+    const { urls, error } = await uploadGalleryFiles(admin, folder, files);
+    if (error) return { blocks, added, error };
+    added.push(...urls);
+
+    const images = [...keep, ...urls];
+    if (!heading && !text && images.length === 0) continue; // 빈 구간은 버림
+    blocks.push({ heading: heading || undefined, text: text || undefined, images });
+  }
+
+  return { blocks, added };
+}
+
+/** 갤러리 글 작성 — 구간(블록) 기반. 각 구간 사진을 Storage(gallery)에 올리고 blocks 로 저장 */
 export async function createGalleryPost(
   _prev: AdminState,
   formData: FormData,
@@ -71,41 +109,32 @@ export async function createGalleryPost(
   }
 
   const title = String(formData.get("title") ?? "").trim();
-  const body = String(formData.get("body") ?? "").trim();
-  const files = formData
-    .getAll("images")
-    .filter((f): f is File => f instanceof File && f.size > 0);
-
   if (!title) return { error: "제목을 입력해 주세요." };
-  if (files.length === 0) return { error: "이미지를 1장 이상 선택해 주세요." };
 
   const admin = createAdminClient();
   const folder = crypto.randomUUID();
-  const urls: string[] = [];
-
-  for (const file of files) {
-    if (!file.type.startsWith("image/")) {
-      return { error: "이미지 파일만 업로드할 수 있습니다." };
-    }
-    const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
-    const path = `${folder}/${crypto.randomUUID()}.${ext}`;
-    const buffer = Buffer.from(await file.arrayBuffer());
-    const { error: upErr } = await admin.storage
-      .from("gallery")
-      .upload(path, buffer, { contentType: file.type, upsert: false });
-    if (upErr) return { error: `이미지 업로드 실패: ${upErr.message}` };
-    const { data: pub } = admin.storage.from("gallery").getPublicUrl(path);
-    urls.push(pub.publicUrl);
+  const { blocks, added, error } = await parseGalleryBlocks(admin, formData, folder);
+  if (error) {
+    await removeGalleryFiles(admin, added);
+    return { error };
+  }
+  if (blocks.length === 0) {
+    await removeGalleryFiles(admin, added);
+    return { error: "최소 한 구간에 글이나 사진을 입력해 주세요." };
   }
 
-  const { error } = await admin
-    .from("gcm_gallery")
-    .insert({ title, body: body || null, images: urls });
+  const images = flattenBlockImages(blocks);
+  const firstText = blocks.find((b) => b.text)?.text ?? null;
 
-  if (error) {
+  const { error: insErr } = await admin
+    .from("gcm_gallery")
+    .insert({ title, body: firstText, images, blocks });
+
+  if (insErr) {
+    await removeGalleryFiles(admin, added);
     return {
       error:
-        "저장에 실패했습니다. gcm_gallery 테이블이 없으면 supabase/schema.sql의 갤러리 블록을 먼저 실행해 주세요.",
+        "저장에 실패했습니다. gcm_gallery 테이블/blocks 컬럼이 없으면 supabase/schema.sql의 갤러리 블록을 먼저 실행해 주세요.",
     };
   }
 
@@ -160,8 +189,8 @@ async function removeGalleryFiles(
 }
 
 /**
- * 갤러리 글 수정 — 제목/내용 변경, 기존 사진 중 남길 것(keep) 선택, 새 사진 추가.
- * 빠진 기존 사진은 Storage 에서도 삭제.
+ * 갤러리 글 수정 — 구간(블록) 기반.
+ * 각 구간에서 유지할 기존 사진(keep) + 새 사진을 합치고, 더 이상 쓰지 않는 사진은 Storage 에서 삭제.
  */
 export async function updateGalleryPost(
   _prev: AdminState,
@@ -176,12 +205,6 @@ export async function updateGalleryPost(
 
   const id = String(formData.get("id") ?? "");
   const title = String(formData.get("title") ?? "").trim();
-  const body = String(formData.get("body") ?? "").trim();
-  const keep = formData.getAll("keep").map(String);
-  const files = formData
-    .getAll("images")
-    .filter((f): f is File => f instanceof File && f.size > 0);
-
   if (!id) return { error: "잘못된 요청입니다." };
   if (!title) return { error: "제목을 입력해 주세요." };
 
@@ -193,32 +216,37 @@ export async function updateGalleryPost(
     .maybeSingle();
   if (readErr || !current) return { error: "글을 찾을 수 없습니다. 새로고침 후 다시 시도해 주세요." };
 
-  const existing = (current.images ?? []) as string[];
-  // 기존 순서를 유지하면서, 원래 이 글에 있던 URL만 남김
-  const kept = existing.filter((u) => keep.includes(u));
-  if (kept.length + files.length === 0) {
-    return { error: "사진을 1장 이상 남기거나 새로 추가해 주세요." };
-  }
+  const existingImages = (current.images ?? []) as string[];
+  const folder =
+    galleryPathFromUrl(existingImages[0] ?? "")?.split("/")[0] || crypto.randomUUID();
 
-  const folder = galleryPathFromUrl(existing[0] ?? "")?.split("/")[0] || crypto.randomUUID();
-  const { urls: added, error: upErr } = await uploadGalleryFiles(admin, folder, files);
-  if (upErr) {
-    await removeGalleryFiles(admin, added);
-    return { error: upErr };
-  }
-
-  const { error } = await admin
-    .from("gcm_gallery")
-    .update({ title, body: body || null, images: [...kept, ...added] })
-    .eq("id", id);
+  const { blocks, added, error } = await parseGalleryBlocks(admin, formData, folder);
   if (error) {
     await removeGalleryFiles(admin, added);
-    return { error: "저장에 실패했습니다: " + error.message };
+    return { error };
+  }
+  if (blocks.length === 0) {
+    await removeGalleryFiles(admin, added);
+    return { error: "최소 한 구간에 글이나 사진을 남겨 주세요." };
   }
 
+  const images = flattenBlockImages(blocks);
+  const firstText = blocks.find((b) => b.text)?.text ?? null;
+
+  const { error: updErr } = await admin
+    .from("gcm_gallery")
+    .update({ title, body: firstText, images, blocks })
+    .eq("id", id);
+  if (updErr) {
+    await removeGalleryFiles(admin, added);
+    return { error: "저장에 실패했습니다: " + updErr.message };
+  }
+
+  // 더 이상 쓰지 않는 기존 사진 정리
+  const kept = new Set(images);
   await removeGalleryFiles(
     admin,
-    existing.filter((u) => !kept.includes(u)),
+    existingImages.filter((u) => !kept.has(u)),
   );
 
   revalidatePath("/admin/gallery");

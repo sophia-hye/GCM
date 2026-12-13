@@ -50,7 +50,7 @@ function Gate({
 }) {
   return (
     <div className="supporters-vip pt-16">
-      <section className="relative overflow-hidden bg-[#0d0c0a]">
+      <section className="relative overflow-hidden bg-[#1a1611]">
         {/* 배경 이미지: 분위기용으로 깊게 가라앉힘(기밀문서 톤) */}
         <Image
           src="/img/supporters-hero.webp"
@@ -62,7 +62,7 @@ function Gate({
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0d0c0a]/85 via-[#0d0c0a]/70 to-[#0d0c0a]"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#1a1611]/85 via-[#1a1611]/70 to-[#1a1611]"
         />
         {/* 미세 그리드 — 암호/도큐먼트 질감 */}
         <div

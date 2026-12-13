@@ -8,7 +8,7 @@ export default async function AdminGalleryPage() {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("gcm_gallery")
-    .select("id, title, body, images, published, created_at")
+    .select("id, title, body, images, blocks, published, created_at")
     .order("created_at", { ascending: false });
 
   const posts = (data ?? []) as GalleryAdminRow[];

@@ -83,8 +83,8 @@ html:not([lang="ko"]) .break-keep {
  * 전역 토큰은 건드리지 않는다.
  */
 .supporters-vip {
-  --color-base: #0d0c0a;
-  --color-card: #16130d;
+  --color-base: #1b1712;
+  --color-card: #262019;
   --color-line: rgba(201, 168, 119, 0.18);
   --color-ink: #f3ece0;
   --color-muted: #a99f8c;
@@ -93,6 +93,8 @@ html:not([lang="ko"]) .break-keep {
   --color-court-bright: #d8bd8c;
   --color-lime: #c9a877;
   background-color: var(--color-base);
+  /* 아예 검정이 아니라 가장자리만 가라앉는 비네트(쉐이디) */
+  background-image: radial-gradient(125% 90% at 50% 26%, #2a2319 0%, #1c1712 54%, #141009 100%);
   color: var(--color-ink);
 }
 /* court 그라데이션 패널 → 딥 골드-브라운 */

@@ -38,7 +38,7 @@ export function SupportersFunding({ count }: { count: number; light?: boolean })
         className="relative overflow-hidden rounded-[13px] px-6 py-8 text-center"
         style={{
           background:
-            "radial-gradient(135% 120% at 50% 0%, #1b150d 0%, #0b0a08 55%, #060504 100%)",
+            "radial-gradient(135% 120% at 50% 0%, #2a2318 0%, #1d1812 55%, #161109 100%)",
         }}
       >
         {/* 내부 음각 프레임 */}
