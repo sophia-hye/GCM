@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { pageMetadata } from "@/lib/page-metadata";
 import { PageJsonLd } from "@/components/PageJsonLd";
 import { Gallery, type GalleryPost } from "@/components/sections/Gallery";
@@ -59,6 +60,19 @@ export default async function GalleryPage() {
         })}
         path="/gallery"
       />
+      <div className="mx-auto max-w-6xl px-5 pt-10 sm:px-8 sm:pt-14">
+        <div className="overflow-hidden rounded-3xl border border-line shadow-sm ring-1 ring-black/5">
+          <Image
+            src="/img/gallery-hero.webp"
+            alt="GCM 글래스 인도어 테니스 코트"
+            width={1339}
+            height={762}
+            priority
+            sizes="(max-width: 1152px) 100vw, 1152px"
+            className="h-auto w-full"
+          />
+        </div>
+      </div>
       <Gallery posts={posts} locale={locale} />
     </div>
   );
