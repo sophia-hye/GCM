@@ -449,7 +449,7 @@ export function SupportersContent({
             className="mt-16 overflow-hidden rounded-3xl border border-[#c9a877]/20 p-8 shadow-[0_22px_70px_-24px_rgba(0,0,0,0.9)] sm:p-12"
             style={{
               background:
-                "radial-gradient(130% 120% at 50% 0%, #1b150d 0%, #0b0a08 55%, #060504 100%)",
+                "radial-gradient(130% 120% at 50% 0%, #2a2318 0%, #1d1812 55%, #161109 100%)",
             }}
           >
             <p className="text-center font-mono text-[10px] uppercase tracking-[0.3em] text-[#c9a877]">
