@@ -5,6 +5,10 @@
 const HANDLE = "gcm_tennis";
 const PROFILE_URL = `https://www.instagram.com/${HANDLE}/`;
 
+// Behold(behold.so)에서 @gcm_tennis 피드를 만든 뒤 받은 Feed ID 를 아래 따옴표 안에 넣으면
+// 환경변수 설정 없이 바로 실시간 피드가 켜진다. (환경변수 BEHOLD_FEED_ID 가 있으면 그게 우선)
+const FEED_ID = "";
+
 type IgPost = { id: string; image: string; permalink: string };
 
 type BeholdSize = { mediaUrl?: string };
@@ -64,7 +68,7 @@ function InstaIcon() {
 }
 
 export async function SupportersInstagram() {
-  const feedId = process.env.BEHOLD_FEED_ID;
+  const feedId = process.env.BEHOLD_FEED_ID || FEED_ID;
   const posts = feedId ? await fetchFeed(feedId) : [];
 
   return (
