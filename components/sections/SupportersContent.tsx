@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { Section, SectionHeading } from "@/components/ui";
-import { SupportersInstagram } from "@/components/sections/SupportersInstagram";
 
 /**
  * GCM 공식 서포터즈 안내 본문 — 승인된 서포터즈(또는 관리자)에게만 렌더된다.
@@ -532,9 +531,6 @@ export function SupportersContent({
           </p>
         </div>
       </section>
-
-      {/* 최하단 — GCM 인스타(@gcm_tennis) 피드 마퀴 */}
-      <SupportersInstagram />
     </>
   );
 }
