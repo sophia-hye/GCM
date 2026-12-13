@@ -1,7 +1,8 @@
+import { Link } from "@/components/i18n/Link";
 import { Section, SectionHeading } from "@/components/ui";
 import { getUI } from "@/lib/site-content";
 import type { Locale } from "@/lib/i18n";
-import { postToBlocks, type GalleryBlock } from "@/lib/gallery";
+import { postToBlocks, flattenBlockImages, type GalleryBlock } from "@/lib/gallery";
 
 export type GalleryPost = {
   id: string;
@@ -11,6 +12,10 @@ export type GalleryPost = {
   blocks: GalleryBlock[] | null;
   created_at: string;
 };
+
+function dateFormat(locale: Locale) {
+  return locale === "ko" ? "ko-KR" : locale === "ja" ? "ja-JP" : locale === "zh" ? "zh-CN" : "en-US";
+}
 
 /** 한 구간의 사진 — 장수에 따라 블로그처럼 자연스러운 레이아웃 */
 function BlockImages({ images, alt }: { images: string[]; alt: string }) {
@@ -79,9 +84,28 @@ function BlockView({ block, title }: { block: GalleryBlock; title: string }) {
   );
 }
 
+/** 상세 페이지 본문 — 구간(블록)을 순서대로 세로 배치한 블로그형 뷰 */
+export function GalleryArticle({ post, locale = "ko" }: { post: GalleryPost; locale?: Locale }) {
+  const blocks = postToBlocks(post);
+  return (
+    <article className="mx-auto max-w-3xl">
+      <h1 className="break-keep font-display text-2xl font-bold sm:text-3xl">{post.title}</h1>
+      <p className="mt-1.5 text-xs text-muted">
+        {new Date(post.created_at).toLocaleDateString(dateFormat(locale))}
+      </p>
+      <div className="mt-8 space-y-10">
+        {blocks.map((b, i) => (
+          <BlockView key={i} block={b} title={post.title} />
+        ))}
+      </div>
+    </article>
+  );
+}
+
+/** 갤러리 인덱스 — 글(페이지)마다 카드 하나, 클릭하면 상세 페이지로 */
 export function Gallery({ posts, locale = "ko" }: { posts: GalleryPost[]; locale?: Locale }) {
   const ui = getUI(locale);
-  const dateFmt = locale === "ko" ? "ko-KR" : locale === "ja" ? "ja-JP" : locale === "zh" ? "zh-CN" : "en-US";
+  const fmt = dateFormat(locale);
 
   return (
     <Section id="gallery">
@@ -92,23 +116,39 @@ export function Gallery({ posts, locale = "ko" }: { posts: GalleryPost[]; locale
           <p className="text-sm text-muted">{ui.galleryComing}</p>
         </div>
       ) : (
-        <div className="mt-12 space-y-20">
+        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {posts.map((post) => {
             const blocks = postToBlocks(post);
+            const cover =
+              post.images?.[0] || blocks.find((b) => b.images.length > 0)?.images[0] || null;
+            const count = flattenBlockImages(blocks).length;
             return (
-              <article key={post.id} className="mx-auto max-w-3xl">
-                <h3 className="break-keep font-display text-2xl font-bold sm:text-3xl">
-                  {post.title}
-                </h3>
-                <p className="mt-1.5 text-xs text-muted">
-                  {new Date(post.created_at).toLocaleDateString(dateFmt)}
-                </p>
-                <div className="mt-6 space-y-10">
-                  {blocks.map((b, i) => (
-                    <BlockView key={i} block={b} title={post.title} />
-                  ))}
+              <Link
+                key={post.id}
+                href={`/gallery/${post.id}`}
+                className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-card transition hover:border-court/40 hover:shadow-md"
+              >
+                <div className="aspect-[4/3] overflow-hidden bg-court-deep">
+                  {cover ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={cover}
+                      alt={post.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  ) : null}
                 </div>
-              </article>
+                <div className="flex flex-1 flex-col p-5">
+                  <h3 className="break-keep font-display text-lg font-bold text-ink">
+                    {post.title}
+                  </h3>
+                  <p className="mt-1 text-xs text-muted">
+                    {new Date(post.created_at).toLocaleDateString(fmt)}
+                    {count > 0 ? ` · ${count}` : ""}
+                  </p>
+                </div>
+              </Link>
             );
           })}
         </div>
