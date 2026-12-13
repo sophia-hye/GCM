@@ -3,6 +3,7 @@ import { PageJsonLd } from "@/components/PageJsonLd";
 import { GlobalCareerTrack } from "@/components/sections/GlobalCareerTrack";
 import { AboutStory } from "@/components/sections/AboutStory";
 import { WhyNow } from "@/components/sections/WhyNow";
+import { AboutCourtFacility } from "@/components/sections/AboutCourtFacility";
 import { getLocale } from "@/lib/i18n";
 import { pick } from "@/lib/i18n-pick";
 
@@ -50,6 +51,7 @@ export default async function AboutPage() {
       <GlobalCareerTrack />
       <AboutStory />
       <WhyNow />
+      <AboutCourtFacility />
     </div>
   );
 }
