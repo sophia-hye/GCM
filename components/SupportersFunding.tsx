@@ -64,7 +64,7 @@ export function SupportersFunding({ count }: { count: number; light?: boolean })
             className="mt-4 font-display text-sm font-semibold uppercase tracking-[0.3em] text-[#d8bd8c]"
             style={{ textShadow: "0 1px 0 rgba(0,0,0,0.6)" }}
           >
-            Founding Supporters
+            GCM Honors Supporters
           </p>
           <p className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.26em] text-white/40">
             명예 서포터즈 · 전국 한정 {r.capacity}인
@@ -94,7 +94,7 @@ export function SupportersFunding({ count }: { count: number; light?: boolean })
               ? `${r.capacity}인의 이름이 모두 새겨졌습니다.`
               : r.count > 0
                 ? `지금까지 ${r.count}인의 이름이 새겨졌습니다.`
-                : "첫 번째 이름을 기다리고 있습니다."}
+                : "첫 번째로 기록될 분을 기다립니다."}
           </p>
 
           {/* 진행 — 좌석 그리드 대체, 얇은 각인 라인 하나 */}
@@ -126,7 +126,7 @@ export function SupportersFunding({ count }: { count: number; light?: boolean })
           </p>
 
           <p className="mx-auto mt-5 max-w-xs break-keep text-[11px] leading-relaxed text-white/40">
-            추천과 검증을 거친 분들만 이름을 새기는 명예 서포터즈입니다.
+            추천과 검증을 거친 분들만 새겨지게 되는 명예 서포터즈입니다.
           </p>
         </div>
       </div>
