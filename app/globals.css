@@ -106,6 +106,34 @@ html:not([lang="ko"]) .break-keep {
   background-color: rgba(201, 168, 119, 0.16);
 }
 
+/* 인스타 피드 가로 마퀴(끊김 없는 무한 루프) */
+@keyframes gcm-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.gcm-marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+.gcm-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: gcm-marquee 48s linear infinite;
+}
+.gcm-marquee:hover .gcm-marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gcm-marquee-track {
+    animation: none;
+  }
+}
+
 /* 진입 애니메이션 */
 @keyframes fade-up {
   from {
