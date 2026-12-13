@@ -219,9 +219,14 @@ create table if not exists public.gcm_gallery (
   title text not null,
   body text,
   images text[] not null default '{}',
+  -- blocks: 구간(블록) 배열 [{ heading?, text?, images: string[] }] — 글/사진 교차 블로그형.
+  -- images 컬럼은 썸네일·하위호환용으로 전체 사진을 평탄화해 함께 저장.
+  blocks jsonb not null default '[]'::jsonb,
   published boolean not null default true,
   created_at timestamptz not null default now()
 );
+-- 기존 테이블에 blocks 컬럼이 없으면 추가(단독 실행 가능):
+alter table public.gcm_gallery add column if not exists blocks jsonb not null default '[]'::jsonb;
 alter table public.gcm_gallery enable row level security;
 create index if not exists gcm_gallery_created_idx on public.gcm_gallery (created_at desc);
 drop policy if exists "gcm_gallery_select_published" on public.gcm_gallery;

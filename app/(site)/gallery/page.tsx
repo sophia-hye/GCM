@@ -39,7 +39,7 @@ export default async function GalleryPage() {
     const supabase = await createClient();
     const { data } = await supabase
       .from("gcm_gallery")
-      .select("id, title, body, images, created_at")
+      .select("id, title, body, images, blocks, created_at")
       .eq("published", true)
       .order("created_at", { ascending: false });
     posts = (data ?? []) as GalleryPost[];
