@@ -3,6 +3,7 @@ import { getLocale } from "@/lib/i18n";
 import { pick } from "@/lib/i18n-pick";
 
 // 갤러리 "GCM 전용 코트장 시설"과 동일한 6장 — 순서 그대로, 잘림 없이 세로로.
+// 설립배경(/about) 하단과 성인 전술반(/amateur)에서 함께 쓴다.
 const IMAGES = [
   "/img/about-court/1.webp",
   "/img/about-court/2.webp",
@@ -12,7 +13,7 @@ const IMAGES = [
   "/img/about-court/6.webp",
 ];
 
-export async function AboutCourtFacility() {
+export async function CourtFacility() {
   const locale = await getLocale();
   const title = pick(locale, {
     ko: "GCM 전용 코트장 시설",

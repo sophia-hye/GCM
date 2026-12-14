@@ -2,6 +2,7 @@ import { Section, SectionHeading, Container, Button } from "@/components/ui";
 import { Reveal } from "@/components/ui/Reveal";
 import { getLocale } from "@/lib/i18n";
 import { pick, type I18nText } from "@/lib/i18n-pick";
+import { CourtFacility } from "@/components/sections/CourtFacility";
 
 const APPLY_URL = "https://forms.gle/p5kDNcKpsh4j7nV8A";
 /** COV TRAINING 세로(9:16) 유튜브 쇼츠 — 인트로 섹션 안에서 바로 재생. */
@@ -312,6 +313,9 @@ export async function TacticalTraining() {
           ))}
         </div>
       </Section>
+
+      {/* GCM 전용 코트장 시설 — 설립배경(/about) 하단과 같은 6장, 같은 순서 */}
+      <CourtFacility />
 
       {/* 권장 대상 + 신청 CTA */}
       <Section>
