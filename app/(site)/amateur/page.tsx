@@ -5,6 +5,7 @@ import { PageJsonLd } from "@/components/PageJsonLd";
 import { TacticalTraining } from "@/components/sections/TacticalTraining";
 import { AmateurLifestyle } from "@/components/sections/AmateurLifestyle";
 import { WhyTennisLeaders } from "@/components/sections/WhyTennisLeaders";
+import { AboutCourtFacility } from "@/components/sections/AboutCourtFacility";
 
 export async function generateMetadata(): Promise<import("next").Metadata> {
   const locale = await getLocale();
@@ -50,6 +51,7 @@ export default async function RecreationalPage() {
       <TacticalTraining />
       <AmateurLifestyle />
       <WhyTennisLeaders />
+      <AboutCourtFacility />
     </div>
   );
 }
