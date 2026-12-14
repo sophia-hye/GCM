@@ -52,6 +52,7 @@ export default async function ConsultingPage() {
         })}
         path="/consulting"
         faq
+        locale={locale}
       />
       <ConsultingBanner />
       <ConsultingIntro />

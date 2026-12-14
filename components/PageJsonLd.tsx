@@ -1,6 +1,7 @@
 import { SITE_URL } from "@/lib/site-url";
 import { team, programs } from "@/lib/site-data";
 import { getConsultingExtra } from "@/lib/consulting-content";
+import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n-pick";
 
 const ORG = { "@type": "Organization", name: "GCM 테니스 아카데미", url: SITE_URL };
 
@@ -21,8 +22,8 @@ function breadcrumb(name: string, path: string) {
   };
 }
 
-function faqPage() {
-  const items = getConsultingExtra("ko").faq.items;
+function faqPage(locale: Locale) {
+  const items = getConsultingExtra(locale).faq.items;
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -89,15 +90,18 @@ export function PageJsonLd({
   faq,
   coaches,
   courses,
+  locale = DEFAULT_LOCALE,
 }: {
   name: string;
   path: string;
   faq?: boolean;
   coaches?: boolean;
   courses?: boolean;
+  /** FAQPage 등 로케일 의존 데이터 출력에 사용. 미지정 시 기본(ko). */
+  locale?: Locale;
 }) {
   const graph: unknown[] = [breadcrumb(name, path)];
-  if (faq) graph.push(faqPage());
+  if (faq) graph.push(faqPage(locale));
   if (coaches) graph.push(coachList());
   if (courses) graph.push(courseList());
 
