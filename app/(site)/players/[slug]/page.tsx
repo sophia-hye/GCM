@@ -7,6 +7,7 @@ import { Container } from "@/components/ui";
 import { PlayerJsonLd } from "@/components/PlayerJsonLd";
 import { TRACK_LABEL, localizePlayer } from "@/lib/players";
 import { getPublishedPlayers, getPlayerBySlug, parseBio } from "@/lib/players-query";
+import { getStoryByPlayerId } from "@/lib/player-stories-query";
 import { getLocale } from "@/lib/i18n";
 import { pick } from "@/lib/i18n-pick";
 
@@ -72,6 +73,7 @@ export default async function PlayerDetailPage({
 
   const locale = await getLocale();
   const player = localizePlayer(raw, locale);
+  const story = await getStoryByPlayerId(raw.id);
   const trackLabel = player.track ? pick(locale, TRACK_LABEL[player.track]) : null;
 
   const { tagline, tags } = parseBio(player.bio);
@@ -170,6 +172,18 @@ export default async function PlayerDetailPage({
                 >
                   {pick(locale, { ko: "하이라이트 영상 →", en: "Highlights →", zh: "精彩集锦 →", ja: "ハイライト映像 →", it: "Highlights →", fr: "Temps forts →", es: "Momentos destacados →" })}
                 </a>
+              ) : null}
+
+              {story ? (
+                <div className="mt-6">
+                  <Link
+                    href={`/players-growth-stories/${story.slug}`}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-court/40 px-4 py-2 text-sm font-semibold text-court transition-colors hover:border-court hover:bg-court/5"
+                  >
+                    {pick(locale, { ko: "선수 성장 스토리 보기", en: "Read growth story", zh: "查看成长故事", ja: "成長ストーリーを見る", it: "Leggi la storia di crescita", fr: "Lire le parcours", es: "Ver la historia de crecimiento" })}
+                    <span>→</span>
+                  </Link>
+                </div>
               ) : null}
             </div>
           </div>

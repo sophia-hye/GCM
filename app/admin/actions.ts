@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { isAdminConfigured } from "@/lib/supabase/env";
 import { normalizePhone, toE164 } from "@/lib/phone";
+import { PROGRAM_VALUES } from "@/lib/program";
 import { FAQ_MAX } from "@/lib/faq";
 import { flattenBlockImages, type GalleryBlock } from "@/lib/gallery";
 
@@ -38,16 +39,18 @@ export async function createMember(
   const name = String(formData.get("name") ?? "").trim();
   const phone = normalizePhone(String(formData.get("phone") ?? ""));
   const role = String(formData.get("role") ?? "student");
+  const program = String(formData.get("program") ?? "");
 
   if (!name || !phone) return { error: "이름과 전화번호를 입력해 주세요." };
   if (!["student", "parent"].includes(role)) return { error: "잘못된 역할입니다." };
+  if (program && !PROGRAM_VALUES.includes(program)) return { error: "잘못된 프로그램 구분입니다." };
 
   const admin = createAdminClient();
   const { error } = await admin.auth.admin.createUser({
     phone: toE164(phone),
     password: phone,
     phone_confirm: true,
-    user_metadata: { name, phone, role, source: "gcm" },
+    user_metadata: { name, phone, role, program: program || null, source: "gcm" },
   });
 
   if (error) {

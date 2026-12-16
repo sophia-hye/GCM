@@ -5,6 +5,7 @@ import { isAdminConfigured } from "@/lib/supabase/env";
 import { MemberForm } from "@/components/admin/MemberForm";
 import { setMemberApproved } from "@/app/admin/actions";
 import { signupMethodLabel } from "@/lib/signup-method";
+import { PROGRAM_LABEL_KO } from "@/lib/program";
 
 export const metadata = { title: "회원 관리 | GCM Admin" };
 
@@ -29,7 +30,7 @@ export default async function MembersPage() {
   const supabase = await createClient();
   const { data: members } = await supabase
     .from("gcm_profiles")
-    .select("id, name, phone, role, approved, created_at, source, signup_method")
+    .select("id, name, phone, role, program, approved, created_at, source, signup_method")
     .neq("is_admin", true)
     .order("created_at", { ascending: false });
 
@@ -63,12 +64,13 @@ export default async function MembersPage() {
       </div>
 
       <div className="overflow-x-auto rounded-2xl border border-line">
-        <table className="w-full min-w-[760px] border-collapse text-sm">
+        <table className="w-full min-w-[860px] border-collapse text-sm">
           <thead>
             <tr className="bg-card/60 text-left text-xs uppercase tracking-wide text-muted">
               <th className="px-4 py-3 font-semibold">이름</th>
               <th className="px-4 py-3 font-semibold">전화번호</th>
               <th className="px-4 py-3 font-semibold">유형</th>
+              <th className="px-4 py-3 font-semibold">프로그램</th>
               <th className="px-4 py-3 font-semibold">로그인</th>
               <th className="px-4 py-3 font-semibold">가입 경로</th>
               <th className="px-4 py-3 font-semibold">승인</th>
@@ -90,6 +92,15 @@ export default async function MembersPage() {
                   <td className="whitespace-nowrap px-4 py-3 text-muted">{m.phone || "-"}</td>
                   <td className="whitespace-nowrap px-4 py-3 text-court-bright">
                     {roleLabel[m.role] ?? m.role}
+                  </td>
+                  <td className="whitespace-nowrap px-4 py-3">
+                    {m.program ? (
+                      <span className="rounded-full bg-court/10 px-2.5 py-1 text-xs font-semibold text-court-bright">
+                        {PROGRAM_LABEL_KO[m.program] ?? m.program}
+                      </span>
+                    ) : (
+                      <span className="text-muted">-</span>
+                    )}
                   </td>
                   <td className="whitespace-nowrap px-4 py-3 text-muted">
                     {m.signup_method ? signupMethodLabel(m.signup_method) : methodById[m.id] ?? "-"}
@@ -121,7 +132,7 @@ export default async function MembersPage() {
               ))
             ) : (
               <tr>
-                <td colSpan={7} className="border-t border-line px-4 py-8 text-center text-muted">
+                <td colSpan={8} className="border-t border-line px-4 py-8 text-center text-muted">
                   아직 가입한 회원이 없습니다.
                 </td>
               </tr>

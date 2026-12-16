@@ -3,6 +3,7 @@
 import { useActionState, useEffect, useRef } from "react";
 import { createMember, type AdminState } from "@/app/admin/actions";
 import { PhoneInput } from "@/components/ui/PhoneInput";
+import { PROGRAM_OPTIONS } from "@/lib/program";
 
 const FIELD_CLASS =
   "rounded-lg border border-line bg-base px-3 py-2.5 text-sm outline-none focus:border-court-bright";
@@ -44,6 +45,18 @@ export function MemberForm() {
         >
           <option value="student">선수(학생)</option>
           <option value="parent">학부모</option>
+        </select>
+        <select
+          name="program"
+          defaultValue=""
+          className="rounded-lg border border-line bg-base px-3 py-2.5 text-sm outline-none focus:border-court-bright"
+        >
+          <option value="">프로그램 구분 (선택)</option>
+          {PROGRAM_OPTIONS.map((o) => (
+            <option key={o.value} value={o.value}>
+              {o.ko ?? o.en}
+            </option>
+          ))}
         </select>
         <button
           type="submit"

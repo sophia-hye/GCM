@@ -32,6 +32,8 @@ create table public.gcm_profiles (
   id uuid primary key references auth.users (id) on delete cascade,
   -- role 은 '구분'(선수/학부모/아마추어/코치/기타). 관리자 권한은 별도 is_admin 플래그로 관리한다.
   role text not null default 'student' check (role in ('student', 'parent', 'amateur', 'others', 'coach', 'admin')),
+  -- program 은 가입 프로그램 구분: kids|elite|international|admissions|adult_tactics|supporters
+  program text,
   is_admin boolean not null default false, -- 관리자 콘솔 접근 권한(구분과 독립). 코치이면서 admin 도 가능.
   name text not null default '',
   phone text,
@@ -132,6 +134,39 @@ create index if not exists gcm_players_order_idx on public.gcm_players (sort_ord
 create policy "gcm_players_select_published" on public.gcm_players for select using (published = true);
 create policy "gcm_players_admin_all" on public.gcm_players for all using (public.is_gcm_admin());
 
+-- 선수 성장 스토리 아카이브(/players-growth-stories). 선수 1명당 장문 스토리 1건.
+create table public.gcm_player_stories (
+  id uuid primary key default gen_random_uuid(),
+  player_id uuid references public.gcm_players (id) on delete set null,
+  slug text unique not null,
+  name text not null,
+  name_en text,
+  seo_title text,
+  seo_title_en text,
+  seo_description text,
+  seo_description_en text,
+  keywords text[] not null default '{}',
+  hero_image text,
+  headline text,
+  headline_en text,
+  tagline text,
+  tagline_en text,
+  parent_message text, -- 학부모 관점의 짧은 후기/메시지
+  parent_message_en text,
+  -- 유연한 섹션 배열: [{ eyebrow, eyebrow_en, title, title_en, body, body_en }]
+  -- body 안에서 ">>" 로 시작하는 문단은 GCM 교육 가치 콜아웃, "..." 문단은 인용구로 렌더된다.
+  sections jsonb not null default '[]'::jsonb,
+  gallery jsonb not null default '[]'::jsonb, -- [{ url, alt, alt_en, date }]
+  sort_order int not null default 0,
+  published boolean not null default false,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+alter table public.gcm_player_stories enable row level security;
+create index if not exists gcm_player_stories_order_idx on public.gcm_player_stories (sort_order asc, created_at desc);
+create policy "gcm_player_stories_select_published" on public.gcm_player_stories for select using (published = true);
+create policy "gcm_player_stories_admin_all" on public.gcm_player_stories for all using (public.is_gcm_admin());
+
 create table public.gcm_progress (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references public.gcm_profiles (id) on delete cascade,
@@ -187,7 +222,7 @@ create or replace function public.gcm_handle_new_user()
 returns trigger language plpgsql security definer set search_path = public as $$
 begin
   insert into public.gcm_profiles (
-    id, name, phone, email, role, source, gender, birth_date
+    id, name, phone, email, role, program, source, gender, birth_date
   )
   values (
     new.id,
@@ -195,6 +230,7 @@ begin
     new.raw_user_meta_data ->> 'phone',
     coalesce(new.raw_user_meta_data ->> 'email', new.email),
     coalesce(new.raw_user_meta_data ->> 'role', 'student'),
+    nullif(new.raw_user_meta_data ->> 'program', ''),
     'gcm',
     nullif(new.raw_user_meta_data ->> 'gender', ''),
     (nullif(new.raw_user_meta_data ->> 'birth_date', ''))::date
