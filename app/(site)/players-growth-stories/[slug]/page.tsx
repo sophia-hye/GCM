@@ -110,7 +110,7 @@ function StoryJsonLd({
       {
         "@type": "ListItem",
         position: 2,
-        name: "선수 성장 스토리",
+        name: "선수 성장 이야기",
         item: `${SITE_URL}/players-growth-stories`,
       },
       { "@type": "ListItem", position: 3, name: story.name, item: url },
@@ -175,7 +175,7 @@ export default async function PlayerGrowthStoryPage({
             href="/players-growth-stories"
             className="inline-flex items-center gap-1 text-sm font-semibold text-muted transition-colors hover:text-court"
           >
-            <span>←</span> {pick(locale, { ko: "선수 성장 스토리", en: "Players' Growth Stories" })}
+            <span>←</span> {pick(locale, { ko: "선수 성장 이야기", en: "Player Stories" })}
           </Link>
 
           {/* 1. 대표 이미지 · 이름 / 2. 한 줄 소개 · 프로필 */}
@@ -202,7 +202,7 @@ export default async function PlayerGrowthStoryPage({
 
             <div>
               <p className="font-display text-xs font-bold uppercase tracking-[0.25em] text-court-bright">
-                {pick(locale, { ko: "선수 성장 스토리", en: "Player Growth Story" })}
+                {pick(locale, { ko: "선수 성장 이야기", en: "Player Stories" })}
               </p>
               <h1 className="mt-3 break-keep font-display text-4xl font-bold tracking-tight sm:text-5xl">
                 {story.name}
@@ -242,9 +242,9 @@ export default async function PlayerGrowthStoryPage({
             </div>
           </div>
 
-          {/* 스토리 섹션 */}
+          {/* 스토리 섹션 — 매거진 에디토리얼 읽기 폭 */}
           {sections.length ? (
-            <div className="mt-14 space-y-14">
+            <div className="mx-auto mt-16 max-w-2xl space-y-16">
               {sections.map((sec, i) => (
                 <section key={i} className="scroll-mt-24">
                   {sec.eyebrow ? (
@@ -272,25 +272,41 @@ export default async function PlayerGrowthStoryPage({
             </div>
           )}
 
-          {/* 10. 사진 갤러리 */}
+          {/* 학부모 관점의 메시지 */}
+          {story.parent_message ? (
+            <figure className="mx-auto mt-16 max-w-2xl rounded-2xl bg-card/50 px-7 py-8 sm:px-10 sm:py-10">
+              <figcaption className="font-display text-xs font-bold uppercase tracking-[0.22em] text-court-bright">
+                {pick(locale, { ko: "학부모님의 이야기", en: "A Parent's Note" })}
+              </figcaption>
+              <blockquote className="mt-4 whitespace-pre-line break-keep font-display text-lg font-semibold leading-relaxed text-ink sm:text-xl">
+                {story.parent_message}
+              </blockquote>
+            </figure>
+          ) : null}
+
+          {/* 시기별 사진 및 성장 기록 */}
           {story.gallery.length ? (
-            <div className="mt-14">
+            <div className="mt-16">
               <h2 className="font-display text-2xl font-bold tracking-tight">
-                {pick(locale, { ko: "사진 갤러리", en: "Photo Gallery" })}
+                {pick(locale, { ko: "시기별 성장 기록", en: "Growth Through the Seasons" })}
               </h2>
-              <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+              <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3">
                 {story.gallery.map((g, i) => (
-                  <figure
-                    key={`${g.url}-${i}`}
-                    className="relative aspect-square overflow-hidden rounded-xl bg-court-deep"
-                  >
-                    <Image
-                      src={g.url}
-                      alt={g.alt || `${story.name}${g.date ? ` · ${g.date}` : ""}`}
-                      fill
-                      sizes="(max-width: 640px) 50vw, 33vw"
-                      className="object-cover"
-                    />
+                  <figure key={`${g.url}-${i}`}>
+                    <div className="relative aspect-square overflow-hidden rounded-xl bg-court-deep">
+                      <Image
+                        src={g.url}
+                        alt={g.alt || `${story.name}${g.date ? ` · ${g.date}` : ""}`}
+                        fill
+                        sizes="(max-width: 640px) 50vw, 33vw"
+                        className="object-cover"
+                      />
+                    </div>
+                    {g.date || g.alt ? (
+                      <figcaption className="mt-2 break-keep text-xs leading-relaxed text-muted">
+                        {[g.date, g.alt].filter(Boolean).join(" · ")}
+                      </figcaption>
+                    ) : null}
                   </figure>
                 ))}
               </div>

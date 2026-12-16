@@ -149,6 +149,8 @@ create table public.gcm_player_stories (
   headline_en text,
   tagline text,
   tagline_en text,
+  parent_message text, -- 학부모 관점의 짧은 후기/메시지
+  parent_message_en text,
   -- 유연한 섹션 배열: [{ eyebrow, eyebrow_en, title, title_en, body, body_en }]
   -- body 안에서 ">>" 로 시작하는 문단은 GCM 교육 가치 콜아웃, "..." 문단은 인용구로 렌더된다.
   sections jsonb not null default '[]'::jsonb,

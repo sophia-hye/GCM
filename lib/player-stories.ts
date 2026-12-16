@@ -33,6 +33,8 @@ export type PlayerStory = {
   headline_en: string | null;
   tagline: string | null;
   tagline_en: string | null;
+  parent_message: string | null;
+  parent_message_en: string | null;
   sections: StorySection[];
   gallery: GalleryItem[];
   sort_order: number;
@@ -45,6 +47,7 @@ const TOP_EN: Record<string, keyof PlayerStory> = {
   headline: "headline_en",
   seo_title: "seo_title_en",
   seo_description: "seo_description_en",
+  parent_message: "parent_message_en",
 };
 
 /** 로케일에 맞춰 스토리 표시 값을 선택. ko→원본, 그 외→*_en → 한국어 폴백. */

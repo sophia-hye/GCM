@@ -64,20 +64,20 @@ const DIMENSIONS: { icon: string; title: I18nText; body: I18nText }[] = [
 
 /** 히어로 인트로 문단 */
 const INTRO: I18nText[] = [
-  { ko: "모든 선수에게는 저마다의 이야기가 있습니다.", en: "Every player has a story of their own." },
   {
-    ko: "GCM은 경기 결과만이 아니라, 한 명의 선수가 꿈을 발견하고 도전하며 자신만의 가능성을 만들어 가는 모든 과정을 기록합니다.",
-    en: "GCM records not only results, but the entire journey — how a player discovers a dream, takes on challenges, and builds their own possibilities.",
+    ko: "한 명의 선수가 자신의 가능성을 발견하고, 도전을 통해 단단해지며, 자신만의 미래를 만들어 가는 이야기.",
+    en: "The story of a player discovering their potential, growing stronger through challenge, and building a future of their own.",
   },
   {
-    ko: "코트 위의 성장부터 학업, 인성, 글로벌 경험과 미래를 향한 도전까지.",
-    en: "From growth on court to academics, character, global experience, and the challenges ahead.",
-  },
-  {
-    ko: "선수 한 명 한 명의 이야기가 GCM이 지향하는 교육의 가치를 보여줍니다.",
-    en: "Each player's story reflects the educational values GCM stands for.",
+    ko: "GCM은 결과만이 아니라, 그 결과에 이르는 모든 성장의 순간을 소중히 생각합니다.",
+    en: "GCM cherishes not only the result, but every moment of growth that leads to it.",
   },
 ];
+
+const HERO_TITLE: I18nText = {
+  ko: "성장은 코트 위에서만\n이루어지지 않습니다.",
+  en: "Growth doesn't happen\nonly on the court.",
+};
 
 const TAGLINE: I18nText = {
   ko: "Every Player Has a Story. Every Journey Has a Meaning.",
@@ -104,8 +104,8 @@ function ArchiveJsonLd({
   const data: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "Players' Growth Stories",
-    headline: "Beyond Tennis. Beyond Limits.",
+    name: "Player Stories",
+    headline: "Every Player Has a Story. Every Journey Has a Meaning.",
     url: `${SITE_URL}/players-growth-stories`,
     description,
     about,
@@ -134,13 +134,13 @@ export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   return pageMetadata({
     title: pick(locale, {
-      ko: "선수 성장 스토리 | GCM 테니스 아카데미",
-      en: "Players' Growth Stories | GCM Tennis Academy",
+      ko: "선수 성장 이야기 | GCM 테니스 아카데미",
+      en: "Player Stories | GCM Tennis Academy",
       zh: "选手成长故事 | GCM 网球学院",
       ja: "選手成長ストーリー | GCM テニスアカデミー",
-      it: "Players' Growth Stories | GCM Tennis Academy",
-      fr: "Players' Growth Stories | GCM Tennis Academy",
-      es: "Players' Growth Stories | GCM Tennis Academy",
+      it: "Player Stories | GCM Tennis Academy",
+      fr: "Player Stories | GCM Tennis Academy",
+      es: "Player Stories | GCM Tennis Academy",
     }),
     description: pick(locale, {
       ko: "Beyond Tennis. Beyond Limits. GCM은 경기 결과만이 아니라 테니스·학업·글로벌 경험·인성·진로까지, 선수 한 명의 전인적 성장 스토리를 기록하는 아카이브입니다.",
@@ -162,7 +162,7 @@ export default async function PlayersGrowthStoriesPage() {
   return (
     <div className="pt-16">
       <PageJsonLd
-        name={pick(locale, { ko: "선수 성장 스토리", en: "Players' Growth Stories" })}
+        name={pick(locale, { ko: "선수 성장 이야기", en: "Player Stories" })}
         path="/players-growth-stories"
         locale={locale}
       />
@@ -175,12 +175,10 @@ export default async function PlayersGrowthStoriesPage() {
       <section className="relative overflow-hidden bg-court-gradient py-24 text-white sm:py-32">
         <Container className="relative">
           <p className="font-display text-xs font-bold uppercase tracking-[0.3em] text-white/75">
-            Players&apos; Growth Stories
+            Player Stories <span className="text-white/45">· 선수 성장 스토리</span>
           </p>
-          <h1 className="mt-5 break-keep font-display text-5xl font-black leading-[1.05] tracking-tight sm:text-6xl">
-            Beyond Tennis.
-            <br />
-            Beyond Limits.
+          <h1 className="mt-5 whitespace-pre-line break-keep font-display text-4xl font-black leading-[1.1] tracking-tight sm:text-5xl">
+            {pick(locale, HERO_TITLE)}
           </h1>
           <p className="mt-6 font-display text-lg font-semibold text-white/85 sm:text-xl">
             {pick(locale, TAGLINE)}
