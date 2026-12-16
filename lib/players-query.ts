@@ -23,6 +23,16 @@ export async function getPublishedPlayers(): Promise<Player[]> {
   return (data ?? []) as Player[];
 }
 
+export async function getPlayerById(id: string): Promise<Player | null> {
+  const { data } = await readClient()
+    .from("gcm_players")
+    .select("*")
+    .eq("id", id)
+    .eq("published", true)
+    .maybeSingle();
+  return (data as Player) ?? null;
+}
+
 export async function getPlayerBySlug(slug: string): Promise<Player | null> {
   const { data } = await readClient()
     .from("gcm_players")

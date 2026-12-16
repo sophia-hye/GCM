@@ -132,6 +132,46 @@ create index if not exists gcm_players_order_idx on public.gcm_players (sort_ord
 create policy "gcm_players_select_published" on public.gcm_players for select using (published = true);
 create policy "gcm_players_admin_all" on public.gcm_players for all using (public.is_gcm_admin());
 
+-- 선수 성장 스토리 아카이브(/players-growth-stories). 선수 1명당 장문 스토리 1건.
+create table public.gcm_player_stories (
+  id uuid primary key default gen_random_uuid(),
+  player_id uuid references public.gcm_players (id) on delete set null,
+  slug text unique not null,
+  name text not null,
+  name_en text,
+  seo_title text,
+  seo_title_en text,
+  seo_description text,
+  seo_description_en text,
+  keywords text[] not null default '{}',
+  hero_image text,
+  tagline text,
+  tagline_en text,
+  growth_story text,
+  growth_story_en text,
+  academics text,
+  academics_en text,
+  global_experience text,
+  global_experience_en text,
+  mental_character text,
+  mental_character_en text,
+  gcm_change text,
+  gcm_change_en text,
+  competitions text,
+  competitions_en text,
+  vision text,
+  vision_en text,
+  gallery jsonb not null default '[]'::jsonb, -- [{ url, alt, alt_en, date }]
+  sort_order int not null default 0,
+  published boolean not null default false,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+alter table public.gcm_player_stories enable row level security;
+create index if not exists gcm_player_stories_order_idx on public.gcm_player_stories (sort_order asc, created_at desc);
+create policy "gcm_player_stories_select_published" on public.gcm_player_stories for select using (published = true);
+create policy "gcm_player_stories_admin_all" on public.gcm_player_stories for all using (public.is_gcm_admin());
+
 create table public.gcm_progress (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references public.gcm_profiles (id) on delete cascade,
