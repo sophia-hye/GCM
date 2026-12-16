@@ -6,6 +6,7 @@ import { pageMetadata } from "@/lib/page-metadata";
 import { Container } from "@/components/ui";
 import { getStoryBySlug, getPublishedStories } from "@/lib/player-stories-query";
 import { localizeStory, filledSections, type PlayerStory } from "@/lib/player-stories";
+import { PlayerStoryProse } from "@/components/PlayerStoryProse";
 import { getPlayerById } from "@/lib/players-query";
 import { localizePlayer, TRACK_LABEL, type Player } from "@/lib/players";
 import { SITE_URL } from "@/lib/site-url";
@@ -52,35 +53,6 @@ export async function generateMetadata({
     path: `/players-growth-stories/${s.slug}`,
   });
   return { ...base, keywords: raw.keywords?.length ? raw.keywords : undefined };
-}
-
-/** 문단 렌더 — 빈 줄로 문단 구분, "..." 문단은 인용구 */
-function Prose({ text }: { text: string }) {
-  return (
-    <div className="mt-5 space-y-5">
-      {text.split(/\n{2,}/).map((para, i) => {
-        const t = para.trim();
-        if (!t) return null;
-        const isQuote =
-          (t.startsWith('"') || t.startsWith("“")) && (t.endsWith('"') || t.endsWith("”"));
-        return isQuote ? (
-          <blockquote
-            key={i}
-            className="break-keep border-l-4 border-court pl-5 font-display text-lg font-semibold leading-relaxed text-ink"
-          >
-            {t}
-          </blockquote>
-        ) : (
-          <p
-            key={i}
-            className="whitespace-pre-line break-keep text-base leading-loose text-ink/85"
-          >
-            {t}
-          </p>
-        );
-      })}
-    </div>
-  );
 }
 
 /** GEO/AEO: ProfilePage + Person(이름 변형 alternateName·전인적 knowsAbout) + Breadcrumb */
@@ -235,6 +207,11 @@ export default async function PlayerGrowthStoryPage({
               <h1 className="mt-3 break-keep font-display text-4xl font-bold tracking-tight sm:text-5xl">
                 {story.name}
               </h1>
+              {story.headline ? (
+                <p className="mt-3 break-keep font-display text-lg font-semibold text-court sm:text-xl">
+                  {story.headline}
+                </p>
+              ) : null}
               {story.tagline ? (
                 <p className="mt-4 break-keep text-base leading-relaxed text-ink/80">
                   {story.tagline}
@@ -265,15 +242,22 @@ export default async function PlayerGrowthStoryPage({
             </div>
           </div>
 
-          {/* 3~9. 스토리 섹션 */}
+          {/* 스토리 섹션 */}
           {sections.length ? (
-            <div className="mt-14 space-y-12">
-              {sections.map((sec) => (
-                <section key={sec.key}>
-                  <h2 className="font-display text-2xl font-bold tracking-tight">
-                    {pick(locale, sec.label)}
-                  </h2>
-                  <Prose text={sec.body} />
+            <div className="mt-14 space-y-14">
+              {sections.map((sec, i) => (
+                <section key={i} className="scroll-mt-24">
+                  {sec.eyebrow ? (
+                    <p className="font-display text-xs font-bold uppercase tracking-[0.22em] text-court-bright">
+                      {sec.eyebrow}
+                    </p>
+                  ) : null}
+                  {sec.title ? (
+                    <h2 className="mt-2 break-keep font-display text-2xl font-bold tracking-tight sm:text-[1.75rem]">
+                      {sec.title}
+                    </h2>
+                  ) : null}
+                  <PlayerStoryProse text={sec.body} locale={locale} />
                 </section>
               ))}
             </div>
