@@ -89,6 +89,7 @@ export const nav = [
     label: "Our story",
     items: [
       { label: "Players", href: "/players" },
+      { label: "Players' Stories", href: "/players-stories" },
       { label: "GCM Story", href: "/gcm-story" },
       { label: "Mentor Story", href: "/mentoring" },
       { label: "Testimonials", href: "/testimonial" },
