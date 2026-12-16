@@ -13,6 +13,7 @@ import {
 } from "@/lib/supabase/env";
 import { normalizePhone } from "@/lib/phone";
 import { buildReferralSource } from "@/lib/referral";
+import { PROGRAM_VALUES } from "@/lib/program";
 import { detectSignupMethod } from "@/lib/signup-method";
 import { getLocale } from "@/lib/i18n";
 import { localePrefix } from "@/lib/i18n-pick";
@@ -130,6 +131,7 @@ export async function completeOnboarding(
   if (!user) return { error: "로그인이 필요합니다. 다시 로그인해 주세요." };
 
   const role = String(formData.get("role") ?? "student");
+  const program = String(formData.get("program") ?? "");
   const phone = normalizePhone(String(formData.get("phone") ?? ""));
   const gender = String(formData.get("gender") ?? "");
   const birthDate = String(formData.get("birth_date") ?? "").trim();
@@ -141,6 +143,7 @@ export async function completeOnboarding(
   if (!["student", "parent", "amateur", "others", "coach"].includes(role)) {
     return { error: "구분을 선택해 주세요." };
   }
+  if (!PROGRAM_VALUES.includes(program)) return { error: "프로그램 구분을 선택해 주세요." };
   if (!phone) return { error: "전화번호를 입력해 주세요." };
   if (!["male", "female"].includes(gender)) return { error: "성별을 선택해 주세요." };
   if (!birthDate) return { error: "생년월일을 입력해 주세요." };
@@ -167,6 +170,7 @@ export async function completeOnboarding(
     .from("gcm_profiles")
     .update({
       role,
+      program,
       phone,
       gender,
       birth_date: birthDate,
@@ -220,6 +224,7 @@ export async function signUpMember(
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
   const password = String(formData.get("password") ?? "");
   const role = String(formData.get("role") ?? "student");
+  const program = String(formData.get("program") ?? "");
   const gender = String(formData.get("gender") ?? "");
   const birthDate = String(formData.get("birth_date") ?? "").trim();
   const source = buildReferralSource(
@@ -231,6 +236,7 @@ export async function signUpMember(
   if (!isValidEmail(email)) return { error: "올바른 이메일 형식이 아닙니다." };
   if (password.length < 6) return { error: "비밀번호는 6자 이상이어야 합니다." };
   if (!["student", "parent", "amateur", "others", "coach"].includes(role)) return { error: "잘못된 역할입니다." };
+  if (!PROGRAM_VALUES.includes(program)) return { error: "프로그램 구분을 선택해 주세요." };
   if (!["male", "female"].includes(gender)) return { error: "성별을 선택해 주세요." };
   if (!birthDate) return { error: "생년월일을 입력해 주세요." };
   if (!source) return { error: "GCM을 알게 된 경로를 선택해 주세요." };
@@ -245,6 +251,7 @@ export async function signUpMember(
       phone,
       email,
       role,
+      program,
       source,
       gender,
       birth_date: birthDate,
@@ -261,7 +268,7 @@ export async function signUpMember(
   if (created?.user?.id) {
     await admin
       .from("gcm_profiles")
-      .update({ source, signup_method: "email" })
+      .update({ source, program, signup_method: "email" })
       .eq("id", created.user.id);
   }
 

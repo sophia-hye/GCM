@@ -10,6 +10,7 @@ import { useLocale } from "@/components/i18n/LocaleProvider";
 import { pick } from "@/lib/i18n-pick";
 import type { Locale } from "@/lib/i18n-pick";
 import { REFERRAL_OPTIONS, REFERRAL_OTHER } from "@/lib/referral";
+import { PROGRAM_OPTIONS } from "@/lib/program";
 
 const selectClass =
   "w-full rounded-lg border border-line bg-white px-3 py-2.5 text-sm text-ink outline-none focus:border-court-bright";
@@ -240,6 +241,38 @@ export function SignupForm({ next }: { next?: string }) {
                 es: "Otro",
               })}
             </option>
+          </select>
+        </div>
+        <div>
+          <label className="mb-1.5 block text-xs font-semibold text-muted">
+            {pick(locale, {
+              ko: "프로그램 구분",
+              en: "Program",
+              zh: "课程类别",
+              ja: "プログラム区分",
+              it: "Programma",
+              fr: "Programme",
+              es: "Programa",
+            })}
+            <span className="text-danger"> *</span>
+          </label>
+          <select name="program" required defaultValue="" className={selectClass}>
+            <option value="" disabled>
+              {pick(locale, {
+                ko: "선택해 주세요",
+                en: "Please select",
+                zh: "请选择",
+                ja: "選択してください",
+                it: "Seleziona",
+                fr: "Veuillez sélectionner",
+                es: "Selecciona",
+              })}
+            </option>
+            {PROGRAM_OPTIONS.map((o) => (
+              <option key={o.value} value={o.value}>
+                {pick(locale, o)}
+              </option>
+            ))}
           </select>
         </div>
         <div>

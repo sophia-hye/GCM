@@ -32,6 +32,8 @@ create table public.gcm_profiles (
   id uuid primary key references auth.users (id) on delete cascade,
   -- role 은 '구분'(선수/학부모/아마추어/코치/기타). 관리자 권한은 별도 is_admin 플래그로 관리한다.
   role text not null default 'student' check (role in ('student', 'parent', 'amateur', 'others', 'coach', 'admin')),
+  -- program 은 가입 프로그램 구분: kids|elite|international|admissions|adult_tactics|supporters
+  program text,
   is_admin boolean not null default false, -- 관리자 콘솔 접근 권한(구분과 독립). 코치이면서 admin 도 가능.
   name text not null default '',
   phone text,
@@ -220,7 +222,7 @@ create or replace function public.gcm_handle_new_user()
 returns trigger language plpgsql security definer set search_path = public as $$
 begin
   insert into public.gcm_profiles (
-    id, name, phone, email, role, source, gender, birth_date
+    id, name, phone, email, role, program, source, gender, birth_date
   )
   values (
     new.id,
@@ -228,6 +230,7 @@ begin
     new.raw_user_meta_data ->> 'phone',
     coalesce(new.raw_user_meta_data ->> 'email', new.email),
     coalesce(new.raw_user_meta_data ->> 'role', 'student'),
+    nullif(new.raw_user_meta_data ->> 'program', ''),
     'gcm',
     nullif(new.raw_user_meta_data ->> 'gender', ''),
     (nullif(new.raw_user_meta_data ->> 'birth_date', ''))::date
