@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { Link } from "@/components/i18n/Link";
@@ -10,55 +11,51 @@ import { SITE_URL } from "@/lib/site-url";
 import { getLocale } from "@/lib/i18n";
 import { pick, type I18nText } from "@/lib/i18n-pick";
 
-/** 전인적 성장을 구성하는 6개 영역 — 경기 실적 그 너머를 기록한다. */
-const DIMENSIONS: { icon: string; title: I18nText; body: I18nText }[] = [
+/** GCM 교육 철학 선언문 — 이 공간이 존재하는 이유. */
+const PHILOSOPHY: I18nText[] = [
   {
-    icon: "①",
-    title: { ko: "테니스", en: "Tennis" },
-    body: {
-      ko: "기술과 전술, 그리고 코트 위에서 쌓아가는 경쟁력. 한 번의 스윙이 아니라 매일의 성장을 기록합니다.",
-      en: "Technique, tactics, and the competitiveness built on court — we record daily growth, not a single swing.",
-    },
+    ko: "선수 성장 스토리는 GCM의 교육 철학이 실제 아이들의 삶을 통해 증명되는 공간입니다.",
+    en: "Player Stories is where GCM's educational philosophy is proven through the real lives of our players.",
   },
   {
-    icon: "②",
-    title: { ko: "학업", en: "Academics" },
-    body: {
-      ko: "운동과 공부는 둘 중 하나가 아닙니다. 학업에서의 성실함이 코트 위의 집중력으로 이어집니다.",
-      en: "Sport and study are not a trade-off. Diligence in the classroom becomes focus on the court.",
-    },
+    ko: "앞으로 이곳에서 선수마다 서로 다른 성장의 의미를 발견하게 됩니다.",
+    en: "Here, each player reveals a different meaning of growth.",
   },
   {
-    icon: "③",
-    title: { ko: "글로벌 경험", en: "Global Experience" },
-    body: {
-      ko: "다양한 문화와 언어 속에서 넓혀 가는 시야. 세계 무대를 향한 준비는 코트 밖에서 시작됩니다.",
-      en: "A widening perspective across cultures and languages. Preparation for the world stage starts off court.",
-    },
+    ko: "GCM은 승리한 결과만을 가진 선수를 배출하는 아카데미로 기억되기보다, 각자 성장한 뒤에도 자신의 인생에서 GCM과 함께했던 시간을 소중하게 기억하는 곳이 되고 싶습니다.",
+    en: "Rather than being remembered as an academy that produces players with winning results alone, GCM wants to be a place our players look back on with warmth long after they have grown.",
   },
   {
-    icon: "④",
-    title: { ko: "멘탈 · 인성", en: "Mental & Character" },
-    body: {
-      ko: "질문하고, 돌아보고, 다시 도전하는 태도. 한 사람으로서의 성장은 코트 안팎에서 함께 자랍니다.",
-      en: "The habit of asking, reflecting, and trying again. Growth as a person happens on and off the court.",
-    },
+    ko: "선수의 성공만을 이야기하는 것이 아니라, 그 과정에서 어떤 사람으로 성장했는지를 기억하는 GCM이 되겠습니다.",
+    en: "We will be a GCM that remembers not only a player's success, but the person they became along the way.",
+  },
+];
+
+/** 연재 주제 → 전달할 교육 가치 */
+const SERIES_THEMES: { theme: I18nText; value: I18nText }[] = [
+  {
+    theme: { ko: "처음 라켓을 잡았던 아이", en: "The child who first picked up a racket" },
+    value: { ko: "시작과 가능성", en: "Beginnings & possibility" },
   },
   {
-    icon: "⑤",
-    title: { ko: "자기관리", en: "Self-Management" },
-    body: {
-      ko: "몸과 멘탈, 그리고 시간을 스스로 다스리는 힘. 스스로를 이끄는 선수가 멀리 갑니다.",
-      en: "The strength to manage body, mind, and time. Players who lead themselves go the furthest.",
-    },
+    theme: { ko: "승패와 관계없이 성장한 선수", en: "A player who grew regardless of winning or losing" },
+    value: { ko: "회복탄력성과 자기성찰", en: "Resilience & self-reflection" },
   },
   {
-    icon: "⑥",
-    title: { ko: "진로 · 비전", en: "Career & Vision" },
-    body: {
-      ko: "프로와 미국 대학, 그리고 그 너머의 미래. 선수 한 명의 가능성을 긴 호흡으로 함께 설계합니다.",
-      en: "Pro, U.S. college, and the future beyond — we design each player's possibilities with a long horizon.",
-    },
+    theme: { ko: "해외 무대에 도전한 선수", en: "A player who took on the global stage" },
+    value: { ko: "글로벌 역량과 도전정신", en: "Global competence & a spirit of challenge" },
+  },
+  {
+    theme: { ko: "학업과 운동을 함께하는 선수", en: "A student-athlete balancing study and sport" },
+    value: { ko: "자기관리와 균형", en: "Self-management & balance" },
+  },
+  {
+    theme: { ko: "팀을 위해 노력하는 선수", en: "A player who works for the team" },
+    value: { ko: "배려와 공동체 의식", en: "Consideration & community" },
+  },
+  {
+    theme: { ko: "자신의 목표를 찾아가는 선수", en: "A player finding their own goals" },
+    value: { ko: "자기주도성과 진로 설계", en: "Self-direction & career design" },
   },
 ];
 
@@ -93,12 +90,12 @@ function ArchiveJsonLd({
   items: { slug: string; name: string }[];
 }) {
   const about = [
-    "Junior tennis player development",
-    "Academics for student-athletes",
-    "Global and cross-cultural experience",
-    "Mental and character growth",
-    "Self-management and discipline",
-    "College and professional tennis career pathway",
+    "Beginnings and possibility",
+    "Resilience and self-reflection",
+    "Global competence and a spirit of challenge",
+    "Self-management and balance",
+    "Consideration and community",
+    "Self-direction and career design",
   ].map((name) => ({ "@type": "Thing", name }));
 
   const data: Record<string, unknown> = {
@@ -255,34 +252,60 @@ export default async function PlayersGrowthStoriesPage() {
         )}
       </Section>
 
-      {/* 우리가 기록하는 것 — 6개 영역 */}
+      {/* GCM 교육 철학 선언문 */}
       <Section tone="muted">
+        <div className="mx-auto max-w-3xl">
+          <p className="font-display text-xs font-bold uppercase tracking-[0.28em] text-court-bright">
+            {pick(locale, { ko: "GCM이 바라는 것", en: "What GCM Hopes For" })}
+          </p>
+          <h2 className="mt-4 break-keep font-display text-2xl font-bold leading-snug tracking-tight sm:text-[2rem]">
+            {pick(locale, {
+              ko: "GCM의 교육 철학이 실제 아이들의 삶을 통해 증명되는 공간",
+              en: "Where GCM's philosophy is proven through our players' real lives",
+            })}
+          </h2>
+          <div className="mt-6 space-y-4">
+            {PHILOSOPHY.map((p, i) => (
+              <p key={i} className="break-keep text-base leading-relaxed text-muted sm:text-lg">
+                {pick(locale, p)}
+              </p>
+            ))}
+          </div>
+        </div>
+      </Section>
+
+      {/* 연재 주제 → 전달할 교육 가치 */}
+      <Section>
         <SectionHeading
-          eyebrow={pick(locale, { ko: "우리가 기록하는 것", en: "What We Record" })}
+          eyebrow={pick(locale, { ko: "연재 주제", en: "Story Themes" })}
           title={pick(locale, {
-            ko: "경기 결과, 그 너머의 이야기",
-            en: "The Story Beyond the Scoreboard",
+            ko: "선수마다 다른 성장, 다른 가치",
+            en: "A Different Growth, A Different Value",
           })}
           lead={pick(locale, {
-            ko: "한 선수의 성장은 승패로만 설명되지 않습니다. GCM은 여섯 가지 영역에서 한 사람의 이야기를 기록합니다.",
-            en: "A player's growth cannot be explained by wins and losses alone. GCM records a person's story across six dimensions.",
+            ko: "선수 한 명 한 명의 이야기는 서로 다른 성장의 의미를 담습니다. 앞으로 이런 주제로 선수들의 이야기를 이어갑니다.",
+            en: "Each player's story carries a different meaning of growth. These are the themes we will tell them through.",
           })}
         />
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {DIMENSIONS.map((d) => (
-            <div
-              key={d.title.en}
-              className="rounded-2xl border border-line bg-base/60 p-6 transition-colors hover:border-court/40"
-            >
-              <span className="font-display text-2xl font-black text-court-bright">{d.icon}</span>
-              <h3 className="mt-3 font-display text-xl font-bold tracking-tight">
-                {pick(locale, d.title)}
-              </h3>
-              <p className="mt-2 break-keep text-sm leading-relaxed text-muted">
-                {pick(locale, d.body)}
-              </p>
+        <div className="mx-auto mt-12 max-w-3xl overflow-hidden rounded-2xl border border-line">
+          <div className="grid grid-cols-[1.4fr_1fr] gap-px bg-line">
+            <div className="bg-card/60 px-5 py-4 font-display text-xs font-bold uppercase tracking-[0.18em] text-muted">
+              {pick(locale, { ko: "연재 주제", en: "Story Theme" })}
             </div>
-          ))}
+            <div className="bg-card/60 px-5 py-4 font-display text-xs font-bold uppercase tracking-[0.18em] text-court-bright">
+              {pick(locale, { ko: "전달할 교육 가치", en: "Educational Value" })}
+            </div>
+            {SERIES_THEMES.map((row) => (
+              <Fragment key={row.value.en}>
+                <div className="bg-base/60 px-5 py-5 break-keep text-sm font-semibold leading-relaxed sm:text-base">
+                  {pick(locale, row.theme)}
+                </div>
+                <div className="bg-base/60 px-5 py-5 break-keep text-sm leading-relaxed text-court sm:text-base">
+                  {pick(locale, row.value)}
+                </div>
+              </Fragment>
+            ))}
+          </div>
         </div>
       </Section>
 
