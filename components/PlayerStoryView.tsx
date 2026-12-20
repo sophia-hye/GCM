@@ -1,0 +1,275 @@
+import Image from "next/image";
+import { Link } from "@/components/i18n/Link";
+import { Container } from "@/components/ui";
+import { PlayerStoryProse } from "@/components/PlayerStoryProse";
+import { filledSections, type PlayerStory } from "@/lib/player-stories";
+import { TRACK_LABEL, type Player } from "@/lib/players";
+import { SITE_URL } from "@/lib/site-url";
+import { pick, type Locale } from "@/lib/i18n-pick";
+
+/** GEO/AEO: ProfilePage + Person(이름 변형 alternateName·전인적 knowsAbout) + Breadcrumb */
+export function StoryJsonLd({
+  story,
+  player,
+  profilePath,
+}: {
+  story: PlayerStory;
+  player: Player | null;
+  profilePath: string | null;
+}) {
+  const url = `${SITE_URL}/players-growth-stories/${story.slug}`;
+  const altNames = (story.keywords || []).filter(
+    (k) => k !== story.name && k.toLowerCase() !== "gcm tennis academy",
+  );
+
+  const person: Record<string, unknown> = {
+    "@type": "Person",
+    name: story.name,
+    url,
+    jobTitle: "테니스 선수",
+    memberOf: { "@type": "SportsOrganization", name: "GCM 테니스 아카데미", url: SITE_URL },
+    knowsAbout: [
+      "Tennis",
+      "테니스",
+      "Junior tennis",
+      "Academics",
+      "Global experience",
+      "Mental and character growth",
+      "College tennis recruiting",
+    ],
+  };
+  if (altNames.length) person.alternateName = altNames;
+  if (story.hero_image) person.image = `${SITE_URL}${story.hero_image}`;
+  if (story.seo_description || story.tagline)
+    person.description = story.seo_description || story.tagline;
+  if (player?.nationality) person.nationality = player.nationality;
+  if (profilePath) person.sameAs = `${SITE_URL}${profilePath}`;
+
+  const profilePage = {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    name: story.seo_title || story.name,
+    url,
+    mainEntity: person,
+    isPartOf: { "@type": "WebSite", name: "GCM 테니스 아카데미", url: SITE_URL },
+  };
+
+  const breadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "홈", item: SITE_URL },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "선수 성장 이야기",
+        item: `${SITE_URL}/players-growth-stories`,
+      },
+      { "@type": "ListItem", position: 3, name: story.name, item: url },
+    ],
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify([profilePage, breadcrumb]) }}
+    />
+  );
+}
+
+function profileRows(player: Player, locale: Locale): { label: string; value: string }[] {
+  const rows: { label: string; value: string }[] = [];
+  if (player.birthday)
+    rows.push({ label: pick(locale, { ko: "생년월일", en: "Birthday" }), value: player.birthday });
+  if (player.birthplace)
+    rows.push({ label: pick(locale, { ko: "출생지", en: "Birthplace" }), value: player.birthplace });
+  if (player.nationality)
+    rows.push({ label: pick(locale, { ko: "국적", en: "Nationality" }), value: player.nationality });
+  if (player.plays) rows.push({ label: "Plays", value: player.plays });
+  if (player.backhand) rows.push({ label: "Backhand", value: player.backhand });
+  if (player.utr) rows.push({ label: "UTR", value: player.utr });
+  if (player.track)
+    rows.push({
+      label: pick(locale, { ko: "트랙", en: "Track" }),
+      value: pick(locale, TRACK_LABEL[player.track]),
+    });
+  if (player.joined_date)
+    rows.push({ label: pick(locale, { ko: "GCM 합류", en: "GCM Joined" }), value: player.joined_date });
+  return rows;
+}
+
+/**
+ * 개별 성장 스토리 본문 뷰. 개별 페이지(/players-growth-stories/[slug])와
+ * 스토리가 1개뿐일 때의 인덱스 페이지에서 공용으로 사용한다.
+ * 구조 데이터(StoryJsonLd)는 호출부에서 별도로 렌더한다.
+ */
+export function PlayerStoryView({
+  story,
+  player,
+  profilePath,
+  locale,
+  showBackLink = true,
+}: {
+  story: PlayerStory;
+  player: Player | null;
+  profilePath: string | null;
+  locale: Locale;
+  showBackLink?: boolean;
+}) {
+  const sections = filledSections(story);
+  const rows = player ? profileRows(player, locale) : [];
+
+  return (
+    <section className="py-16 sm:py-24">
+      <Container className="max-w-4xl">
+        {showBackLink ? (
+          <Link
+            href="/players-growth-stories"
+            className="inline-flex items-center gap-1 text-sm font-semibold text-muted transition-colors hover:text-court"
+          >
+            <span>←</span> {pick(locale, { ko: "선수 성장 이야기", en: "Player Stories" })}
+          </Link>
+        ) : (
+          <p className="font-display text-xs font-bold uppercase tracking-[0.3em] text-court-bright">
+            Player Stories <span className="text-muted">· 선수 성장 이야기</span>
+          </p>
+        )}
+
+        {/* 1. 대표 이미지 · 이름 / 2. 한 줄 소개 · 프로필 */}
+        <div className="mt-6 grid gap-8 sm:grid-cols-2 sm:gap-12">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-court-deep">
+            {story.hero_image ? (
+              <Image
+                src={story.hero_image}
+                alt={pick(locale, {
+                  ko: `${story.name} 선수 대표 이미지`,
+                  en: `${story.name}, GCM tennis player`,
+                })}
+                fill
+                sizes="(max-width: 640px) 100vw, 50vw"
+                className="object-cover object-top"
+                priority
+              />
+            ) : (
+              <div className="flex h-full w-full items-center justify-center font-display text-6xl font-black text-white/40">
+                {story.name.slice(0, 1)}
+              </div>
+            )}
+          </div>
+
+          <div>
+            <p className="font-display text-xs font-bold uppercase tracking-[0.25em] text-court-bright">
+              {pick(locale, { ko: "선수 성장 이야기", en: "Player Stories" })}
+            </p>
+            <h1 className="mt-3 break-keep font-display text-4xl font-bold tracking-tight sm:text-5xl">
+              {story.name}
+            </h1>
+            {story.headline ? (
+              <p className="mt-3 break-keep font-display text-lg font-semibold text-court sm:text-xl">
+                {story.headline}
+              </p>
+            ) : null}
+            {story.tagline ? (
+              <p className="mt-4 break-keep text-base leading-relaxed text-ink/80">
+                {story.tagline}
+              </p>
+            ) : null}
+
+            {rows.length ? (
+              <dl className="mt-6 space-y-2 border-t border-line pt-5">
+                {rows.map((r) => (
+                  <div key={r.label} className="flex gap-3 text-sm leading-relaxed">
+                    <dt className="w-24 shrink-0 font-semibold uppercase tracking-wide text-court">
+                      {r.label}
+                    </dt>
+                    <dd className="break-keep text-ink/80">{r.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            ) : null}
+
+            {profilePath ? (
+              <Link
+                href={profilePath}
+                className="mt-6 inline-block text-sm font-semibold text-court hover:text-court-deep"
+              >
+                {pick(locale, { ko: "선수 프로필 보기 →", en: "View player profile →" })}
+              </Link>
+            ) : null}
+          </div>
+        </div>
+
+        {/* 스토리 섹션 — 매거진 에디토리얼 읽기 폭 */}
+        {sections.length ? (
+          <div className="mx-auto mt-16 max-w-2xl space-y-16">
+            {sections.map((sec, i) => (
+              <section key={i} className="scroll-mt-24">
+                {sec.eyebrow ? (
+                  <p className="font-display text-xs font-bold uppercase tracking-[0.22em] text-court-bright">
+                    {sec.eyebrow}
+                  </p>
+                ) : null}
+                {sec.title ? (
+                  <h2 className="mt-2 break-keep font-display text-2xl font-bold tracking-tight sm:text-[1.75rem]">
+                    {sec.title}
+                  </h2>
+                ) : null}
+                <PlayerStoryProse text={sec.body} locale={locale} />
+              </section>
+            ))}
+          </div>
+        ) : (
+          <div className="mt-14 rounded-2xl border border-line bg-card/40 px-6 py-8 text-center">
+            <p className="break-keep leading-relaxed text-muted">
+              {pick(locale, {
+                ko: `${story.name} 선수의 전인적 성장 스토리 — 테니스·학업·글로벌 경험·인성·진로 — 를 준비하고 있습니다. 곧 공개됩니다.`,
+                en: `The whole-person growth story of ${story.name} — tennis, academics, global experience, character, and career — is in preparation. Coming soon.`,
+              })}
+            </p>
+          </div>
+        )}
+
+        {/* 학부모 관점의 메시지 */}
+        {story.parent_message ? (
+          <figure className="mx-auto mt-16 max-w-2xl rounded-2xl bg-card/50 px-7 py-8 sm:px-10 sm:py-10">
+            <figcaption className="font-display text-xs font-bold uppercase tracking-[0.22em] text-court-bright">
+              {pick(locale, { ko: "학부모님의 이야기", en: "A Parent's Note" })}
+            </figcaption>
+            <blockquote className="mt-4 whitespace-pre-line break-keep font-display text-lg font-semibold leading-relaxed text-ink sm:text-xl">
+              {story.parent_message}
+            </blockquote>
+          </figure>
+        ) : null}
+
+        {/* 시기별 사진 및 성장 기록 */}
+        {story.gallery.length ? (
+          <div className="mt-16">
+            <h2 className="font-display text-2xl font-bold tracking-tight">
+              {pick(locale, { ko: "시기별 성장 기록", en: "Growth Through the Seasons" })}
+            </h2>
+            <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3">
+              {story.gallery.map((g, i) => (
+                <figure key={`${g.url}-${i}`}>
+                  <div className="relative aspect-square overflow-hidden rounded-xl bg-court-deep">
+                    <Image
+                      src={g.url}
+                      alt={g.alt || `${story.name}${g.date ? ` · ${g.date}` : ""}`}
+                      fill
+                      sizes="(max-width: 640px) 50vw, 33vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  {g.date || g.alt ? (
+                    <figcaption className="mt-2 break-keep text-xs leading-relaxed text-muted">
+                      {[g.date, g.alt].filter(Boolean).join(" · ")}
+                    </figcaption>
+                  ) : null}
+                </figure>
+              ))}
+            </div>
+          </div>
+        ) : null}
+      </Container>
+    </section>
+  );
+}
