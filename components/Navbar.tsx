@@ -20,15 +20,6 @@ const NAV_T: Record<Locale, { login: string; signup: string; mypage: string; log
   es: { login: "Acceder", signup: "Registrarse", mypage: "Mi cuenta", logout: "Cerrar sesión" },
 };
 
-/** nav 라벨은 대부분 영문이지만 한국어인 항목만 비한국어 로케일에서 번역 */
-const NAV_LABEL_EN: Record<string, string> = {
-  "대표원장 인사말": "Director's Message",
-  "선수 성장 이야기": "Player Stories",
-};
-function navLabel(label: string, locale: Locale): string {
-  return locale === "ko" ? label : NAV_LABEL_EN[label] ?? label;
-}
-
 type NavAuth = { name: string; role: string } | null;
 
 export function Navbar({ auth = null }: { auth?: NavAuth }) {
@@ -104,7 +95,7 @@ export function Navbar({ auth = null }: { auth?: NavAuth }) {
                         pathname === it.href ? "font-semibold text-court" : "text-ink"
                       }`}
                     >
-                      {navLabel(it.label, locale)}
+                      {it.label}
                     </Link>
                   ))}
                 </div>
@@ -206,7 +197,7 @@ export function Navbar({ auth = null }: { auth?: NavAuth }) {
                             pathname === it.href ? "font-semibold text-court" : "text-muted"
                           }`}
                         >
-                          {navLabel(it.label, locale)}
+                          {it.label}
                         </Link>
                       ))}
                     </div>

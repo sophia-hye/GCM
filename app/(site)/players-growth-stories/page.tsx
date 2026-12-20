@@ -7,6 +7,9 @@ import { PageJsonLd } from "@/components/PageJsonLd";
 import { Container, Section, SectionHeading, Button } from "@/components/ui";
 import { getPublishedStories } from "@/lib/player-stories-query";
 import { localizeStory } from "@/lib/player-stories";
+import { PlayerStoryView, StoryJsonLd } from "@/components/PlayerStoryView";
+import { getPlayerById } from "@/lib/players-query";
+import { localizePlayer } from "@/lib/players";
 import { SITE_URL } from "@/lib/site-url";
 import { getLocale } from "@/lib/i18n";
 import { pick, type I18nText } from "@/lib/i18n-pick";
@@ -129,6 +132,28 @@ function ArchiveJsonLd({
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
+  const stories = await getPublishedStories();
+
+  // 스토리가 1개뿐이면 인덱스가 그 스토리를 바로 노출하므로 메타도 해당 스토리로 맞춘다.
+  if (stories.length === 1) {
+    const s = localizeStory(stories[0], locale);
+    const title =
+      s.seo_title ||
+      pick(locale, { ko: `${s.name} | GCM 선수 성장 스토리`, en: `${s.name} | GCM Player Growth Story` });
+    const description =
+      s.seo_description ||
+      s.tagline ||
+      pick(locale, {
+        ko: `GCM 테니스 아카데미 ${s.name} 선수의 전인적 성장 스토리.`,
+        en: `The whole-person growth story of ${s.name} at GCM Tennis Academy.`,
+      });
+    const base = await pageMetadata({ title, description, path: "/players-growth-stories" });
+    return {
+      ...base,
+      keywords: stories[0].keywords?.length ? stories[0].keywords : undefined,
+    };
+  }
+
   return pageMetadata({
     title: pick(locale, {
       ko: "선수 성장 이야기 | GCM 테니스 아카데미",
@@ -149,7 +174,32 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function PlayersGrowthStoriesPage() {
   const locale = await getLocale();
-  const stories = (await getPublishedStories()).map((s) => localizeStory(s, locale));
+  const rawStories = await getPublishedStories();
+
+  // 스토리가 1개뿐이면 목록 대신 그 스토리를 바로 노출한다.
+  // 2개 이상이 되면 자동으로 아래 아카이브(목록)로 전환된다.
+  if (rawStories.length === 1) {
+    const story = localizeStory(rawStories[0], locale);
+    const rawPlayer = rawStories[0].player_id
+      ? await getPlayerById(rawStories[0].player_id)
+      : null;
+    const player = rawPlayer ? localizePlayer(rawPlayer, locale) : null;
+    const profilePath = player ? `/players/${player.slug}` : null;
+    return (
+      <div className="pt-16">
+        <StoryJsonLd story={story} player={player} profilePath={profilePath} />
+        <PlayerStoryView
+          story={story}
+          player={player}
+          profilePath={profilePath}
+          locale={locale}
+          showBackLink={false}
+        />
+      </div>
+    );
+  }
+
+  const stories = rawStories.map((s) => localizeStory(s, locale));
 
   const metaDescription = pick(locale, {
     ko: "GCM은 경기 결과만이 아니라 테니스·학업·글로벌 경험·인성·진로까지, 선수 한 명의 전인적 성장 스토리를 기록합니다.",
