@@ -57,7 +57,7 @@ export const nav = [
     label: "About",
     items: [
       { label: "About GCM", href: "/about" },
-      { label: "대표원장 인사말", href: "/director-message" },
+      { label: "Director's Message", href: "/director-message" },
       { label: "Coaches", href: "/coaches" },
       { label: "Why Junior Tennis", href: "/why-junior-tennis" },
     ],
@@ -89,7 +89,7 @@ export const nav = [
     label: "Our story",
     items: [
       { label: "Players", href: "/players" },
-      { label: "선수 성장 이야기", href: "/players-growth-stories" },
+      { label: "Player's Story", href: "/players-growth-stories" },
       { label: "GCM Story", href: "/gcm-story" },
       { label: "Mentor Story", href: "/mentoring" },
       { label: "Testimonials", href: "/testimonial" },
