@@ -55,17 +55,17 @@ export function PlayerStoryProse({ text, locale }: { text: string; locale: Local
           const inner = p.slice("[[logo:".length, -2);
           const [src, alt] = inner.split("|").map((s) => s.trim());
           return (
-            <figure key={i} className="flex flex-col items-start gap-2.5">
+            <figure key={i} className="flex flex-col gap-2.5">
               <figcaption className="font-display text-xs font-bold uppercase tracking-[0.2em] text-court-bright">
                 {pick(locale, { ko: "스폰서십", en: "Sponsorship" })}
               </figcaption>
-              <span className="inline-flex items-center rounded-xl border border-line bg-white px-6 py-4">
+              <span className="flex w-full items-center justify-center rounded-2xl border border-line bg-white px-10 py-8">
                 <Image
                   src={src}
                   alt={alt || "Sponsor"}
-                  width={220}
-                  height={99}
-                  className="h-8 w-auto"
+                  width={640}
+                  height={288}
+                  className="h-auto w-full max-w-sm"
                 />
               </span>
             </figure>
