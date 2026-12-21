@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Fragment, type ReactNode } from "react";
 import { team } from "@/lib/site-data";
 import { pick, type Locale } from "@/lib/i18n-pick";
@@ -7,6 +8,7 @@ import { pick, type Locale } from "@/lib/i18n-pick";
  * - 문단은 빈 줄로 구분.
  * - ">>" 로 시작하는 문단 → GCM 교육 가치/차별점 콜아웃(디자인 강조).
  * - "..." 로 감싼 문단 → 인용구.
+ * - "[[logo:/경로|alt]]" 단독 문단 → 스폰서/브랜드 로고 배지.
  * - GCM 코치진 이름·호칭("코치님", "선생님" 등)은 본문 어디에 나와도 자동 강조.
  */
 
@@ -49,6 +51,27 @@ export function PlayerStoryProse({ text, locale }: { text: string; locale: Local
   return (
     <div className="mt-5 space-y-5">
       {paras.map((p, i) => {
+        if (p.startsWith("[[logo:") && p.endsWith("]]")) {
+          const inner = p.slice("[[logo:".length, -2);
+          const [src, alt] = inner.split("|").map((s) => s.trim());
+          return (
+            <figure key={i} className="flex flex-col items-start gap-2.5">
+              <figcaption className="font-display text-xs font-bold uppercase tracking-[0.2em] text-court-bright">
+                {pick(locale, { ko: "스폰서십", en: "Sponsorship" })}
+              </figcaption>
+              <span className="inline-flex items-center rounded-xl border border-line bg-white px-6 py-4">
+                <Image
+                  src={src}
+                  alt={alt || "Sponsor"}
+                  width={220}
+                  height={99}
+                  className="h-8 w-auto"
+                />
+              </span>
+            </figure>
+          );
+        }
+
         if (p.startsWith(">>")) {
           const body = p.replace(/^>>\s?/, "");
           return (
