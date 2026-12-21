@@ -59,13 +59,13 @@ export function PlayerStoryProse({ text, locale }: { text: string; locale: Local
               <figcaption className="font-display text-xs font-bold uppercase tracking-[0.2em] text-court-bright">
                 {pick(locale, { ko: "스폰서십", en: "Sponsorship" })}
               </figcaption>
-              <span className="flex w-full items-center justify-center rounded-2xl border border-line bg-white px-10 py-8">
+              <span className="flex w-full items-center justify-center rounded-2xl border border-line bg-white px-10 py-4">
                 <Image
                   src={src}
                   alt={alt || "Sponsor"}
                   width={640}
                   height={288}
-                  className="h-auto w-full max-w-sm"
+                  className="h-auto w-full max-w-[200px]"
                 />
               </span>
             </figure>
