@@ -4,10 +4,8 @@ import Link from "next/link";
 import { pageMetadata } from "@/lib/page-metadata";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
-import { getSupporterAccess } from "@/lib/supporters";
 import { SupportersContent } from "@/components/sections/SupportersContent";
 import { SupporterWatermark } from "@/components/SupporterWatermark";
-import { RequestSupporterButton } from "@/components/RequestSupporterButton";
 import { SupportersFunding } from "@/components/SupportersFunding";
 import { getSupporterApplicationCount, SUPPORTER_CAPACITY } from "@/lib/supporters-apply";
 import { getLocale } from "@/lib/i18n";
@@ -174,7 +172,7 @@ export default async function SupportersPage() {
     );
   }
 
-  // 신청 현황(금액·인원)은 '가입 신청서를 낸 사람'과 관리자에게만 공개한다.
+  // 본문(신청 현황 포함)은 '가입 신청서를 낸 사람'과 관리자에게만 공개한다.
   const { data: myApplication } = await supabase
     .from("gcm_supporter_applications")
     .select("id")
@@ -182,14 +180,20 @@ export default async function SupportersPage() {
     .maybeSingle();
   const hasApplied = Boolean(myApplication);
 
-  const access = await getSupporterAccess(supabase, user.id);
-  const showFunding = hasApplied || access.isAdmin;
-  const fundingCount = showFunding
+  const { data: profile } = await supabase
+    .from("gcm_profiles")
+    .select("is_admin")
+    .eq("id", user.id)
+    .maybeSingle();
+  const isAdmin = profile?.is_admin === true;
+
+  const canView = hasApplied || isAdmin;
+  const fundingCount = canView
     ? await getSupporterApplicationCount(supabase)
     : undefined;
 
-  // 2) 승인됨(또는 관리자) → 본문 + 워터마크
-  if (access.canView) {
+  // 2) 가입 신청함(또는 관리자) → 본문 + 워터마크
+  if (canView) {
     const label = user.email || `회원 ${user.id.slice(0, 8)}`;
     return (
       <div className="supporters-vip relative pt-16">
@@ -198,21 +202,19 @@ export default async function SupportersPage() {
         <div className="border-b border-line bg-court/[0.06]">
           <div className="mx-auto max-w-5xl px-5 py-3 sm:px-8">
             <p className="break-keep text-xs leading-relaxed text-court">
-              이 페이지는 <b>승인된 서포터즈 전용</b>입니다. 화면에는 회원님의 식별 정보
+              이 페이지는 <b>서포터즈 신청자 전용</b>입니다. 화면에는 회원님의 식별 정보
               (<b>{label}</b>)가 표시되며, 캡처 후 외부로 유출될 경우 유포자를 추적할 수 있습니다.
-              {access.isAdmin ? " (관리자 미리보기)" : ""}
+              {isAdmin ? " (관리자 미리보기)" : ""}
             </p>
           </div>
         </div>
         <SupportersContent
           afterHero={
-            showFunding ? (
-              <div className="bg-base">
-                <div className="mx-auto max-w-5xl px-5 py-12 sm:px-8">
-                  <SupportersFunding count={fundingCount ?? 0} />
-                </div>
+            <div className="bg-base">
+              <div className="mx-auto max-w-5xl px-5 py-12 sm:px-8">
+                <SupportersFunding count={fundingCount ?? 0} />
               </div>
-            ) : undefined
+            </div>
           }
           ctaButton={<VipButton href={applyHref}>{applyLabel}</VipButton>}
         />
@@ -220,44 +222,8 @@ export default async function SupportersPage() {
     );
   }
 
-  // 3) 승인 대기 중
-  if (access.status === "pending") {
-    return (
-      <Gate
-        count={fundingCount}
-        applyHref={applyHref}
-        applyLabel={applyLabel}
-        applyNote={applyNote}
-      >
-        <div className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white">
-          <span className="h-2 w-2 animate-pulse rounded-full bg-white" aria-hidden />
-          승인 대기 중 — 관리자 승인 후 열람할 수 있습니다
-        </div>
-        <p className="mt-4 text-sm text-white/70">
-          신청이 접수되었습니다. 관리자가 승인하면 이 페이지에서 바로 안내를 확인하실 수 있습니다.
-        </p>
-      </Gate>
-    );
-  }
-
-  // 4) 미신청 / 반려 → 열람 신청
+  // 3) 미신청 → 소개 + 가입 신청 CTA
   return (
-    <Gate
-      count={fundingCount}
-      applyHref={applyHref}
-      applyLabel={applyLabel}
-      applyNote={applyNote}
-    >
-      {access.status === "rejected" ? (
-        <p className="mb-4 break-keep text-sm text-white/80">
-          이전 신청이 반려되었습니다. 다시 신청하실 수 있습니다.
-          {access.note ? ` (${access.note})` : ""}
-        </p>
-      ) : null}
-      <RequestSupporterButton label="서포터즈 열람 신청" pendingLabel="신청 중..." />
-      <p className="mt-4 break-keep text-sm text-white/70">
-        신청하시면 관리자 승인 후 서포터즈 안내 전체를 열람하실 수 있습니다.
-      </p>
-    </Gate>
+    <Gate applyHref={applyHref} applyLabel={applyLabel} applyNote={applyNote} />
   );
 }
